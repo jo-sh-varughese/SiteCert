@@ -1,0 +1,463 @@
+{
+  "cancers": [
+    "cervical",
+    "oral",
+    "endometrial"
+  ],
+  "hospitals": [
+    "H-1",
+    "H-2",
+    "H-3",
+    "H-4",
+    "H-5"
+  ],
+  "per_site": {
+    "cervical": {
+      "H-1": {
+        "c2st_auc": 0.7944768750000001,
+        "ece_source_calibrated": 0.030475264882891755,
+        "n_star_fit": 100.0,
+        "n_star_extrapolated": 50.0
+      },
+      "H-2": {
+        "c2st_auc": 0.880469375,
+        "ece_source_calibrated": 0.0704701929327488,
+        "n_star_fit": 200.0,
+        "n_star_extrapolated": 124.0
+      },
+      "H-3": {
+        "c2st_auc": 0.932388125,
+        "ece_source_calibrated": 0.09122780335735682,
+        "n_star_fit": 100.0,
+        "n_star_extrapolated": 56.0
+      },
+      "H-4": {
+        "c2st_auc": 0.8993925,
+        "ece_source_calibrated": 0.07364358270525409,
+        "n_star_fit": 200.0,
+        "n_star_extrapolated": 107.0
+      },
+      "H-5": {
+        "c2st_auc": 0.922444375,
+        "ece_source_calibrated": 0.12100173456714572,
+        "n_star_fit": 100.0,
+        "n_star_extrapolated": 72.0
+      }
+    },
+    "oral": {
+      "H-1": {
+        "c2st_auc": 0.698863125,
+        "ece_source_calibrated": 0.040582222952201596,
+        "n_star_fit": 100.0,
+        "n_star_extrapolated": 73.0
+      },
+      "H-2": {
+        "c2st_auc": 0.830985625,
+        "ece_source_calibrated": 0.06899415790289781,
+        "n_star_fit": 200.0,
+        "n_star_extrapolated": 216.0
+      },
+      "H-3": {
+        "c2st_auc": 0.81542,
+        "ece_source_calibrated": 0.026194954303959538,
+        "n_star_fit": 100.0,
+        "n_star_extrapolated": 111.0
+      },
+      "H-4": {
+        "c2st_auc": 0.88121125,
+        "ece_source_calibrated": 0.05697375987569471,
+        "n_star_fit": 200.0,
+        "n_star_extrapolated": 192.0
+      },
+      "H-5": {
+        "c2st_auc": 0.8841731250000001,
+        "ece_source_calibrated": 0.0373712473539404,
+        "n_star_fit": 200.0,
+        "n_star_extrapolated": 183.0
+      }
+    },
+    "endometrial": {
+      "H-1": {
+        "c2st_auc": 0.8246743750000001,
+        "ece_source_calibrated": 0.036179650290174455,
+        "n_star_fit": 200.0,
+        "n_star_extrapolated": 95.0
+      },
+      "H-2": {
+        "c2st_auc": 0.7828125,
+        "ece_source_calibrated": 0.05033128247206127,
+        "n_star_fit": 200.0,
+        "n_star_extrapolated": 149.0
+      },
+      "H-3": {
+        "c2st_auc": 0.918784375,
+        "ece_source_calibrated": 0.03310890286730551,
+        "n_star_fit": 200.0,
+        "n_star_extrapolated": 167.0
+      },
+      "H-4": {
+        "c2st_auc": 0.882538125,
+        "ece_source_calibrated": 0.06757126336800193,
+        "n_star_fit": 100.0,
+        "n_star_extrapolated": 81.0
+      },
+      "H-5": {
+        "c2st_auc": 0.903085625,
+        "ece_source_calibrated": 0.09183776469568444,
+        "n_star_fit": 200.0,
+        "n_star_extrapolated": 112.0
+      }
+    }
+  },
+  "pairs": [
+    {
+      "from": "cervical",
+      "to": "oral",
+      "rows": [
+        {
+          "hospital": "H-1",
+          "c2st_none": 0.698863125,
+          "ece_none": 0.040582222952201596,
+          "c2st_transferred": 0.8862631249999999,
+          "ece_transferred": 0.2225498604741321,
+          "c2st_oracle": 0.37628749999999994,
+          "ece_oracle": 0.0403478243551617
+        },
+        {
+          "hospital": "H-2",
+          "c2st_none": 0.830985625,
+          "ece_none": 0.06899415790289781,
+          "c2st_transferred": 0.93586,
+          "ece_transferred": 0.1295004166288748,
+          "c2st_oracle": 0.37528124999999996,
+          "ece_oracle": 0.09384456627175375
+        },
+        {
+          "hospital": "H-3",
+          "c2st_none": 0.81542,
+          "ece_none": 0.026194954303959538,
+          "c2st_transferred": 0.9527025,
+          "ece_transferred": 0.10761390957924594,
+          "c2st_oracle": 0.35971,
+          "ece_oracle": 0.04007274841416193
+        },
+        {
+          "hospital": "H-4",
+          "c2st_none": 0.88121125,
+          "ece_none": 0.05697375987569471,
+          "c2st_transferred": 0.875135625,
+          "ece_transferred": 0.13336277824442447,
+          "c2st_oracle": 0.3730175,
+          "ece_oracle": 0.134919690592421
+        },
+        {
+          "hospital": "H-5",
+          "c2st_none": 0.8841731250000001,
+          "ece_none": 0.0373712473539404,
+          "c2st_transferred": 0.9247075,
+          "ece_transferred": 0.07071113516317697,
+          "c2st_oracle": 0.36537687500000005,
+          "ece_oracle": 0.08183907138153006
+        }
+      ],
+      "spearman_c2st": 0.39999999999999997,
+      "spearman_nstar": 0.9999999999999999,
+      "c2st_gain_transferred": -0.09280312499999996,
+      "c2st_gain_oracle": 0.452196,
+      "ece_gain_transferred": -0.08672435154023204,
+      "ece_gain_oracle": -0.03218151172526688
+    },
+    {
+      "from": "cervical",
+      "to": "endometrial",
+      "rows": [
+        {
+          "hospital": "H-1",
+          "c2st_none": 0.8246743750000001,
+          "ece_none": 0.036179650290174455,
+          "c2st_transferred": 0.87750125,
+          "ece_transferred": 0.14851544722101798,
+          "c2st_oracle": 0.36802250000000003,
+          "ece_oracle": 0.036490060012888945
+        },
+        {
+          "hospital": "H-2",
+          "c2st_none": 0.7828125,
+          "ece_none": 0.05033128247206127,
+          "c2st_transferred": 0.883595625,
+          "ece_transferred": 0.18504964697658277,
+          "c2st_oracle": 0.36588437500000004,
+          "ece_oracle": 0.1026001200772404
+        },
+        {
+          "hospital": "H-3",
+          "c2st_none": 0.918784375,
+          "ece_none": 0.03310890286730551,
+          "c2st_transferred": 0.8937712499999999,
+          "ece_transferred": 0.10267393140257378,
+          "c2st_oracle": 0.36700125000000006,
+          "ece_oracle": 0.078405349925453
+        },
+        {
+          "hospital": "H-4",
+          "c2st_none": 0.882538125,
+          "ece_none": 0.06757126336800193,
+          "c2st_transferred": 0.8661631250000001,
+          "ece_transferred": 0.1930490976268257,
+          "c2st_oracle": 0.36353,
+          "ece_oracle": 0.1348707410819273
+        },
+        {
+          "hospital": "H-5",
+          "c2st_none": 0.903085625,
+          "ece_none": 0.09183776469568444,
+          "c2st_transferred": 0.799709375,
+          "ece_transferred": 0.129033198731178,
+          "c2st_oracle": 0.366465,
+          "ece_oracle": 0.20680532689759268
+        }
+      ],
+      "spearman_c2st": 0.8999999999999998,
+      "spearman_nstar": 0.0,
+      "c2st_gain_transferred": -0.0017691249999999936,
+      "c2st_gain_oracle": 0.49619837499999997,
+      "ece_gain_transferred": -0.09585849165299012,
+      "ece_gain_oracle": -0.056028546860374936
+    },
+    {
+      "from": "oral",
+      "to": "cervical",
+      "rows": [
+        {
+          "hospital": "H-1",
+          "c2st_none": 0.7944768750000001,
+          "ece_none": 0.030475264882891755,
+          "c2st_transferred": 0.9383825,
+          "ece_transferred": 0.09621726873535967,
+          "c2st_oracle": 0.36607375,
+          "ece_oracle": 0.1110373319980662
+        },
+        {
+          "hospital": "H-2",
+          "c2st_none": 0.880469375,
+          "ece_none": 0.0704701929327488,
+          "c2st_transferred": 0.937951875,
+          "ece_transferred": 0.13474462296604023,
+          "c2st_oracle": 0.37146812500000004,
+          "ece_oracle": 0.1600087281221529
+        },
+        {
+          "hospital": "H-3",
+          "c2st_none": 0.932388125,
+          "ece_none": 0.09122780335735682,
+          "c2st_transferred": 0.937105625,
+          "ece_transferred": 0.21601379430601558,
+          "c2st_oracle": 0.375538125,
+          "ece_oracle": 0.15225859316128076
+        },
+        {
+          "hospital": "H-4",
+          "c2st_none": 0.8993925,
+          "ece_none": 0.07364358270525409,
+          "c2st_transferred": 0.9095331249999999,
+          "ece_transferred": 0.18836982749584663,
+          "c2st_oracle": 0.369885,
+          "ece_oracle": 0.12786811149514432
+        },
+        {
+          "hospital": "H-5",
+          "c2st_none": 0.922444375,
+          "ece_none": 0.12100173456714572,
+          "c2st_transferred": 0.8799325,
+          "ece_transferred": 0.13878249374315899,
+          "c2st_oracle": 0.365869375,
+          "ece_oracle": 0.07315813744650507
+        }
+      ],
+      "spearman_c2st": 0.39999999999999997,
+      "spearman_nstar": 0.9999999999999999,
+      "c2st_gain_transferred": -0.034746874999999976,
+      "c2st_gain_oracle": 0.516067375,
+      "ece_gain_transferred": -0.07746188576020478,
+      "ece_gain_oracle": -0.04750246475555041
+    },
+    {
+      "from": "oral",
+      "to": "endometrial",
+      "rows": [
+        {
+          "hospital": "H-1",
+          "c2st_none": 0.8246743750000001,
+          "ece_none": 0.036179650290174455,
+          "c2st_transferred": 0.911411875,
+          "ece_transferred": 0.17279090694511867,
+          "c2st_oracle": 0.36802250000000003,
+          "ece_oracle": 0.036490060012888945
+        },
+        {
+          "hospital": "H-2",
+          "c2st_none": 0.7828125,
+          "ece_none": 0.05033128247206127,
+          "c2st_transferred": 0.9053231250000001,
+          "ece_transferred": 0.09237307997356446,
+          "c2st_oracle": 0.36588437500000004,
+          "ece_oracle": 0.1026001200772404
+        },
+        {
+          "hospital": "H-3",
+          "c2st_none": 0.918784375,
+          "ece_none": 0.03310890286730551,
+          "c2st_transferred": 0.896463125,
+          "ece_transferred": 0.14957942905311417,
+          "c2st_oracle": 0.36700125000000006,
+          "ece_oracle": 0.078405349925453
+        },
+        {
+          "hospital": "H-4",
+          "c2st_none": 0.882538125,
+          "ece_none": 0.06757126336800193,
+          "c2st_transferred": 0.9352162500000001,
+          "ece_transferred": 0.1946248955621827,
+          "c2st_oracle": 0.36353,
+          "ece_oracle": 0.1348707410819273
+        },
+        {
+          "hospital": "H-5",
+          "c2st_none": 0.903085625,
+          "ece_none": 0.09183776469568444,
+          "c2st_transferred": 0.9269681250000001,
+          "ece_transferred": 0.19246069210178424,
+          "c2st_oracle": 0.366465,
+          "ece_oracle": 0.20680532689759268
+        }
+      ],
+      "spearman_c2st": 0.19999999999999998,
+      "spearman_nstar": 0.0,
+      "c2st_gain_transferred": -0.052697500000000064,
+      "c2st_gain_oracle": 0.49619837499999997,
+      "ece_gain_transferred": -0.10456002798850732,
+      "ece_gain_oracle": -0.056028546860374936
+    },
+    {
+      "from": "endometrial",
+      "to": "cervical",
+      "rows": [
+        {
+          "hospital": "H-1",
+          "c2st_none": 0.7944768750000001,
+          "ece_none": 0.030475264882891755,
+          "c2st_transferred": 0.92290125,
+          "ece_transferred": 0.1790486283370935,
+          "c2st_oracle": 0.36607375,
+          "ece_oracle": 0.1110373319980662
+        },
+        {
+          "hospital": "H-2",
+          "c2st_none": 0.880469375,
+          "ece_none": 0.0704701929327488,
+          "c2st_transferred": 0.8658275,
+          "ece_transferred": 0.2018823841570529,
+          "c2st_oracle": 0.37146812500000004,
+          "ece_oracle": 0.1600087281221529
+        },
+        {
+          "hospital": "H-3",
+          "c2st_none": 0.932388125,
+          "ece_none": 0.09122780335735682,
+          "c2st_transferred": 0.9168937500000001,
+          "ece_transferred": 0.21331119686883526,
+          "c2st_oracle": 0.375538125,
+          "ece_oracle": 0.15225859316128076
+        },
+        {
+          "hospital": "H-4",
+          "c2st_none": 0.8993925,
+          "ece_none": 0.07364358270525409,
+          "c2st_transferred": 0.9012825000000001,
+          "ece_transferred": 0.1508201066349848,
+          "c2st_oracle": 0.369885,
+          "ece_oracle": 0.12786811149514432
+        },
+        {
+          "hospital": "H-5",
+          "c2st_none": 0.922444375,
+          "ece_none": 0.12100173456714572,
+          "c2st_transferred": 0.9279025000000001,
+          "ece_transferred": 0.11763665968235218,
+          "c2st_oracle": 0.365869375,
+          "ece_oracle": 0.07315813744650507
+        }
+      ],
+      "spearman_c2st": 0.8999999999999998,
+      "spearman_nstar": 0.0,
+      "c2st_gain_transferred": -0.02112725000000002,
+      "c2st_gain_oracle": 0.516067375,
+      "ece_gain_transferred": -0.0951760794469843,
+      "ece_gain_oracle": -0.04750246475555041
+    },
+    {
+      "from": "endometrial",
+      "to": "oral",
+      "rows": [
+        {
+          "hospital": "H-1",
+          "c2st_none": 0.698863125,
+          "ece_none": 0.040582222952201596,
+          "c2st_transferred": 0.906150625,
+          "ece_transferred": 0.2793390034766991,
+          "c2st_oracle": 0.37628749999999994,
+          "ece_oracle": 0.0403478243551617
+        },
+        {
+          "hospital": "H-2",
+          "c2st_none": 0.830985625,
+          "ece_none": 0.06899415790289781,
+          "c2st_transferred": 0.9316137500000001,
+          "ece_transferred": 0.28115207700207717,
+          "c2st_oracle": 0.37528124999999996,
+          "ece_oracle": 0.09384456627175375
+        },
+        {
+          "hospital": "H-3",
+          "c2st_none": 0.81542,
+          "ece_none": 0.026194954303959538,
+          "c2st_transferred": 0.8974487500000001,
+          "ece_transferred": 0.1577103056129198,
+          "c2st_oracle": 0.35971,
+          "ece_oracle": 0.04007274841416193
+        },
+        {
+          "hospital": "H-4",
+          "c2st_none": 0.88121125,
+          "ece_none": 0.05697375987569471,
+          "c2st_transferred": 0.934959375,
+          "ece_transferred": 0.13147696773912357,
+          "c2st_oracle": 0.3730175,
+          "ece_oracle": 0.134919690592421
+        },
+        {
+          "hospital": "H-5",
+          "c2st_none": 0.8841731250000001,
+          "ece_none": 0.0373712473539404,
+          "c2st_transferred": 0.9100387499999998,
+          "ece_transferred": 0.11881884480807928,
+          "c2st_oracle": 0.36537687500000005,
+          "ece_oracle": 0.08183907138153006
+        }
+      ],
+      "spearman_c2st": 0.19999999999999998,
+      "spearman_nstar": 0.0,
+      "c2st_gain_transferred": -0.09391162499999998,
+      "c2st_gain_oracle": 0.452196,
+      "ece_gain_transferred": -0.14767617125004098,
+      "ece_gain_oracle": -0.03218151172526688
+    }
+  ],
+  "summary": {
+    "mean_spearman_c2st": 0.49999999999999994,
+    "mean_spearman_nstar": 0.3333333333333333,
+    "c2st_gain_share": -0.1014213925355169,
+    "ece_gain_share": NaN
+  },
+  "organ_shift": 0.6
+}

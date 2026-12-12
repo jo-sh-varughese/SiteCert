@@ -1,0 +1,368 @@
+{
+  "start": "2026-12-07",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Problem formulation and literature synthesis",
+      "milestone": "Problem Formulation",
+      "start": "2026-12-07",
+      "end": "2026-12-12",
+      "goals": [
+        "Evidence-grounded literature review (Consensus AI protocol + verified citations)",
+        "Formal problem statement, hypotheses H1-H4 and N*(eps, delta) objective",
+        "Public cohort audit: cervical (UK, France, Portugal, USA) and cross-cancer resources",
+        "SiteCert scaffold verified by unit tests"
+      ],
+      "daily_plan": [
+        {
+          "day": "Mon",
+          "date": "2026-12-07",
+          "task": "Run the Consensus AI literature protocol (five query clusters); initialise the evidence table; confirm scope with the problem-statement outline."
+        },
+        {
+          "day": "Tue",
+          "date": "2026-12-08",
+          "task": "Synthesise evidence on cross-site shift, cervical grading and cross-cancer site effects; write the gap analysis."
+        },
+        {
+          "day": "Wed",
+          "date": "2026-12-09",
+          "task": "Formalise notation, the shift taxonomy, hypotheses H1-H4 and the N*(eps, delta) objective."
+        },
+        {
+          "day": "Thu",
+          "date": "2026-12-10",
+          "task": "Audit the cervical and cross-cancer cohorts; fix metrics and the evaluation protocol; re-verify every citation."
+        },
+        {
+          "day": "Fri",
+          "date": "2026-12-11",
+          "task": "Compile the LaTeX problem statement; rerun tests and the benchmark; regenerate figures."
+        },
+        {
+          "day": "Sat",
+          "date": "2026-12-12",
+          "task": "Diary wrap-up; weekly update to Prof. Rajanikant G. K.; publish the Week 2 plan."
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Cervical cohort standardisation and baseline drift audit",
+      "milestone": "Cohort Standardisation",
+      "start": "2026-12-14",
+      "end": "2026-12-19",
+      "goals": [
+        "Access, licences and site identifiers for TissueNet, Glasgow, IMP and TCGA-CESC",
+        "Label harmonisation to normal / LSIL / HSIL / cancer; patient-level splits",
+        "Streaming, tile-sampled CPU feature pipeline (prototype on TissueNet down-sampled images)",
+        "First unlabeled drift audit across cervical sites"
+      ],
+      "daily_plan": [
+        {
+          "day": "Mon",
+          "date": "2026-12-14",
+          "task": "Fix the download tier against the available bandwidth and data cap (minimal 249 GB, reduced 417 GB, lean 645 GB: `python -m sitecert manifest`); start background downloads through the one-slide-at-a-time streamer; retrieve the Glasgow annotation spreadsheet via Globus/FTP and check for a hospital column; register for the IMP portal."
+        },
+        {
+          "day": "Tue",
+          "date": "2026-12-15",
+          "task": "Implement cervical loaders and the label map to normal / LSIL / HSIL / cancer; patient-level splits; site = TissueNet prefix, TCGA institution (via the GDC code table), Glasgow (single centre unless the spreadsheet lists hospitals)."
+        },
+        {
+          "day": "Wed",
+          "date": "2026-12-16",
+          "task": "Tile sampler (tissue mask at the thumbnail level, K deterministic tiles at 20×) on remote TCGA-CESC slides with zero-disk range reads; measure seconds per tile for ResNet-50 and a compact pathology encoder; fix K and the encoder."
+        },
+        {
+          "day": "Thu",
+          "date": "2026-12-17",
+          "task": "Extract features for TCGA-CESC (Barretos, Wisconsin) and the first TissueNet slides; run the unlabeled drift audit (C2ST, MMD, BBSD) across sites; extract the TissueNet error-cost matrix."
+        },
+        {
+          "day": "Fri",
+          "date": "2026-12-18",
+          "task": "Specify the low-resource acquisition stress test (HED perturbation ranges, defocus, recompression, prevalence scenarios); repeat the semi-synthetic benchmark over three seeds; unit tests for loaders and the streamer."
+        },
+        {
+          "day": "Sat",
+          "date": "2026-12-19",
+          "task": "Diary wrap-up; Week 2 update to Prof. Rajanikant G. K. with download progress and measured throughput; publish the Week 3 plan."
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Cervical feature extraction at scale",
+      "milestone": "Feature Extraction",
+      "start": "2026-12-21",
+      "end": "2026-12-26",
+      "goals": [
+        "Full-resolution streamed extraction for TissueNet, Glasgow and IMP",
+        "Compact pathology foundation-model features alongside the ResNet-50 baseline",
+        "Per-site stain and scanner statistics"
+      ],
+      "notes": "Public holiday: Fri 25 Dec 2026"
+    },
+    {
+      "week": 4,
+      "title": "Cervical source models and calibration baselines",
+      "milestone": "Calibration Baselines",
+      "start": "2026-12-28",
+      "end": "2027-01-02",
+      "goals": [
+        "Source classifier on the Glasgow cohort (frozen features + linear head)",
+        "Temperature, BCTS, Dirichlet and isotonic recalibration in-domain",
+        "Bootstrap confidence intervals for all metrics"
+      ],
+      "notes": "Public holiday: Fri 01 Jan 2027"
+    },
+    {
+      "week": 5,
+      "title": "Cervical cross-site evaluation matrix (H1)",
+      "milestone": "Cross-Site Evaluation",
+      "start": "2027-01-04",
+      "end": "2027-01-09",
+      "goals": [
+        "Train-on-one / test-on-others matrix: AUROC, Macro-F1, ECE, Brier, NLL",
+        "Test H1: calibration degrades significantly more than discrimination across sites"
+      ]
+    },
+    {
+      "week": 6,
+      "title": "Cervical drift audit on real sites (H2)",
+      "milestone": "Drift Audit",
+      "start": "2027-01-11",
+      "end": "2027-01-16",
+      "goals": [
+        "C2ST, MMD, BBSD and prior-reweighted residual test per site pair",
+        "Shift attribution: prevalence vs acquisition vs annotation",
+        "Test H2: audit verdict predicts which correction suffices"
+      ]
+    },
+    {
+      "week": 7,
+      "title": "Prevalence correction and LSIL/HSIL annotation shift",
+      "milestone": "Label Shift",
+      "start": "2027-01-18",
+      "end": "2027-01-23",
+      "goals": [
+        "MLLS / BBSE prior estimation and label-free correction (screening vs referral case mix)",
+        "LSIL/HSIL boundary calibration and annotation-shift analysis"
+      ]
+    },
+    {
+      "week": 8,
+      "title": "Cervical conformal prediction and risk control",
+      "milestone": "Conformal",
+      "start": "2027-01-25",
+      "end": "2027-01-30",
+      "goals": [
+        "Split, weighted and site-labeled conformal sets across cervical sites",
+        "Conformal risk control with the TissueNet pathologist cost matrix; Mondrian coverage for HSIL"
+      ]
+    },
+    {
+      "week": 9,
+      "title": "Cervical N* curves and certificates",
+      "milestone": "Certification",
+      "start": "2027-02-01",
+      "end": "2027-02-06",
+      "goals": [
+        "N*(eps, delta) per cervical site; certificate decisions",
+        "Label-set shift handling (IMP, TCGA-CESC)",
+        "Controlled low-resource acquisition stress test (stain, optics, recompression, prevalence)"
+      ]
+    },
+    {
+      "week": 10,
+      "title": "MICCAI paper drafting and advisor review",
+      "milestone": "MICCAI Draft",
+      "start": "2027-02-08",
+      "end": "2027-02-13",
+      "goals": [
+        "Full MICCAI draft with generated tables and figures",
+        "Advisor review; internal reproducibility check"
+      ]
+    },
+    {
+      "week": 11,
+      "title": "MICCAI submission and cross-cancer data",
+      "milestone": "MICCAI Submission",
+      "start": "2027-02-15",
+      "end": "2027-02-20",
+      "goals": [
+        "Submit Paper 1 (deadline to be confirmed)",
+        "Start cross-cancer extraction: Glasgow endometrial, TCGA tissue-source sites",
+        "Per-cancer labeled tasks from GDC clinical data (grade family across 8 cancers; histotype for BRCA/UCEC/THCA/COAD; Gleason for PRAD)"
+      ]
+    },
+    {
+      "week": 12,
+      "title": "Buffer: MICCAI contingency and data catch-up",
+      "milestone": "Buffer",
+      "start": "2027-02-22",
+      "end": "2027-02-27",
+      "goals": [
+        "Absorb a later MICCAI deadline or late reviews of the draft",
+        "Close data gaps (Glasgow iSyntax, IMP portal, missing site identifiers)",
+        "Rerun failed extractions; freeze Paper 1 artefacts and code release v0.1"
+      ]
+    },
+    {
+      "week": 13,
+      "title": "Certificate theory: anytime-valid and pooled certificates",
+      "milestone": "Theory",
+      "start": "2027-03-01",
+      "end": "2027-03-06",
+      "goals": [
+        "Tighten the betting certificate beyond the 2^B union bound; anytime-valid version for sequential labeling",
+        "Hierarchical pooling across small sites; proofs with numerical checks"
+      ]
+    },
+    {
+      "week": 14,
+      "title": "Cross-cancer transfer study (H5) and budget prediction (H3)",
+      "milestone": "Cross-Cancer",
+      "start": "2027-03-08",
+      "end": "2027-03-13",
+      "goals": [
+        "H5 as an institution-effect study: ICC of drift and N* across TCGA cancers at the 14 multi-cancer institutions",
+        "Glasgow cervical-endometrial pair; budget prediction from unlabeled drift (H3)"
+      ]
+    },
+    {
+      "week": 15,
+      "title": "Oral arm and Indian cohorts",
+      "milestone": "Cross-Cancer",
+      "start": "2027-03-15",
+      "end": "2027-03-20",
+      "goals": [
+        "Oral cohorts (India, Brazil, China, TCGA-HNSC) through the SiteCert pipeline",
+        "Cross-cancer certificate validation"
+      ]
+    },
+    {
+      "week": 16,
+      "title": "Stain and magnification interventions",
+      "milestone": "Robustness",
+      "start": "2027-03-22",
+      "end": "2027-03-27",
+      "goals": [
+        "Macenko / Vahadane normalisation, stain augmentation and resolution matching",
+        "Effect of each intervention on drift statistics and N*"
+      ]
+    },
+    {
+      "week": 17,
+      "title": "Foundation-model vs CNN features (H4)",
+      "milestone": "Representation Study",
+      "start": "2027-03-29",
+      "end": "2027-04-03",
+      "goals": [
+        "Drift magnitude and N* under different feature extractors",
+        "Test H4: stronger representations reduce but do not remove site recalibration needs"
+      ]
+    },
+    {
+      "week": 18,
+      "title": "Ablations and multi-seed statistics",
+      "milestone": "Ablations",
+      "start": "2027-04-05",
+      "end": "2027-04-10",
+      "goals": [
+        "Three or more seeds for headline results; paired tests with CIs",
+        "Ablate recalibrator, score function and audit components"
+      ]
+    },
+    {
+      "week": 19,
+      "title": "Packaging and reproducibility",
+      "milestone": "Engineering",
+      "start": "2027-04-12",
+      "end": "2027-04-17",
+      "goals": [
+        "Pinned environment, CLI documentation, end-to-end reproduction script",
+        "Release candidate v0.5"
+      ]
+    },
+    {
+      "week": 20,
+      "title": "Figures, tables and results freeze",
+      "milestone": "Results Freeze",
+      "start": "2027-04-19",
+      "end": "2027-04-24",
+      "goals": [
+        "Script-generated figures and LaTeX tables",
+        "Results freeze and checksum manifest"
+      ]
+    },
+    {
+      "week": 21,
+      "title": "Journal manuscript drafting I",
+      "milestone": "Writing",
+      "start": "2027-04-26",
+      "end": "2027-05-01",
+      "goals": [
+        "Cross-cancer journal paper: introduction, related work, method",
+        "Generated-number macros for every reported value"
+      ]
+    },
+    {
+      "week": 22,
+      "title": "Journal manuscript drafting II",
+      "milestone": "Writing",
+      "start": "2027-05-03",
+      "end": "2027-05-08",
+      "goals": [
+        "Experiments (cervical + cross-cancer), discussion, limitations",
+        "Supplementary material with proofs"
+      ]
+    },
+    {
+      "week": 23,
+      "title": "Internal review and revision",
+      "milestone": "Review",
+      "start": "2027-05-10",
+      "end": "2027-05-15",
+      "goals": [
+        "Advisor review cycle",
+        "Revision and reproducibility audit"
+      ]
+    },
+    {
+      "week": 24,
+      "title": "Journal submission and preprint",
+      "milestone": "Submission",
+      "start": "2027-05-17",
+      "end": "2027-05-22",
+      "goals": [
+        "Medical Image Analysis or IEEE TMI formatting and checklist",
+        "Preprint release with code and certificates"
+      ]
+    },
+    {
+      "week": 25,
+      "title": "SiteCert v1.0 release and software paper",
+      "milestone": "Release",
+      "start": "2027-05-24",
+      "end": "2027-05-29",
+      "goals": [
+        "Stable API, documentation site, Docker image, PyPI release, Zenodo DOI",
+        "Draft the JOSS software paper; Hugging Face demo on open data"
+      ]
+    },
+    {
+      "week": 26,
+      "title": "Final report, presentation and handover",
+      "milestone": "Close-Out",
+      "start": "2027-05-31",
+      "end": "2027-06-05",
+      "goals": [
+        "Final internship report and presentation to Prof. Rajanikant G. K.",
+        "Handover: reproduction guide, data manifests, open issues and future-work plan"
+      ]
+    }
+  ],
+  "end": "2027-06-05"
+}

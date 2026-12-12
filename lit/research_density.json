@@ -1,0 +1,32 @@
+{
+  "breast (HER2 reference)": {
+    "dl_histopathology": 205,
+    "plus_shift": 33,
+    "plus_uncertainty": 9
+  },
+  "oral (OSCC / dysplasia)": {
+    "dl_histopathology": 195,
+    "plus_shift": 24,
+    "plus_uncertainty": 6
+  },
+  "cervical (histology / CIN)": {
+    "dl_histopathology": 127,
+    "plus_shift": 10,
+    "plus_uncertainty": 4
+  },
+  "ovarian (histotype)": {
+    "dl_histopathology": 144,
+    "plus_shift": 14,
+    "plus_uncertainty": 2
+  },
+  "endometrial": {
+    "dl_histopathology": 59,
+    "plus_shift": 11,
+    "plus_uncertainty": 2
+  },
+  "colorectal (reference, crowded)": {
+    "dl_histopathology": 467,
+    "plus_shift": 67,
+    "plus_uncertainty": 6
+  }
+}

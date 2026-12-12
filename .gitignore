@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+data/raw/
+data/features/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+.cache/
+data/manifest/*.csv
+
+# private: research diary and advisor correspondence
+diary/
+reports/weekly/
+tests/test_diary.py

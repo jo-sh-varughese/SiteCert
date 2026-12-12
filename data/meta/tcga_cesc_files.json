@@ -1,0 +1,1676 @@
+[
+{
+"file_id": "37cd1bad-4e2a-40c5-8421-de73e6abf90e",
+"file_name": "TCGA-HM-A6W2-01Z-00-DX1.462A81C4-C865-4617-A1F0-5A4EDA176A61.svs",
+"file_size": 712973935,
+"patient": "TCGA-HM-A6W2"
+},
+{
+"file_id": "821e284e-0846-466e-862a-3d8e80cc4b3a",
+"file_name": "TCGA-VS-A9V2-01Z-00-DX1.61AD73DF-4A1D-4398-9558-00ADAF82952A.svs",
+"file_size": 171884215,
+"patient": "TCGA-VS-A9V2"
+},
+{
+"file_id": "93b70704-2174-4a05-b91f-b763fc61ee20",
+"file_name": "TCGA-HM-A6W2-01Z-00-DX2.DD08024A-D7A2-4730-96CA-2D494AA90D2F.svs",
+"file_size": 829516387,
+"patient": "TCGA-HM-A6W2"
+},
+{
+"file_id": "7a6c0676-f25f-4fd9-a975-d2e4c01c058c",
+"file_name": "TCGA-C5-A1BK-01Z-00-DX1.B01FAC89-30CC-4CDB-9104-844DB4069EF8.svs",
+"file_size": 1589829656,
+"patient": "TCGA-C5-A1BK"
+},
+{
+"file_id": "80ff715b-b928-47cf-b046-4cd8aa1449dc",
+"file_name": "TCGA-DG-A2KM-01Z-00-DX1.58F88374-0268-4314-B75D-BF04DA186995.svs",
+"file_size": 187758776,
+"patient": "TCGA-DG-A2KM"
+},
+{
+"file_id": "bfcd585f-bb31-4351-b0fa-2c49018264bd",
+"file_name": "TCGA-C5-A1MP-01Z-00-DX1.7B976D22-AA7D-45CD-9624-E1BA41D74312.svs",
+"file_size": 605327318,
+"patient": "TCGA-C5-A1MP"
+},
+{
+"file_id": "687be809-4747-4e1f-999d-e34cea7600da",
+"file_name": "TCGA-EA-A5ZF-01Z-00-DX1.DEEAB916-6C01-46A5-9B20-B07C0C30F349.svs",
+"file_size": 1340346967,
+"patient": "TCGA-EA-A5ZF"
+},
+{
+"file_id": "1b70e7bd-1857-4481-95c4-33516f9b862c",
+"file_name": "TCGA-C5-A3HL-01Z-00-DX1.324403AE-C1AC-4562-9EC8-9F4287C03FA1.svs",
+"file_size": 405750752,
+"patient": "TCGA-C5-A3HL"
+},
+{
+"file_id": "f7eb7676-2634-4fda-91f8-6a7291486b3a",
+"file_name": "TCGA-ZJ-AAXF-01Z-00-DX1.C8EBDF13-499A-4560-B7E6-8F22A6B8DCB4.svs",
+"file_size": 521653434,
+"patient": "TCGA-ZJ-AAXF"
+},
+{
+"file_id": "fb7af9d4-917a-4b05-8506-0b1f8ffd6288",
+"file_name": "TCGA-C5-A1BL-01Z-00-DX1.E71D7185-85C2-4E08-AA56-006B08FBD630.svs",
+"file_size": 258547369,
+"patient": "TCGA-C5-A1BL"
+},
+{
+"file_id": "67b5784d-14a4-440e-8abd-796898d71773",
+"file_name": "TCGA-VS-A8EH-01Z-00-DX1.4AB67191-5014-4728-A4D8-C12B5A7F0A42.svs",
+"file_size": 138122019,
+"patient": "TCGA-VS-A8EH"
+},
+{
+"file_id": "319117cd-14a0-4c0d-b5f6-ab0241fdb789",
+"file_name": "TCGA-VS-AA62-01Z-00-DX1.8DC8A4E5-7999-4CAC-ABBA-CDD2B7CA409F.svs",
+"file_size": 96739033,
+"patient": "TCGA-VS-AA62"
+},
+{
+"file_id": "c466d87c-cc1a-4ccc-b29c-674e89da5063",
+"file_name": "TCGA-UC-A7PD-01Z-00-DX1.D4DDF9DF-57A5-4412-95F4-3747579B8DC1.svs",
+"file_size": 1611076887,
+"patient": "TCGA-UC-A7PD"
+},
+{
+"file_id": "bf17bc3b-1ad8-4a4e-8cc5-544d8669617f",
+"file_name": "TCGA-FU-A770-01Z-00-DX1.67C6E3B1-22BC-41C6-B841-2C01DF1D5071.svs",
+"file_size": 111061952,
+"patient": "TCGA-FU-A770"
+},
+{
+"file_id": "1dbae10a-b6cd-4371-afab-9bef716b8d97",
+"file_name": "TCGA-LP-A5U3-01Z-00-DX1.709B6010-A1E5-48DF-A994-40816B1825FC.svs",
+"file_size": 1130092968,
+"patient": "TCGA-LP-A5U3"
+},
+{
+"file_id": "4de67030-8851-49a1-83f5-2f0ff994f77b",
+"file_name": "TCGA-MU-A8JM-01Z-00-DX1.6B02B6FD-5D8A-41C0-8936-D7B63CD6B552.svs",
+"file_size": 867465157,
+"patient": "TCGA-MU-A8JM"
+},
+{
+"file_id": "ad8df338-9a29-4d48-9eeb-3e701c16fb48",
+"file_name": "TCGA-EX-A8YF-01Z-00-DX1.79A4FEAD-3D6A-4D15-BDA8-CD100A411302.svs",
+"file_size": 1793588098,
+"patient": "TCGA-EX-A8YF"
+},
+{
+"file_id": "8ec715c9-9966-4d74-9c77-161e63ceaa5f",
+"file_name": "TCGA-C5-A7CK-01Z-00-DX1.F2C3A27B-494E-491F-9E3B-B91B20E50C6C.svs",
+"file_size": 207267152,
+"patient": "TCGA-C5-A7CK"
+},
+{
+"file_id": "34a60680-f767-4fba-83f3-71ae86fbffba",
+"file_name": "TCGA-EX-A69M-01Z-00-DX1.D0875AD8-BB8D-4CED-BAE8-B54312297A53.svs",
+"file_size": 2052974454,
+"patient": "TCGA-EX-A69M"
+},
+{
+"file_id": "b0286604-6834-46d9-a7c8-55fe5f8ec1cc",
+"file_name": "TCGA-VS-A9V3-01Z-00-DX1.6625C7BA-2F8A-41E9-871B-EF8C96999A74.svs",
+"file_size": 153542289,
+"patient": "TCGA-VS-A9V3"
+},
+{
+"file_id": "bc5d40d2-2539-4e02-91c0-4e20df41246b",
+"file_name": "TCGA-LP-A5U2-01Z-00-DX1.5D32288C-4472-4B5A-B3F6-93D31A8E6E52.svs",
+"file_size": 3186093306,
+"patient": "TCGA-LP-A5U2"
+},
+{
+"file_id": "395ebb75-aef5-4c42-89d6-858730aab44f",
+"file_name": "TCGA-VS-A8QM-01Z-00-DX1.F226D97A-0262-406E-BA4C-722A0732B22F.svs",
+"file_size": 177980481,
+"patient": "TCGA-VS-A8QM"
+},
+{
+"file_id": "7d192648-53fe-4b51-a218-963539fecdb9",
+"file_name": "TCGA-EA-A556-01Z-00-DX1.08D384ED-C0AF-429B-8E7E-0B2BEAB2E90A.svs",
+"file_size": 868276783,
+"patient": "TCGA-EA-A556"
+},
+{
+"file_id": "b35a0a24-bc8e-4c18-a12f-0ac193d24198",
+"file_name": "TCGA-DG-A2KL-01Z-00-DX1.BB898567-DB9E-45B3-BFF2-EE4EC2B4B5BC.svs",
+"file_size": 224817896,
+"patient": "TCGA-DG-A2KL"
+},
+{
+"file_id": "63aab793-92e3-4934-b545-f75123179257",
+"file_name": "TCGA-C5-A1MN-01Z-00-DX1.2D1DE4B8-7463-4708-872E-DA9D8DA2E421.svs",
+"file_size": 221704168,
+"patient": "TCGA-C5-A1MN"
+},
+{
+"file_id": "6f8cc460-19b2-4553-9c06-2e64edbf80ad",
+"file_name": "TCGA-VS-A8EJ-01Z-00-DX1.B220891F-4475-4199-A3C4-02F15E89FD9D.svs",
+"file_size": 174800245,
+"patient": "TCGA-VS-A8EJ"
+},
+{
+"file_id": "763e73b3-a9e4-47b3-a1f1-d2d6e5a82b3a",
+"file_name": "TCGA-MA-AA3Y-01Z-00-DX1.4540E042-94A5-4D83-8349-96457E8BEE27.svs",
+"file_size": 1459052005,
+"patient": "TCGA-MA-AA3Y"
+},
+{
+"file_id": "95382c59-92cd-4b88-97ec-40de2a2d5196",
+"file_name": "TCGA-C5-A1BE-01Z-00-DX1.C6EB1805-CF3F-4ECC-8014-ED0AB4AF7911.svs",
+"file_size": 1833240766,
+"patient": "TCGA-C5-A1BE"
+},
+{
+"file_id": "c8810ede-c907-4352-9747-3f1daf60496b",
+"file_name": "TCGA-VS-A9UQ-01Z-00-DX1.E2705EAE-0836-44FA-B7F8-BF4BBE56C539.svs",
+"file_size": 1984470659,
+"patient": "TCGA-VS-A9UQ"
+},
+{
+"file_id": "2d600bf5-69d9-4b42-bc45-8d77bb15a62d",
+"file_name": "TCGA-VS-A94W-01Z-00-DX1.AC2E482E-E12A-4FB5-9956-B9B7F7120576.svs",
+"file_size": 201490075,
+"patient": "TCGA-VS-A94W"
+},
+{
+"file_id": "f0a62b1f-895b-4457-a8e4-464d2bb2d331",
+"file_name": "TCGA-JX-A3Q8-01Z-00-DX1.4995F70C-BDBE-4435-B57B-C6ACC27B0E91.svs",
+"file_size": 467923894,
+"patient": "TCGA-JX-A3Q8"
+},
+{
+"file_id": "9403157e-92e3-4bee-b7f8-bbf595c12801",
+"file_name": "TCGA-EA-A43B-01Z-00-DX1.4EC03006-C4D1-41E2-A003-99F816F21981.svs",
+"file_size": 1305692449,
+"patient": "TCGA-EA-A43B"
+},
+{
+"file_id": "c650a263-4115-45bc-b16f-6b88b1c0bd5b",
+"file_name": "TCGA-EA-A3HT-01Z-00-DX1.6B374081-2ECB-4973-8AE7-BF8FA9F00BBC.svs",
+"file_size": 893526879,
+"patient": "TCGA-EA-A3HT"
+},
+{
+"file_id": "4a867c72-07d4-4fed-bb64-43a9b5141c84",
+"file_name": "TCGA-WL-A834-01Z-00-DX1.F39447F7-0C68-435B-864E-1C5EAB3DC767.svs",
+"file_size": 1679528273,
+"patient": "TCGA-WL-A834"
+},
+{
+"file_id": "8343bb66-3184-43d6-b60a-13a66b71ec36",
+"file_name": "TCGA-BI-A0VR-01Z-00-DX1.69847920-5A6E-4318-9AD8-6EC9EECD1B3A.svs",
+"file_size": 2548032819,
+"patient": "TCGA-BI-A0VR"
+},
+{
+"file_id": "08d17f0d-ac61-4de3-a0c8-f13594404623",
+"file_name": "TCGA-JX-A3PZ-01Z-00-DX1.B5104E52-828E-49E1-9467-AC506EC5D551.svs",
+"file_size": 488315668,
+"patient": "TCGA-JX-A3PZ"
+},
+{
+"file_id": "f105e238-62e0-4c8a-bb3f-9d4c984d4611",
+"file_name": "TCGA-UC-A7PG-01Z-00-DX1.1E355FB4-AE5D-490E-91C2-6CFF5BB75165.svs",
+"file_size": 233820676,
+"patient": "TCGA-UC-A7PG"
+},
+{
+"file_id": "e689fefb-7450-4d7a-bf90-c684619d818d",
+"file_name": "TCGA-EA-A439-01Z-00-DX1.0E3C5FDD-D68A-4B1C-A858-9F2ED2BF293F.svs",
+"file_size": 774451467,
+"patient": "TCGA-EA-A439"
+},
+{
+"file_id": "2a6212ec-7597-4df7-838e-1c2ca076614c",
+"file_name": "TCGA-ZJ-AAXI-01Z-00-DX1.F71550C8-8947-4677-9592-D78122E97C72.svs",
+"file_size": 381390696,
+"patient": "TCGA-ZJ-AAXI"
+},
+{
+"file_id": "d1c9c164-e47e-444a-aef2-7535a1a30b12",
+"file_name": "TCGA-ZX-AA5X-01Z-00-DX1.8C4B54F5-409B-4A62-AA88-B079606D2D45.svs",
+"file_size": 242527553,
+"patient": "TCGA-ZX-AA5X"
+},
+{
+"file_id": "da5b79a0-6ee7-4f58-b722-9617f648e34e",
+"file_name": "TCGA-VS-A9UD-01Z-00-DX1.9B341391-177B-46A3-AC50-C287FFAE8A3F.svs",
+"file_size": 777717985,
+"patient": "TCGA-VS-A9UD"
+},
+{
+"file_id": "c1654b44-0754-46b9-ade0-18efcb500292",
+"file_name": "TCGA-C5-A7X8-01Z-00-DX1.868FD898-B9FA-4A24-AC99-1B81D8A456B4.svs",
+"file_size": 477252190,
+"patient": "TCGA-C5-A7X8"
+},
+{
+"file_id": "9c73e9c7-3b68-4fb8-855f-ec5a60962780",
+"file_name": "TCGA-FU-A3HY-01Z-00-DX1.246D4D7B-7656-431E-A9EA-336F9FADF36E.svs",
+"file_size": 963809920,
+"patient": "TCGA-FU-A3HY"
+},
+{
+"file_id": "3213e3ff-5d34-4354-8095-4acfec55a3de",
+"file_name": "TCGA-EA-A3HR-01Z-00-DX1.E3ED09EE-1667-42DD-A1F5-F430CE9A2A25.svs",
+"file_size": 1667987777,
+"patient": "TCGA-EA-A3HR"
+},
+{
+"file_id": "b62239f2-a70b-49bb-8455-521330768298",
+"file_name": "TCGA-EA-A5ZE-01Z-00-DX1.A448B9F5-E8DB-453A-BC88-4797A6DE9860.svs",
+"file_size": 2644692475,
+"patient": "TCGA-EA-A5ZE"
+},
+{
+"file_id": "22843fc2-ab41-4b29-8773-b5b0db996ebd",
+"file_name": "TCGA-VS-A9UZ-01Z-00-DX1.D8E51585-4DBA-47CA-B78F-33E139F18CD9.svs",
+"file_size": 1415825731,
+"patient": "TCGA-VS-A9UZ"
+},
+{
+"file_id": "789d3dd5-2824-44c0-bddb-69910bf9a36c",
+"file_name": "TCGA-DS-A3LQ-01Z-00-DX1.14D94FE2-60A6-49FD-8E8E-325C2C39B550.svs",
+"file_size": 2463575585,
+"patient": "TCGA-DS-A3LQ"
+},
+{
+"file_id": "afb0b40f-7b0d-47ad-8f82-1bff85124d39",
+"file_name": "TCGA-FU-A40J-01Z-00-DX1.E75FB5CE-00E2-4566-894E-566D73CF5DF0.svs",
+"file_size": 80825852,
+"patient": "TCGA-FU-A40J"
+},
+{
+"file_id": "7db5778c-6e85-4571-8faf-9e71a48d6ad0",
+"file_name": "TCGA-MU-A5YI-01Z-00-DX1.9A120E91-4345-45D5-BF51-C2D6F9612632.svs",
+"file_size": 103309631,
+"patient": "TCGA-MU-A5YI"
+},
+{
+"file_id": "c9568ccd-97b8-4ba9-bf9c-644aaaeb3206",
+"file_name": "TCGA-DS-A0VK-01Z-00-DX1.E400810B-7164-4D56-9615-17965C2EEDE2.svs",
+"file_size": 1465237839,
+"patient": "TCGA-DS-A0VK"
+},
+{
+"file_id": "111578d8-adaf-415c-8d94-cb5f4457d5f8",
+"file_name": "TCGA-IR-A3L7-01Z-00-DX1.BE6A5DA0-E30B-4D27-ADA3-26E99845D2F0.svs",
+"file_size": 496208360,
+"patient": "TCGA-IR-A3L7"
+},
+{
+"file_id": "c24db130-4e79-48be-a7c5-256f6d220d15",
+"file_name": "TCGA-HM-A4S6-01Z-00-DX1.B1F46381-4FBC-46D1-A8AA-729D136AB2ED.svs",
+"file_size": 536832825,
+"patient": "TCGA-HM-A4S6"
+},
+{
+"file_id": "7a7ed982-bb1b-4029-937b-b6b624d550c0",
+"file_name": "TCGA-GH-A9DA-01Z-00-DX1.14102CF2-DFD2-4A7C-9394-AEE0A25DEEA9.svs",
+"file_size": 189073299,
+"patient": "TCGA-GH-A9DA"
+},
+{
+"file_id": "c6682812-64e8-4bca-9fd3-92c4e5b2e15d",
+"file_name": "TCGA-VS-A94Z-01Z-00-DX1.D185E8BA-35AF-445F-9708-FA5B84C7E5B7.svs",
+"file_size": 217246085,
+"patient": "TCGA-VS-A94Z"
+},
+{
+"file_id": "0b9026d4-5819-40e3-990c-4939bb2febc2",
+"file_name": "TCGA-EA-A78R-01Z-00-DX1.B8A8BFEC-B584-4804-BF9B-08A377238482.svs",
+"file_size": 1510654029,
+"patient": "TCGA-EA-A78R"
+},
+{
+"file_id": "12b95eb0-df79-4453-9964-129cec86eac7",
+"file_name": "TCGA-Q1-A5R3-01Z-00-DX1.8A313239-8F5E-4F78-BBB5-640BF6079FF2.svs",
+"file_size": 255353739,
+"patient": "TCGA-Q1-A5R3"
+},
+{
+"file_id": "cf2067f9-9509-41f6-8abb-a50e35c4084b",
+"file_name": "TCGA-C5-A2M2-01Z-00-DX1.145589C8-870A-49BD-BC54-A8951E2DEDE3.svs",
+"file_size": 478690094,
+"patient": "TCGA-C5-A2M2"
+},
+{
+"file_id": "68f89491-dbf2-41e4-9e8d-00525e0c5557",
+"file_name": "TCGA-C5-A1BM-01Z-00-DX1.81ABAED9-1156-4159-BFC7-53FA341FE00F.svs",
+"file_size": 1031793108,
+"patient": "TCGA-C5-A1BM"
+},
+{
+"file_id": "52fe34db-2ea9-4e4a-92cb-7c287ba475d0",
+"file_name": "TCGA-MA-AA41-01Z-00-DX1.0BF79910-1A5B-49DB-96B9-53BE450371CE.svs",
+"file_size": 1778983491,
+"patient": "TCGA-MA-AA41"
+},
+{
+"file_id": "7a0bd065-f980-4b17-9e49-d8bd3f7d4da1",
+"file_name": "TCGA-EA-A410-01Z-00-DX1.40217EF9-3F9A-4669-A78E-AC851F62E532.svs",
+"file_size": 1406074863,
+"patient": "TCGA-EA-A410"
+},
+{
+"file_id": "a63b6131-6667-4a0a-88f3-e5ff1131175b",
+"file_name": "TCGA-C5-A1BN-01Z-00-DX1.75ED1BD9-C458-42D3-8A98-8FE41BB9CC2E.svs",
+"file_size": 106695804,
+"patient": "TCGA-C5-A1BN"
+},
+{
+"file_id": "1bf1dc74-163c-4679-bfac-b989344f4163",
+"file_name": "TCGA-DG-A2KJ-01Z-00-DX1.3BAFB571-9A8B-4757-ABAD-7C44E2FA36AF.svs",
+"file_size": 199236540,
+"patient": "TCGA-DG-A2KJ"
+},
+{
+"file_id": "fc037dde-4333-4ab7-b3a9-2b596cd16799",
+"file_name": "TCGA-C5-A8XK-01Z-00-DX1.DF0D3695-161F-4873-BAE9-27CEE0D4A7A0.svs",
+"file_size": 45633948,
+"patient": "TCGA-C5-A8XK"
+},
+{
+"file_id": "f18ff6b1-5907-4841-b2d6-81b955c2f8b7",
+"file_name": "TCGA-EA-A4BA-01Z-00-DX1.7EB090B2-E79E-417F-A871-247353679D7B.svs",
+"file_size": 772606405,
+"patient": "TCGA-EA-A4BA"
+},
+{
+"file_id": "15d05d56-4f2e-4210-9e3f-9569cce0c880",
+"file_name": "TCGA-FU-A23L-01Z-00-DX1.8E5867F8-C381-443A-9FDB-1BA352CCCBAE.svs",
+"file_size": 386019648,
+"patient": "TCGA-FU-A23L"
+},
+{
+"file_id": "bc8088e1-d83a-41be-a102-eb1cadf7e534",
+"file_name": "TCGA-VS-A954-01Z-00-DX1.256F0EB9-E7C2-40FF-9A75-25BA1A590556.svs",
+"file_size": 638404677,
+"patient": "TCGA-VS-A954"
+},
+{
+"file_id": "b7d512db-6be3-4c2a-a6f0-ca4b96cb0c8c",
+"file_name": "TCGA-VS-A9UY-01Z-00-DX1.6EB5B19F-98C8-4B9C-8FF4-F53ACD163BE5.svs",
+"file_size": 79178541,
+"patient": "TCGA-VS-A9UY"
+},
+{
+"file_id": "69037019-9df5-493e-8067-d4078d78e518",
+"file_name": "TCGA-MA-AA3X-01Z-00-DX1.44657CDB-53F1-4DED-AE54-2251118565EA.svs",
+"file_size": 1661668707,
+"patient": "TCGA-MA-AA3X"
+},
+{
+"file_id": "f2b1ba29-5366-4606-ad87-9b509ca95378",
+"file_name": "TCGA-ZJ-AAX8-01Z-00-DX1.CE816E37-988E-4969-A8A8-F2DA0FB8F704.svs",
+"file_size": 345330576,
+"patient": "TCGA-ZJ-AAX8"
+},
+{
+"file_id": "0fbcb861-74eb-4179-bcf3-5826404ebef3",
+"file_name": "TCGA-VS-A9V1-01Z-00-DX1.BEA16277-7AE1-4149-90BA-E4FDAEF4235F.svs",
+"file_size": 124275853,
+"patient": "TCGA-VS-A9V1"
+},
+{
+"file_id": "0297988d-fb09-4aa1-9b9c-9a60fc913fa0",
+"file_name": "TCGA-C5-A7X5-01Z-00-DX1.C1E65119-AF9B-457E-8864-17A782BBC9D2.svs",
+"file_size": 50169558,
+"patient": "TCGA-C5-A7X5"
+},
+{
+"file_id": "c6409692-b544-4f87-9c40-3db6e2c4a89d",
+"file_name": "TCGA-MY-A913-01Z-00-DX1.7A19D2C6-CC5F-4DF5-AFF8-B390C0291C0E.svs",
+"file_size": 773471505,
+"patient": "TCGA-MY-A913"
+},
+{
+"file_id": "07ed829d-2ef0-4792-b8e2-be3678fa6f52",
+"file_name": "TCGA-C5-A7UI-01Z-00-DX1.15F300B4-2C82-4D3E-9011-285AF996A475.svs",
+"file_size": 2028393599,
+"patient": "TCGA-C5-A7UI"
+},
+{
+"file_id": "d68e14bb-258b-4ac8-b48a-d81df148998d",
+"file_name": "TCGA-FU-A2QG-01Z-00-DX1.C3250B28-88A1-4EEC-9854-22FA371DB9AA.svs",
+"file_size": 479913034,
+"patient": "TCGA-FU-A2QG"
+},
+{
+"file_id": "1cc69b2b-1f6c-4d9d-a051-55ef3a1de5cc",
+"file_name": "TCGA-EA-A44S-01Z-00-DX1.7AE8EECF-A35D-4111-990C-2819B20F79F6.svs",
+"file_size": 1637654491,
+"patient": "TCGA-EA-A44S"
+},
+{
+"file_id": "08d0f11b-b6d0-4627-9a44-3d511f623458",
+"file_name": "TCGA-C5-A7CH-01Z-00-DX1.135C076E-0B56-415F-9693-74730157730F.svs",
+"file_size": 100999536,
+"patient": "TCGA-C5-A7CH"
+},
+{
+"file_id": "b6c8e60d-65a5-40af-83ca-1d9b5c4889ea",
+"file_name": "TCGA-C5-A1BQ-01Z-00-DX1.72164F1F-956F-4C46-A7B7-CBF8DBEC2E56.svs",
+"file_size": 457023672,
+"patient": "TCGA-C5-A1BQ"
+},
+{
+"file_id": "6ebc0691-fb32-45d4-9a4b-d4aeb475ddf6",
+"file_name": "TCGA-LP-A4AU-01Z-00-DX1.6E74590D-7AE0-451B-A340-D6C0B1C46E05.svs",
+"file_size": 1042558142,
+"patient": "TCGA-LP-A4AU"
+},
+{
+"file_id": "3fef4272-29d0-4aa6-b258-28f215b61ec3",
+"file_name": "TCGA-HG-A2PA-01Z-00-DX1.CA661EA3-16E7-4DA6-A791-193DCA5A819C.svs",
+"file_size": 1772727465,
+"patient": "TCGA-HG-A2PA"
+},
+{
+"file_id": "306f33e0-2e4d-4b16-b422-6df8b5d61afa",
+"file_name": "TCGA-ZJ-AAXU-01Z-00-DX1.A692FCB2-F9FC-4328-9E81-60C7D44094EB.svs",
+"file_size": 135930054,
+"patient": "TCGA-ZJ-AAXU"
+},
+{
+"file_id": "e185f9c9-a0c9-4878-9e06-a1de38ec350c",
+"file_name": "TCGA-C5-A2LY-01Z-00-DX1.14B39C98-A637-44DB-93F3-7904A7F08182.svs",
+"file_size": 959261272,
+"patient": "TCGA-C5-A2LY"
+},
+{
+"file_id": "d8b24b12-5178-4d37-9f71-22039eedd931",
+"file_name": "TCGA-ZJ-AAXA-01Z-00-DX1.D8B65F94-452F-44CB-9EAD-74695FD92B78.svs",
+"file_size": 1253404766,
+"patient": "TCGA-ZJ-AAXA"
+},
+{
+"file_id": "8f33e0af-f6a5-43b9-b80b-500b9db228c6",
+"file_name": "TCGA-DS-A0VM-01Z-00-DX2.02913549-89AB-4963-BED2-3E0D8AE414E7.svs",
+"file_size": 2082985601,
+"patient": "TCGA-DS-A0VM"
+},
+{
+"file_id": "cf8014a8-932b-4a22-831d-868d329e2946",
+"file_name": "TCGA-DS-A1OD-01Z-00-DX1.69DC90EF-A061-4862-A97A-EE184349C079.svs",
+"file_size": 2770800369,
+"patient": "TCGA-DS-A1OD"
+},
+{
+"file_id": "e8761502-b392-4d5f-92a6-79461ab1828b",
+"file_name": "TCGA-MA-AA43-01Z-00-DX1.ABDB39DC-D3A5-4B34-B573-C918D9783FFA.svs",
+"file_size": 470473855,
+"patient": "TCGA-MA-AA43"
+},
+{
+"file_id": "55891523-4e81-455d-b774-b39b05a58d45",
+"file_name": "TCGA-LP-A4AV-01Z-00-DX1.42D4222F-9534-48B5-8478-2BA6E25F32BA.svs",
+"file_size": 271043210,
+"patient": "TCGA-LP-A4AV"
+},
+{
+"file_id": "c9e5ce10-d474-46cb-8a0e-e1ed064528a7",
+"file_name": "TCGA-VS-A959-01Z-00-DX1.80E1CBEA-86F9-473B-8788-0D7D1B5A923C.svs",
+"file_size": 145929793,
+"patient": "TCGA-VS-A959"
+},
+{
+"file_id": "99147d7a-78b3-46ae-a2b9-61abf8edef60",
+"file_name": "TCGA-VS-A9UP-01Z-00-DX1.D5A56C98-7E32-47B5-B918-98A5D730C276.svs",
+"file_size": 97406449,
+"patient": "TCGA-VS-A9UP"
+},
+{
+"file_id": "dd6fcae3-9900-429b-b89b-fd04146e3d7f",
+"file_name": "TCGA-C5-A7CG-01Z-00-DX1.42D2FD26-D8ED-49DA-AEF0-FCAD9DB6B4BD.svs",
+"file_size": 125929370,
+"patient": "TCGA-C5-A7CG"
+},
+{
+"file_id": "d02056a0-2356-4f9c-82a1-2eaa5c6e1282",
+"file_name": "TCGA-Q1-A5R1-01Z-00-DX1.25DCB2F6-6F57-4D78-A801-38910AFF6564.svs",
+"file_size": 1540392881,
+"patient": "TCGA-Q1-A5R1"
+},
+{
+"file_id": "7964961d-e1e4-409c-b5f5-bb76ab21d6ba",
+"file_name": "TCGA-Q1-A5R2-01Z-00-DX1.FED4C720-A758-4C81-ABC0-48B9F995506A.svs",
+"file_size": 159344599,
+"patient": "TCGA-Q1-A5R2"
+},
+{
+"file_id": "8a272ee7-5044-4773-93b3-9d68ffa6a82b",
+"file_name": "TCGA-C5-A8XH-01Z-00-DX1.BF77955E-29C9-4D06-8FD4-A14B089B2BCE.svs",
+"file_size": 51886104,
+"patient": "TCGA-C5-A8XH"
+},
+{
+"file_id": "61fecb7f-38e7-4aed-9707-46777a7ce063",
+"file_name": "TCGA-C5-A2LS-01Z-00-DX1.9856EC9C-04C8-4784-B294-0D515F20A6AF.svs",
+"file_size": 903982150,
+"patient": "TCGA-C5-A2LS"
+},
+{
+"file_id": "ef383dd4-a453-4683-bd30-7501faae9e24",
+"file_name": "TCGA-ZJ-AAX4-01Z-00-DX1.CD3F654C-40AB-4216-B35C-7CCD0BE34500.svs",
+"file_size": 138659014,
+"patient": "TCGA-ZJ-AAX4"
+},
+{
+"file_id": "c887f292-724f-4302-9f3a-3f9f6ba45bbb",
+"file_name": "TCGA-JW-AAVH-01Z-00-DX1.7E15119B-59A5-48EC-8BEC-987F394CD004.svs",
+"file_size": 2087657651,
+"patient": "TCGA-JW-AAVH"
+},
+{
+"file_id": "f5234bca-6eea-46a1-b2e9-c7f45f69e837",
+"file_name": "TCGA-C5-A0TN-01Z-00-DX1.D5AB52B6-AD7D-494F-B1AC-E3A72EAD9F51.svs",
+"file_size": 3004179225,
+"patient": "TCGA-C5-A0TN"
+},
+{
+"file_id": "e8fcdaa9-5f5d-4e89-8757-06184c6308c3",
+"file_name": "TCGA-JX-A3Q0-01Z-00-DX1.F848EB8C-256B-4205-B34A-9461E16F6744.svs",
+"file_size": 356964892,
+"patient": "TCGA-JX-A3Q0"
+},
+{
+"file_id": "6f086685-0c6f-4efa-b115-799c7e18fdde",
+"file_name": "TCGA-C5-A1BF-01Z-00-DX1.293186DB-FB68-4C45-91FC-5C0A789B1D2D.svs",
+"file_size": 891440466,
+"patient": "TCGA-C5-A1BF"
+},
+{
+"file_id": "76833dd0-96fe-48a8-91de-d167dc297135",
+"file_name": "TCGA-C5-A1MJ-01Z-00-DX1.727E1B5B-6DBE-4D79-B8D9-0C6C9BFA3204.svs",
+"file_size": 1518965908,
+"patient": "TCGA-C5-A1MJ"
+},
+{
+"file_id": "f41b1ff2-e641-4fdb-b3fd-296a9c3b7e11",
+"file_name": "TCGA-C5-A1MH-01Z-00-DX1.3DCE5241-5E79-4FCB-9D98-063F7121CE8D.svs",
+"file_size": 762074800,
+"patient": "TCGA-C5-A1MH"
+},
+{
+"file_id": "ea1556f7-77e2-4cbf-927c-2bb263655cae",
+"file_name": "TCGA-LP-A4AX-01Z-00-DX1.63D0B7FC-8A6C-40F8-95A4-1F5D9C6FB5D2.svs",
+"file_size": 988968390,
+"patient": "TCGA-LP-A4AX"
+},
+{
+"file_id": "f44eb7cd-f7f4-4bf7-ab6e-9784cbb383e9",
+"file_name": "TCGA-EA-A5ZD-01Z-00-DX1.0F22F099-E562-4AF5-9DE9-46667A4B25B0.svs",
+"file_size": 2760468461,
+"patient": "TCGA-EA-A5ZD"
+},
+{
+"file_id": "c220d9b3-f9e6-45d3-829d-c28b424b8c4d",
+"file_name": "TCGA-VS-A950-01Z-00-DX1.F46A6D25-A35B-459E-A28C-246F4204ED3B.svs",
+"file_size": 275583637,
+"patient": "TCGA-VS-A950"
+},
+{
+"file_id": "0a4949d2-5c61-409e-bb7f-20b15d096d8a",
+"file_name": "TCGA-Q1-A73P-01Z-00-DX1.2E8DD02B-4F5D-4E13-91DB-D9E2373B645F.svs",
+"file_size": 1437376117,
+"patient": "TCGA-Q1-A73P"
+},
+{
+"file_id": "7267f2a1-5f6d-4756-88f0-4209ba99827e",
+"file_name": "TCGA-EX-A449-01Z-00-DX1.5B2B2644-D7DB-4309-BF64-F40EADFA21ED.svs",
+"file_size": 763711288,
+"patient": "TCGA-EX-A449"
+},
+{
+"file_id": "de7ebd5e-d4c3-4f9c-bd03-358bb81dec0e",
+"file_name": "TCGA-Q1-A73Q-01Z-00-DX1.E39029C5-48EE-466B-A11B-B884A83250F5.svs",
+"file_size": 1474719385,
+"patient": "TCGA-Q1-A73Q"
+},
+{
+"file_id": "34928650-c6bf-4acb-937b-0efcfba34a17",
+"file_name": "TCGA-Q1-A6DW-01Z-00-DX1.5F92312A-1AAF-419F-9D1A-196A6C0D5337.svs",
+"file_size": 725336487,
+"patient": "TCGA-Q1-A6DW"
+},
+{
+"file_id": "a28ecdcb-285a-44fb-a2df-8c447d94b755",
+"file_name": "TCGA-VS-A8Q9-01Z-00-DX1.0F8698B6-8698-4698-87CC-ECD4C1C4AF0B.svs",
+"file_size": 142896857,
+"patient": "TCGA-VS-A8Q9"
+},
+{
+"file_id": "40dd8daa-0820-4774-b12f-ed54a74dbee9",
+"file_name": "TCGA-FU-A3WB-01Z-00-DX1.692AD3D1-6605-46CC-A899-48E952C6F80A.svs",
+"file_size": 503715986,
+"patient": "TCGA-FU-A3WB"
+},
+{
+"file_id": "21c14796-1789-4b72-848b-9c128400834a",
+"file_name": "TCGA-ZJ-AAXT-01Z-00-DX1.75149994-F297-4DAA-9E71-87FDA73740AF.svs",
+"file_size": 221895330,
+"patient": "TCGA-ZJ-AAXT"
+},
+{
+"file_id": "f44ba9d1-eddf-463c-a820-7a592667321d",
+"file_name": "TCGA-VS-A9UH-01Z-00-DX1.CB6C2531-2041-477C-9524-3DB427BB3B23.svs",
+"file_size": 370647979,
+"patient": "TCGA-VS-A9UH"
+},
+{
+"file_id": "62e64966-29c6-4ca6-9834-05606b4dd119",
+"file_name": "TCGA-ZJ-AAXN-01Z-00-DX1.47F380CB-458E-45C9-BE7F-E4A02D384FFC.svs",
+"file_size": 554820226,
+"patient": "TCGA-ZJ-AAXN"
+},
+{
+"file_id": "45c871dd-68b9-4a89-bda4-a3be23d6d049",
+"file_name": "TCGA-VS-A8Q8-01Z-00-DX1.F47487F3-799F-4701-A066-8167E41F78C9.svs",
+"file_size": 1878622831,
+"patient": "TCGA-VS-A8Q8"
+},
+{
+"file_id": "ec657e09-f2dd-44ee-8c48-fda566233859",
+"file_name": "TCGA-VS-A9U7-01Z-00-DX1.D89A63FB-BA2A-4A04-B89D-CD986B173C7F.svs",
+"file_size": 237787319,
+"patient": "TCGA-VS-A9U7"
+},
+{
+"file_id": "7fcad491-aa10-4ab3-88fb-dd87866a41d7",
+"file_name": "TCGA-FU-A3YQ-01Z-00-DX1.6ABB4FDF-5335-48DF-8B0B-B167E673D52B.svs",
+"file_size": 546106358,
+"patient": "TCGA-FU-A3YQ"
+},
+{
+"file_id": "040229b3-224c-4107-bd33-0854196b6423",
+"file_name": "TCGA-VS-A8EI-01Z-00-DX1.8DD9CBFB-C3B2-48D0-ADEE-046197F481A7.svs",
+"file_size": 54328093,
+"patient": "TCGA-VS-A8EI"
+},
+{
+"file_id": "ecf5e064-22ee-4175-9b4f-eb5889d73e17",
+"file_name": "TCGA-C5-A7UH-01Z-00-DX1.861C8F5A-5DDA-43EA-8266-0B134B0FE8EF.svs",
+"file_size": 69837424,
+"patient": "TCGA-C5-A7UH"
+},
+{
+"file_id": "d9de5a7a-b4a1-4fcb-8764-57da7c344f54",
+"file_name": "TCGA-FU-A5XV-01Z-00-DX1.42E46204-02C8-4BD4-B14C-4A77895EECA5.svs",
+"file_size": 54871668,
+"patient": "TCGA-FU-A5XV"
+},
+{
+"file_id": "3b647c83-25ca-45d7-82c6-edbc0a7984e5",
+"file_name": "TCGA-VS-A958-01Z-00-DX1.A1210E5C-5F29-450B-A1A8-FE79DA8194B2.svs",
+"file_size": 377072375,
+"patient": "TCGA-VS-A958"
+},
+{
+"file_id": "05c3cb03-5eb7-4b48-acfb-f66abab9d502",
+"file_name": "TCGA-VS-A9U6-01Z-00-DX1.8F1DA05E-6EDD-4B5E-B4A0-2A307A89E66F.svs",
+"file_size": 485530335,
+"patient": "TCGA-VS-A9U6"
+},
+{
+"file_id": "37f5e1a2-4ac3-4b6b-a725-258c96d74037",
+"file_name": "TCGA-EA-A3HU-01Z-00-DX1.74B5BF15-FB92-4426-99F3-C3D58CD9FE18.svs",
+"file_size": 1066637521,
+"patient": "TCGA-EA-A3HU"
+},
+{
+"file_id": "dc960749-7440-489c-8861-1fbf07323fd1",
+"file_name": "TCGA-Q1-A73S-01Z-00-DX1.D74CFF58-A032-45D2-98FA-4B4D9AB90069.svs",
+"file_size": 2593602457,
+"patient": "TCGA-Q1-A73S"
+},
+{
+"file_id": "92333ba0-aba2-481e-b0d4-2a25a308add8",
+"file_name": "TCGA-JX-A5QV-01Z-00-DX1.90769414-2C5C-4BAA-A432-9FC0A15EEF5A.svs",
+"file_size": 97984944,
+"patient": "TCGA-JX-A5QV"
+},
+{
+"file_id": "93a94258-07c2-44eb-a853-9be559bbd536",
+"file_name": "TCGA-VS-A9UR-01Z-00-DX1.8475AB5B-6699-4F92-B5F8-7B8A7DF61942.svs",
+"file_size": 78910231,
+"patient": "TCGA-VS-A9UR"
+},
+{
+"file_id": "301e9d0c-7e31-4cde-bcb4-4b1cfc5d690b",
+"file_name": "TCGA-VS-A9V0-01Z-00-DX1.880F6655-0F7A-4D47-A6E0-1065BA008C2A.svs",
+"file_size": 329138223,
+"patient": "TCGA-VS-A9V0"
+},
+{
+"file_id": "721a90df-5189-4269-a31a-b65c3460be65",
+"file_name": "TCGA-DS-A7WI-01Z-00-DX1.0B562A1C-1C0A-46B1-8F40-BE134929D036.svs",
+"file_size": 1525505471,
+"patient": "TCGA-DS-A7WI"
+},
+{
+"file_id": "615c474b-9660-41bb-bb9f-d96d2be29782",
+"file_name": "TCGA-C5-A1MK-01Z-00-DX1.2C5781B3-C7E1-46CE-8853-E99497A60571.svs",
+"file_size": 106806720,
+"patient": "TCGA-C5-A1MK"
+},
+{
+"file_id": "917d1074-def7-4950-83eb-44896bf7ee8a",
+"file_name": "TCGA-IR-A3LK-01Z-00-DX1.5BD14F93-80DE-47A5-9582-611BA43D81B3.svs",
+"file_size": 724837376,
+"patient": "TCGA-IR-A3LK"
+},
+{
+"file_id": "c64c19d9-71b3-43d3-af51-d519868ecad9",
+"file_name": "TCGA-MY-A913-01Z-00-DX3.19ACBF59-9114-4980-A44C-5ACF414A09CF.svs",
+"file_size": 387342785,
+"patient": "TCGA-MY-A913"
+},
+{
+"file_id": "48d8e46d-b976-4089-bffb-6567da7c016c",
+"file_name": "TCGA-UC-A7PI-01Z-00-DX1.4DAADDC6-B5F3-4509-943C-8D62771882FA.svs",
+"file_size": 1396584438,
+"patient": "TCGA-UC-A7PI"
+},
+{
+"file_id": "417c2643-1744-4e9f-915e-ea39c233f886",
+"file_name": "TCGA-C5-A7CM-01Z-00-DX1.A1886113-2505-4EE3-8170-389AB304EE6C.svs",
+"file_size": 745898087,
+"patient": "TCGA-C5-A7CM"
+},
+{
+"file_id": "327f4dc9-5461-44a4-8c29-f16757e5bde1",
+"file_name": "TCGA-Q1-A6DV-01Z-00-DX1.A31CD86F-703A-462F-8608-E7729607A325.svs",
+"file_size": 1589328425,
+"patient": "TCGA-Q1-A6DV"
+},
+{
+"file_id": "3aa7acc4-3a87-436e-bd3c-959189c1ea0b",
+"file_name": "TCGA-C5-A7UE-01Z-00-DX1.7C6A6BB7-0BA8-47A1-A712-21D889293AFE.svs",
+"file_size": 356949168,
+"patient": "TCGA-C5-A7UE"
+},
+{
+"file_id": "9030310b-993a-4a25-83d5-3b2d272ffec4",
+"file_name": "TCGA-HG-A9SC-01Z-00-DX1.7C75026C-7A7B-4129-87AF-643B68857837.svs",
+"file_size": 1481095081,
+"patient": "TCGA-HG-A9SC"
+},
+{
+"file_id": "cc9bc029-b1e8-423c-9c86-4e6380324299",
+"file_name": "TCGA-C5-A7XC-01Z-00-DX1.C73CA509-2FE4-422A-82F3-851A240AB170.svs",
+"file_size": 489284872,
+"patient": "TCGA-C5-A7XC"
+},
+{
+"file_id": "e4f0cc78-7022-4439-9e0a-ee04e3ac5711",
+"file_name": "TCGA-C5-A3HD-01Z-00-DX1.11EECACD-371A-4B16-A21A-8E2A2258D3A9.svs",
+"file_size": 68939402,
+"patient": "TCGA-C5-A3HD"
+},
+{
+"file_id": "8279a337-f7b1-4107-be4a-f906aef442f5",
+"file_name": "TCGA-VS-A94Y-01Z-00-DX1.0A4D4E4D-DD01-4692-BE70-1D08CC648361.svs",
+"file_size": 363777079,
+"patient": "TCGA-VS-A94Y"
+},
+{
+"file_id": "dc93b1a8-958e-4832-b3d7-6bb290f00072",
+"file_name": "TCGA-EA-A5O9-01Z-00-DX1.9694E52A-60A4-4044-90B5-64C11460CAD2.svs",
+"file_size": 892689355,
+"patient": "TCGA-EA-A5O9"
+},
+{
+"file_id": "02e2c024-b7bc-4c3b-b41b-2f7d56675437",
+"file_name": "TCGA-EX-A1H6-01Z-00-DX1.C7BFF24E-B6DD-41D9-BACF-CE64989FC10A.svs",
+"file_size": 596990004,
+"patient": "TCGA-EX-A1H6"
+},
+{
+"file_id": "476dc459-9141-4a76-84de-a6b1cb5d85da",
+"file_name": "TCGA-VS-A8QF-01Z-00-DX1.D8DB41E0-8C0F-4394-A2A2-8721BE35644B.svs",
+"file_size": 164406353,
+"patient": "TCGA-VS-A8QF"
+},
+{
+"file_id": "a7c4a3f4-c6a2-40dd-b43e-a3681984ec06",
+"file_name": "TCGA-VS-A94X-01Z-00-DX1.2AA0960D-88B0-46CC-B57C-B423BA524527.svs",
+"file_size": 304369333,
+"patient": "TCGA-VS-A94X"
+},
+{
+"file_id": "441514f2-9c7f-493f-9bfb-5b0827c33e99",
+"file_name": "TCGA-DR-A0ZL-01Z-00-DX1.C11BCD07-A8F4-4F1D-9AE2-5A118E8AE95C.svs",
+"file_size": 2561416836,
+"patient": "TCGA-DR-A0ZL"
+},
+{
+"file_id": "badcee03-6ee4-46b7-92cc-b372fbddbfaf",
+"file_name": "TCGA-VS-A9UU-01Z-00-DX1.BA1B42BF-2D2F-4167-83FF-D6C7F20AE918.svs",
+"file_size": 138596979,
+"patient": "TCGA-VS-A9UU"
+},
+{
+"file_id": "c39c8ced-83da-4387-aaa5-bef4c8504267",
+"file_name": "TCGA-BI-A0VS-01Z-00-DX1.C1E1F2D2-4F9F-42A2-914F-75ED20A1DB61.svs",
+"file_size": 94528371,
+"patient": "TCGA-BI-A0VS"
+},
+{
+"file_id": "dcb23ced-15c7-48a9-b6ae-0d3c81870210",
+"file_name": "TCGA-JW-A5VL-01Z-00-DX1.93E521AE-1E55-4FBF-A298-78C08ABCB076.svs",
+"file_size": 298095957,
+"patient": "TCGA-JW-A5VL"
+},
+{
+"file_id": "6302479e-2eff-4dcf-bd74-dbe9ee0a02f8",
+"file_name": "TCGA-EA-A3Y4-01Z-00-DX1.05FCBE75-3B24-4905-96D7-E9676EF69003.svs",
+"file_size": 1922513295,
+"patient": "TCGA-EA-A3Y4"
+},
+{
+"file_id": "75c0e41c-5d67-4d64-aac5-451a168a281d",
+"file_name": "TCGA-C5-A1MF-01Z-00-DX1.8C787217-8C11-4296-A955-45DA0B17C2BA.svs",
+"file_size": 147670116,
+"patient": "TCGA-C5-A1MF"
+},
+{
+"file_id": "a6372a44-4616-4c53-8b9a-c832371e9eaa",
+"file_name": "TCGA-IR-A3LC-01Z-00-DX1.D5E87530-B079-4374-9DFE-4100CE6A4CDA.svs",
+"file_size": 766412300,
+"patient": "TCGA-IR-A3LC"
+},
+{
+"file_id": "00af722b-dd64-4909-92fa-27116bd2d728",
+"file_name": "TCGA-FU-A3HZ-01Z-00-DX1.1E78D8EF-B1FF-49AC-9EC4-D6CC2CD5D170.svs",
+"file_size": 538854312,
+"patient": "TCGA-FU-A3HZ"
+},
+{
+"file_id": "222e3e48-1f24-4933-add6-de57e7e6d4f2",
+"file_name": "TCGA-EA-A3HQ-01Z-00-DX1.13225BE1-091D-41DA-8B4D-C91B1A0CC9D6.svs",
+"file_size": 1672117379,
+"patient": "TCGA-EA-A3HQ"
+},
+{
+"file_id": "7fce16e9-784d-4fa3-bde2-e6cc96642190",
+"file_name": "TCGA-IR-A3LI-01Z-00-DX1.D8DFF41A-2F52-416D-99A6-241EEEB42B7A.svs",
+"file_size": 673849348,
+"patient": "TCGA-IR-A3LI"
+},
+{
+"file_id": "5878d9aa-b549-4eb3-b9f3-809ed8ffe2b0",
+"file_name": "TCGA-FU-A3TQ-01Z-00-DX1.8A9BD5E8-CBFF-4AFB-848C-6F44F8F46129.svs",
+"file_size": 241915632,
+"patient": "TCGA-FU-A3TQ"
+},
+{
+"file_id": "032b51c0-415d-405c-9105-d3633f2b9ac7",
+"file_name": "TCGA-EX-A1H5-01Z-00-DX1.B82669F8-69A2-414F-872F-F51CF3B2E34A.svs",
+"file_size": 519771343,
+"patient": "TCGA-EX-A1H5"
+},
+{
+"file_id": "9d0059f8-3dd2-40ef-acd6-3da6dae076d8",
+"file_name": "TCGA-LP-A4AW-01Z-00-DX1.EBEB0F74-3F52-4A55-8633-08B3DBA3D731.svs",
+"file_size": 1233614138,
+"patient": "TCGA-LP-A4AW"
+},
+{
+"file_id": "39c1e6be-e703-4de4-a25d-36ea6ffd3722",
+"file_name": "TCGA-FU-A57G-01Z-00-DX1.3007337B-A044-4831-B957-F8740E9ACB4E.svs",
+"file_size": 188721186,
+"patient": "TCGA-FU-A57G"
+},
+{
+"file_id": "98707209-72ca-4cb7-b569-3314bd5d53be",
+"file_name": "TCGA-EA-A3QD-01Z-00-DX1.247BDFE4-6352-4531-83CC-D30D5945CAE2.svs",
+"file_size": 851779227,
+"patient": "TCGA-EA-A3QD"
+},
+{
+"file_id": "245e1da5-0b4d-459b-983b-fff3813ea98f",
+"file_name": "TCGA-FU-A23K-01Z-00-DX1.DC2AFA87-14DE-456D-8900-52F91846EC96.svs",
+"file_size": 221803528,
+"patient": "TCGA-FU-A23K"
+},
+{
+"file_id": "4f72748a-2c51-4022-a105-e3f09dbbd4a7",
+"file_name": "TCGA-VS-A952-01Z-00-DX1.3C30EAEB-6231-4913-B63D-A06954BB717F.svs",
+"file_size": 209937413,
+"patient": "TCGA-VS-A952"
+},
+{
+"file_id": "6edad00e-0e5b-42bc-a09d-ea81b1011c20",
+"file_name": "TCGA-C5-A1MI-01Z-00-DX1.93D2D53E-C990-4CEE-AF61-A841A3798A74.svs",
+"file_size": 204765190,
+"patient": "TCGA-C5-A1MI"
+},
+{
+"file_id": "25261acf-775a-47a4-99a0-6e2769da5d1e",
+"file_name": "TCGA-VS-A9UV-01Z-00-DX1.D54DF95F-F73D-45F4-A291-6F001004119F.svs",
+"file_size": 248687307,
+"patient": "TCGA-VS-A9UV"
+},
+{
+"file_id": "48d97a77-c003-4daf-a17d-bc911744e962",
+"file_name": "TCGA-DS-A1O9-01Z-00-DX1.6A00B44C-75A7-4949-8331-645EEA70DE91.svs",
+"file_size": 2261484643,
+"patient": "TCGA-DS-A1O9"
+},
+{
+"file_id": "1b85f8c4-d60e-4fe9-bb4f-fc1875ef5ca3",
+"file_name": "TCGA-C5-A905-01Z-00-DX1.CD4B818F-C70D-40C9-9968-45DF22F1B149.svs",
+"file_size": 425468832,
+"patient": "TCGA-C5-A905"
+},
+{
+"file_id": "f5682133-5233-41a9-81e9-21e468fe39c4",
+"file_name": "TCGA-Q1-A73R-01Z-00-DX1.1BF1893C-AC21-4FB2-A568-F71B75350374.svs",
+"file_size": 755897183,
+"patient": "TCGA-Q1-A73R"
+},
+{
+"file_id": "5ee98d40-3bcf-475e-bf11-baf5ebd6f697",
+"file_name": "TCGA-Q1-A73O-01Z-00-DX1.305629EA-C987-4464-A4AD-730DFEB6CD0C.svs",
+"file_size": 824652001,
+"patient": "TCGA-Q1-A73O"
+},
+{
+"file_id": "f4bac606-8f20-4642-81a2-31f0dbc37866",
+"file_name": "TCGA-DG-A2KK-01Z-00-DX1.248D92C3-AD5B-4F3C-AE5C-6F8C70C7AE87.svs",
+"file_size": 310375122,
+"patient": "TCGA-DG-A2KK"
+},
+{
+"file_id": "e4ec449c-992e-437a-90bc-b9e1336997bd",
+"file_name": "TCGA-JW-A5VH-01Z-00-DX1.1A81423C-5E6B-4766-947B-E7E32A7CDBA6.svs",
+"file_size": 519688489,
+"patient": "TCGA-JW-A5VH"
+},
+{
+"file_id": "50a9d9cc-ca23-493a-85ec-ac6dbf43ce33",
+"file_name": "TCGA-C5-A1M5-01Z-00-DX1.37D62003-2428-42E7-8396-72C3C04F7E68.svs",
+"file_size": 2419344234,
+"patient": "TCGA-C5-A1M5"
+},
+{
+"file_id": "9b301c2e-cf6f-47df-8767-cce1099e1afb",
+"file_name": "TCGA-Q1-A6DT-01Z-00-DX1.4790D582-87FA-4684-AA0B-81C294FBF522.svs",
+"file_size": 1513241179,
+"patient": "TCGA-Q1-A6DT"
+},
+{
+"file_id": "04bf9ef4-b261-4df9-9b7a-b9f6d7fb1d45",
+"file_name": "TCGA-VS-A8EG-01Z-00-DX1.B7697DF5-A36B-43A3-B043-A0CC174AFA78.svs",
+"file_size": 291063361,
+"patient": "TCGA-VS-A8EG"
+},
+{
+"file_id": "6bb0727a-bfcd-4185-8d63-c5669e0ac295",
+"file_name": "TCGA-IR-A3LA-01Z-00-DX1.D468114A-B28D-4F61-9582-2D0FC9BDA922.svs",
+"file_size": 2040849797,
+"patient": "TCGA-IR-A3LA"
+},
+{
+"file_id": "ec5d1ec3-e890-4462-a478-6644df0e6b27",
+"file_name": "TCGA-C5-A2LV-01Z-00-DX1.B8C938D3-FCD8-43C9-8520-6645875FCD30.svs",
+"file_size": 1154229732,
+"patient": "TCGA-C5-A2LV"
+},
+{
+"file_id": "2afd2412-a4ef-496a-aa52-f9cdf4c5a12f",
+"file_name": "TCGA-IR-A3LL-01Z-00-DX1.FBAC6F9B-CFA0-45F6-BBDD-10D69D5DB975.svs",
+"file_size": 1010610392,
+"patient": "TCGA-IR-A3LL"
+},
+{
+"file_id": "5da35908-e93b-4356-87ca-d283374f1fdb",
+"file_name": "TCGA-C5-A902-01Z-00-DX1.60DE8B66-8381-4218-8CA3-63CDB2EE358E.svs",
+"file_size": 791003461,
+"patient": "TCGA-C5-A902"
+},
+{
+"file_id": "903ba271-9276-4ab2-9e9e-795ab8c04b64",
+"file_name": "TCGA-C5-A1MQ-01Z-00-DX1.DCC979DF-17B9-4C2C-BF99-84CE0CF13F62.svs",
+"file_size": 610214257,
+"patient": "TCGA-C5-A1MQ"
+},
+{
+"file_id": "5812e049-4510-4c07-8ed5-78c59da6bf50",
+"file_name": "TCGA-C5-A3HF-01Z-00-DX1.2E520845-B9F6-4E56-80C8-2742DE6DF22B.svs",
+"file_size": 875538450,
+"patient": "TCGA-C5-A3HF"
+},
+{
+"file_id": "0ea3f9a0-b439-4475-9269-c3c8022dd8a9",
+"file_name": "TCGA-BI-A20A-01Z-00-DX1.308DB77E-2A99-4E4F-B231-F88A0E1AA145.svs",
+"file_size": 1471954929,
+"patient": "TCGA-BI-A20A"
+},
+{
+"file_id": "1fd5ad08-ac7b-4df5-a181-25f58e1b82fc",
+"file_name": "TCGA-JW-A5VG-01Z-00-DX1.59D9AE20-FE48-44E4-B139-91BF9FD3CBD1.svs",
+"file_size": 523465365,
+"patient": "TCGA-JW-A5VG"
+},
+{
+"file_id": "283b1c36-d71a-4e35-beae-fce162a16e14",
+"file_name": "TCGA-C5-A7X3-01Z-00-DX1.70B9752B-0E55-429A-93E8-E3EE8491DDB5.svs",
+"file_size": 245005350,
+"patient": "TCGA-C5-A7X3"
+},
+{
+"file_id": "f0eaf352-757f-4dee-9625-8890419e1d6b",
+"file_name": "TCGA-MY-A5BF-01Z-00-DX2.B9688F0E-42A9-4328-BB22-6446636EFF0F.svs",
+"file_size": 1381729129,
+"patient": "TCGA-MY-A5BF"
+},
+{
+"file_id": "8c3b3974-8bf4-4c97-8783-1bfbadeae50c",
+"file_name": "TCGA-FU-A3TX-01Z-00-DX1.EE303173-5102-4633-92AA-A4C18AB1D251.svs",
+"file_size": 220332056,
+"patient": "TCGA-FU-A3TX"
+},
+{
+"file_id": "59f33881-9c29-4175-8616-2eddeb3cc351",
+"file_name": "TCGA-MY-A5BF-01Z-00-DX4.48F35F8C-450B-4851-95D0-642B2A700671.svs",
+"file_size": 1451616861,
+"patient": "TCGA-MY-A5BF"
+},
+{
+"file_id": "99c14e44-4483-4143-b2b4-73d9ad3f0698",
+"file_name": "TCGA-VS-A9UA-01Z-00-DX1.0D99930B-9559-4C54-AA22-29ABB0972577.svs",
+"file_size": 125371883,
+"patient": "TCGA-VS-A9UA"
+},
+{
+"file_id": "cf737ac4-343b-4f65-bda0-0d36d2699022",
+"file_name": "TCGA-C5-A7UC-01Z-00-DX1.C2323A50-013C-44B9-92CF-93C1C1D27352.svs",
+"file_size": 358223698,
+"patient": "TCGA-C5-A7UC"
+},
+{
+"file_id": "3c9c7394-a1a7-41e3-b3d7-4b502c6c5b6c",
+"file_name": "TCGA-PN-A8MA-01A-01-DX1.978164EB-6260-45BA-A874-FC795B72FA8C.svs",
+"file_size": 88338500,
+"patient": "TCGA-PN-A8MA"
+},
+{
+"file_id": "c89ec421-a3f9-4f88-85a1-eaf0eb8337e5",
+"file_name": "TCGA-EA-A3HS-01Z-00-DX1.F74FF288-29EB-4AEF-BC63-71A0839E5874.svs",
+"file_size": 1899807371,
+"patient": "TCGA-EA-A3HS"
+},
+{
+"file_id": "3ee04569-1641-46e3-9e97-4f293b425963",
+"file_name": "TCGA-EA-A50E-01Z-00-DX1.47E4FA53-C268-4859-ADC3-82B4BDE6BEF1.svs",
+"file_size": 2285708943,
+"patient": "TCGA-EA-A50E"
+},
+{
+"file_id": "2e2324f3-0154-41d2-b90e-868a3609227b",
+"file_name": "TCGA-C5-A1BJ-01Z-00-DX1.178689C8-25A8-4BE9-B5CF-0D04CCD65CDF.svs",
+"file_size": 859447724,
+"patient": "TCGA-C5-A1BJ"
+},
+{
+"file_id": "d292de81-d1a5-4e5e-bbe6-023caf27f1ad",
+"file_name": "TCGA-VS-A9V4-01Z-00-DX1.F71A69E3-050E-4CA9-A074-BAA03739D542.svs",
+"file_size": 211348895,
+"patient": "TCGA-VS-A9V4"
+},
+{
+"file_id": "02739e88-15df-4e7b-ac86-c0e2931bf713",
+"file_name": "TCGA-VS-A9UL-01Z-00-DX1.4348D92F-0EA0-4A98-8F5E-D52E49AF71F4.svs",
+"file_size": 341653835,
+"patient": "TCGA-VS-A9UL"
+},
+{
+"file_id": "a65e374b-ab60-4c9f-907f-86767ffc8f56",
+"file_name": "TCGA-EA-A97N-01Z-00-DX1.EC5C1041-2180-47C8-9C17-38694B8B00EE.svs",
+"file_size": 538907629,
+"patient": "TCGA-EA-A97N"
+},
+{
+"file_id": "f81623d6-a3e9-44e8-b42c-66692bc4d927",
+"file_name": "TCGA-ZJ-AAXB-01Z-00-DX1.F4167F85-902B-4E2F-B8BC-B749A53B9796.svs",
+"file_size": 658138710,
+"patient": "TCGA-ZJ-AAXB"
+},
+{
+"file_id": "47a18509-3f63-4f45-8ef1-05d4cd2faaaf",
+"file_name": "TCGA-IR-A3LF-01Z-00-DX1.ADFB9764-F018-47F5-B6BA-6EFF1079F88E.svs",
+"file_size": 2055591563,
+"patient": "TCGA-IR-A3LF"
+},
+{
+"file_id": "4f7c10c9-ccaa-46eb-b202-71b1216c61cd",
+"file_name": "TCGA-C5-A2M1-01Z-00-DX1.E03FE8EC-002B-4673-ACC5-A32F1CA94A98.svs",
+"file_size": 1820846424,
+"patient": "TCGA-C5-A2M1"
+},
+{
+"file_id": "5c245213-018c-4886-a2aa-ff50958d4769",
+"file_name": "TCGA-VS-A9UJ-01Z-00-DX1.6B3D2EB0-9B0B-4B38-ADFB-AB88E69273D6.svs",
+"file_size": 93063575,
+"patient": "TCGA-VS-A9UJ"
+},
+{
+"file_id": "837cb893-321f-45b8-a600-cff5e6a342a8",
+"file_name": "TCGA-C5-A8XI-01Z-00-DX1.7E8E0C2A-D3D4-4DCA-9B4E-70A8EBC48E67.svs",
+"file_size": 181590932,
+"patient": "TCGA-C5-A8XI"
+},
+{
+"file_id": "183d3028-d7bc-4f88-b0e5-88ae1f68dcdf",
+"file_name": "TCGA-VS-A9UI-01Z-00-DX1.271BEF13-444B-42F5-86C3-FF30D7BFD9E0.svs",
+"file_size": 222855735,
+"patient": "TCGA-VS-A9UI"
+},
+{
+"file_id": "0c3745a4-51dc-44d3-b6cf-ea5d39f33a97",
+"file_name": "TCGA-EA-A411-01Z-00-DX1.F166825A-38D6-4846-883F-74719F578A94.svs",
+"file_size": 1511434003,
+"patient": "TCGA-EA-A411"
+},
+{
+"file_id": "c1f702f4-0e6a-44db-be10-b85f15d4b2c1",
+"file_name": "TCGA-C5-A1BI-01Z-00-DX1.8BDACB17-D5CF-4462-B58F-8C1AF589E093.svs",
+"file_size": 1442501992,
+"patient": "TCGA-C5-A1BI"
+},
+{
+"file_id": "521ec86a-d501-42f0-80fc-ce1bb4bf29fe",
+"file_name": "TCGA-EA-A6QX-01Z-00-DX1.2290FFB1-4195-4A70-8472-AE7F22A64FAA.svs",
+"file_size": 1314142185,
+"patient": "TCGA-EA-A6QX"
+},
+{
+"file_id": "fee7ab8a-98dd-424c-ab08-276185d4eb7d",
+"file_name": "TCGA-ZJ-AAXD-01Z-00-DX1.D180F04D-27E4-466D-8A59-3540CCA3A065.svs",
+"file_size": 469821634,
+"patient": "TCGA-ZJ-AAXD"
+},
+{
+"file_id": "32c21e61-da69-46fc-acc1-86f1515f970f",
+"file_name": "TCGA-VS-A8EC-01Z-00-DX1.5548FB5F-FA6B-47AB-A572-356084B93FF1.svs",
+"file_size": 208643699,
+"patient": "TCGA-VS-A8EC"
+},
+{
+"file_id": "cb1c2c90-cdfb-477e-a47a-eb89383a0c34",
+"file_name": "TCGA-MY-A913-01Z-00-DX2.F5233D58-09FE-44ED-8F08-66A1BB6B33DB.svs",
+"file_size": 803127211,
+"patient": "TCGA-MY-A913"
+},
+{
+"file_id": "2071b437-0054-4021-ae8d-134345de7694",
+"file_name": "TCGA-FU-A3EO-01Z-00-DX1.55528543-84AF-49EE-8986-6519F2BFF0E1.svs",
+"file_size": 107568822,
+"patient": "TCGA-FU-A3EO"
+},
+{
+"file_id": "a821b7b7-4816-4840-b9b4-bc6374a4c6a5",
+"file_name": "TCGA-VS-A9UB-01Z-00-DX1.4BC3DADC-AFDA-4F7B-A518-83C4DC6A2669.svs",
+"file_size": 493907539,
+"patient": "TCGA-VS-A9UB"
+},
+{
+"file_id": "733525ba-9ce1-43b2-965f-8e36c43d7bc5",
+"file_name": "TCGA-VS-A957-01Z-00-DX1.FE01C75F-EAF4-4421-A250-E083BC1AFB14.svs",
+"file_size": 639852503,
+"patient": "TCGA-VS-A957"
+},
+{
+"file_id": "110cd4cd-ade8-4992-80c4-8d7c2f824dc7",
+"file_name": "TCGA-C5-A8YT-01Z-00-DX1.5609D977-4B7E-4B49-A3FB-50434D6E49F9.svs",
+"file_size": 248010634,
+"patient": "TCGA-C5-A8YT"
+},
+{
+"file_id": "8f33e8ee-e7b9-4ab6-a31e-98006ab7eb45",
+"file_name": "TCGA-DS-A7WF-01Z-00-DX1.35D29A85-846A-435E-8D51-83381C6D52E6.svs",
+"file_size": 2209161653,
+"patient": "TCGA-DS-A7WF"
+},
+{
+"file_id": "e6753ded-1bcc-4e4b-aee2-d6dda71fbcdc",
+"file_name": "TCGA-VS-A953-01Z-00-DX1.95BEC6B5-866C-4F17-B8C6-9BB53730F73E.svs",
+"file_size": 279016473,
+"patient": "TCGA-VS-A953"
+},
+{
+"file_id": "899ccf1d-ec8c-48bc-810e-a2528eaf9f7e",
+"file_name": "TCGA-FU-A3NI-01Z-00-DX1.C613997B-55E7-4B49-BF62-B961606B5CF2.svs",
+"file_size": 559452062,
+"patient": "TCGA-FU-A3NI"
+},
+{
+"file_id": "e3697fee-775d-49c7-ba38-d608cdf2fdbd",
+"file_name": "TCGA-IR-A3LH-01Z-00-DX1.38CF2E11-DE1E-4E24-964C-34861E76F9CC.svs",
+"file_size": 433322698,
+"patient": "TCGA-IR-A3LH"
+},
+{
+"file_id": "152434fe-3ccb-4e34-bb5c-60297067fb44",
+"file_name": "TCGA-C5-A7CJ-01Z-00-DX1.BEDCF053-02EE-4A5F-8134-C8E2AB556ED4.svs",
+"file_size": 718204520,
+"patient": "TCGA-C5-A7CJ"
+},
+{
+"file_id": "1ba94d1d-d6d6-492d-8670-5ec3010fc297",
+"file_name": "TCGA-ZJ-AB0H-01Z-00-DX1.1F0584E3-1E50-4755-BF3D-EB62502CB975.svs",
+"file_size": 268435372,
+"patient": "TCGA-ZJ-AB0H"
+},
+{
+"file_id": "4eab346f-6951-4f31-a1c4-7391a67dbf5e",
+"file_name": "TCGA-EX-A3L1-01Z-00-DX1.F533D7B4-4E0C-48F0-B0E0-36F96006F4CC.svs",
+"file_size": 1165864648,
+"patient": "TCGA-EX-A3L1"
+},
+{
+"file_id": "01df1ee6-d564-4fc3-afb8-c2afb87c8050",
+"file_name": "TCGA-JW-A69B-01Z-00-DX1.1C01BC3B-4DC2-4589-8940-10DFCCB2CF22.svs",
+"file_size": 341244003,
+"patient": "TCGA-JW-A69B"
+},
+{
+"file_id": "9c1e8578-0589-4de7-9d6c-2d36cdee9182",
+"file_name": "TCGA-C5-A2LT-01Z-00-DX1.3976C725-D766-468F-92BF-789D5280C11B.svs",
+"file_size": 1001210128,
+"patient": "TCGA-C5-A2LT"
+},
+{
+"file_id": "a54d1ebc-8748-42ea-baeb-24ed728dc7e5",
+"file_name": "TCGA-MY-A5BE-01Z-00-DX3.6DA5EAD4-BB7C-42ED-BE81-CEF2FAE7A11C.svs",
+"file_size": 1803213633,
+"patient": "TCGA-MY-A5BE"
+},
+{
+"file_id": "0ff4a32a-6014-4693-b22c-4d0953654a8c",
+"file_name": "TCGA-MY-A5BE-01Z-00-DX1.C345ACDE-83AF-4EB1-9B4C-EBA16F89CB9F.svs",
+"file_size": 1688361985,
+"patient": "TCGA-MY-A5BE"
+},
+{
+"file_id": "0a048023-58e8-4190-b40f-040dc0558684",
+"file_name": "TCGA-C5-A7CO-01Z-00-DX1.5768F541-4C7C-4D1C-86F8-8213FEC0AE78.svs",
+"file_size": 88271222,
+"patient": "TCGA-C5-A7CO"
+},
+{
+"file_id": "216feaac-8b0c-468d-991f-0412215e7a02",
+"file_name": "TCGA-XS-A8TJ-01Z-00-DX1.3CB10EF8-8A92-472B-8B5D-6CA88C8A70D5.svs",
+"file_size": 5116065539,
+"patient": "TCGA-XS-A8TJ"
+},
+{
+"file_id": "f5aacb82-df8a-4f0d-a6d2-0c66e41f89a6",
+"file_name": "TCGA-C5-A1M8-01Z-00-DX1.E4AA52E6-AC3E-406E-A8FC-66EAD770AA59.svs",
+"file_size": 2307289096,
+"patient": "TCGA-C5-A1M8"
+},
+{
+"file_id": "9c68f31e-d3e1-4f13-9352-dc4bca30474a",
+"file_name": "TCGA-VS-A8QA-01Z-00-DX1.9102E5FD-BD2E-403F-8C36-BB9D7110FE18.svs",
+"file_size": 1478634991,
+"patient": "TCGA-VS-A8QA"
+},
+{
+"file_id": "094b530f-4bae-4580-98d7-29abe298b1b9",
+"file_name": "TCGA-UC-A7PF-01Z-00-DX1.05A08571-76FC-4AD1-B4EA-C6C8D3D0F64E.svs",
+"file_size": 2156325663,
+"patient": "TCGA-UC-A7PF"
+},
+{
+"file_id": "bfa67e8e-7b1c-4c25-aa06-5e998f5f83b5",
+"file_name": "TCGA-VS-A8EB-01Z-00-DX1.1272EB5E-4A07-4F3B-B8DA-2574DEC130C5.svs",
+"file_size": 132701695,
+"patient": "TCGA-VS-A8EB"
+},
+{
+"file_id": "0492f7fa-9f58-47d5-8dba-bc7262fb2a9f",
+"file_name": "TCGA-C5-A8ZZ-01Z-00-DX1.DD2D0761-66A0-4823-A922-FDF4ABA0AC34.svs",
+"file_size": 334002158,
+"patient": "TCGA-C5-A8ZZ"
+},
+{
+"file_id": "e66ab28b-e0b1-47c5-b475-bcd3da2a7dc4",
+"file_name": "TCGA-VS-A9UO-01Z-00-DX1.7498BCE3-5878-47B3-A1E5-196C189C62DC.svs",
+"file_size": 130222741,
+"patient": "TCGA-VS-A9UO"
+},
+{
+"file_id": "b4d9532e-dde4-49fa-838e-c40c56903191",
+"file_name": "TCGA-DS-A1OC-01Z-00-DX1.D3ECE6F5-90DC-4CF4-A203-AC9F28E89959.svs",
+"file_size": 2660083341,
+"patient": "TCGA-DS-A1OC"
+},
+{
+"file_id": "c15fb6e3-5270-4e01-ba1e-65dc6a59fec7",
+"file_name": "TCGA-4J-AA1J-01Z-00-DX1.8E768211-46FC-45A4-8689-6DDEA0198D43.svs",
+"file_size": 661553127,
+"patient": "TCGA-4J-AA1J"
+},
+{
+"file_id": "c5115764-c6c1-4973-8c93-3053536fe55f",
+"file_name": "TCGA-MY-A5BF-01Z-00-DX1.EBA36CA2-14D7-45C5-BE6D-FF35B69079FF.svs",
+"file_size": 1730195695,
+"patient": "TCGA-MY-A5BF"
+},
+{
+"file_id": "48a820c8-f5b1-43e3-bfc5-433e63d3a66e",
+"file_name": "TCGA-MY-A5BF-01Z-00-DX3.CF669DE8-217E-47A6-839F-ABE9657BA566.svs",
+"file_size": 1266628619,
+"patient": "TCGA-MY-A5BF"
+},
+{
+"file_id": "3e36d9b9-5693-44ec-ac28-52e945489380",
+"file_name": "TCGA-DG-A2KH-01Z-00-DX1.A223508A-D3EE-4EB0-9578-C8926FF625E3.svs",
+"file_size": 108702022,
+"patient": "TCGA-DG-A2KH"
+},
+{
+"file_id": "6d39bef9-5cf3-43f5-b835-8ce3a5fa280b",
+"file_name": "TCGA-2W-A8YY-01Z-00-DX1.2BEC2531-DA98-429B-83BB-3428D3B6FB1E.svs",
+"file_size": 710221778,
+"patient": "TCGA-2W-A8YY"
+},
+{
+"file_id": "201bcfea-c921-4e43-8406-27664ece5d2e",
+"file_name": "TCGA-ZJ-A8QQ-01Z-00-DX1.E0D248C2-EDE1-4CDD-AF31-79A596B7CFC0.svs",
+"file_size": 184083137,
+"patient": "TCGA-ZJ-A8QQ"
+},
+{
+"file_id": "5983bc2c-1f4c-40a3-8dda-ad821918af80",
+"file_name": "TCGA-EA-A1QS-01Z-00-DX1.7BB98DFE-C3C5-459A-BEE8-6ECCEC27B223.svs",
+"file_size": 1887549331,
+"patient": "TCGA-EA-A1QS"
+},
+{
+"file_id": "08968a60-fb74-44de-85be-15938c8b7d59",
+"file_name": "TCGA-LP-A7HU-01Z-00-DX1.AE8E0ECD-C300-4260-A418-F86EED790E0F.svs",
+"file_size": 872543477,
+"patient": "TCGA-LP-A7HU"
+},
+{
+"file_id": "66c90152-9df3-4bce-ab6b-744592bdbc91",
+"file_name": "TCGA-ZJ-AAXJ-01Z-00-DX1.7B11EC69-0FFB-4EDE-A4B5-C90B6A0E5959.svs",
+"file_size": 168008470,
+"patient": "TCGA-ZJ-AAXJ"
+},
+{
+"file_id": "44071b33-17d4-4970-a62d-73fbbd55bc54",
+"file_name": "TCGA-EX-A69L-01Z-00-DX1.7A625731-6D1B-4A86-A3EC-C449CF4D9590.svs",
+"file_size": 1782874202,
+"patient": "TCGA-EX-A69L"
+},
+{
+"file_id": "383337a1-4634-40ce-817d-9cfe17995b51",
+"file_name": "TCGA-DR-A0ZM-01Z-00-DX1.74DA4FCA-3876-4C06-85B9-D20456B89903.svs",
+"file_size": 2562046627,
+"patient": "TCGA-DR-A0ZM"
+},
+{
+"file_id": "50868414-6709-4aba-a954-00555f3a0a4b",
+"file_name": "TCGA-MU-A51Y-01Z-00-DX1.EC146E16-85BA-4817-A2BE-37BDE4349B5C.svs",
+"file_size": 209795809,
+"patient": "TCGA-MU-A51Y"
+},
+{
+"file_id": "2ca5c47d-120b-4f08-90e9-a9a345393bf1",
+"file_name": "TCGA-C5-A1M6-01Z-00-DX1.13F7405D-AD0E-4A1C-9DF4-00DC90756D28.svs",
+"file_size": 1500584282,
+"patient": "TCGA-C5-A1M6"
+},
+{
+"file_id": "b607747c-863d-4217-aef8-be4587de5f93",
+"file_name": "TCGA-HM-A3JK-01Z-00-DX1.D7DFD54D-DF9F-4279-A0FD-760290759C24.svs",
+"file_size": 452616969,
+"patient": "TCGA-HM-A3JK"
+},
+{
+"file_id": "53a336f8-63b0-4333-ac0c-18eb56dbe430",
+"file_name": "TCGA-EA-A1QT-01Z-00-DX1.3CF9DD48-AC8F-4DE1-A155-5F2DE5A58976.svs",
+"file_size": 1116932075,
+"patient": "TCGA-EA-A1QT"
+},
+{
+"file_id": "a8b87240-4df9-436f-9b03-6d8b7b8b6565",
+"file_name": "TCGA-VS-A9U5-01Z-00-DX1.ADBFF095-CCA3-4F70-B708-B6D840ADDF14.svs",
+"file_size": 328463903,
+"patient": "TCGA-VS-A9U5"
+},
+{
+"file_id": "336fd53c-7a2e-4a64-8d7e-de3c2e6b5e67",
+"file_name": "TCGA-C5-A1M9-01Z-00-DX1.A84760B1-02A8-4380-954A-7A4133E9C763.svs",
+"file_size": 2118175680,
+"patient": "TCGA-C5-A1M9"
+},
+{
+"file_id": "28c99d8f-d9e0-42a0-a6ee-8a304b93b83b",
+"file_name": "TCGA-C5-A3HE-01Z-00-DX1.9792538B-1DA9-41F0-B1F3-5C13B23AA7E0.svs",
+"file_size": 108928868,
+"patient": "TCGA-C5-A3HE"
+},
+{
+"file_id": "37ee5aec-d1e2-4229-95be-d6ce4dc34307",
+"file_name": "TCGA-RA-A741-01Z-00-DX1.E14092BA-D4CE-4AD6-ACD7-D463D7C4DE71.svs",
+"file_size": 510041850,
+"patient": "TCGA-RA-A741"
+},
+{
+"file_id": "ec35ce2a-25f3-4217-8b00-a892ab9677e3",
+"file_name": "TCGA-C5-A2LX-01Z-00-DX1.6029EAB9-19ED-46AC-BF9A-1754D39E76E9.svs",
+"file_size": 139266462,
+"patient": "TCGA-C5-A2LX"
+},
+{
+"file_id": "a9e3ac07-8a67-446d-9aac-fa112f219fa8",
+"file_name": "TCGA-VS-A9V5-01Z-00-DX1.F6E5CA78-4A76-44CD-A003-B055237E50E8.svs",
+"file_size": 145545231,
+"patient": "TCGA-VS-A9V5"
+},
+{
+"file_id": "74def3b4-babc-44b9-a201-dfc61897b103",
+"file_name": "TCGA-VS-A8QC-01Z-00-DX1.D9F4062C-0438-4D76-9BB2-674138A949BD.svs",
+"file_size": 195961757,
+"patient": "TCGA-VS-A8QC"
+},
+{
+"file_id": "8b4cb8ed-2ad4-421f-81a9-aac3c9e168b7",
+"file_name": "TCGA-C5-A8YQ-01Z-00-DX1.7C89A1ED-0C03-4668-9378-FE445AF14F5A.svs",
+"file_size": 793200461,
+"patient": "TCGA-C5-A8YQ"
+},
+{
+"file_id": "93c0d30c-2f25-4b13-9190-f37a3ce03fa4",
+"file_name": "TCGA-VS-A9UC-01Z-00-DX1.59D79CEB-4157-4956-8C2D-781AA375A43D.svs",
+"file_size": 103551767,
+"patient": "TCGA-VS-A9UC"
+},
+{
+"file_id": "9ae7a58b-02b5-435f-a6e2-4c650d16e647",
+"file_name": "TCGA-MA-AA42-01Z-00-DX1.060491AB-E11F-44DC-91CA-0AE68DE8C900.svs",
+"file_size": 1037752093,
+"patient": "TCGA-MA-AA42"
+},
+{
+"file_id": "06da5d60-88a1-460e-924d-7a49d82ab2c0",
+"file_name": "TCGA-C5-A1ME-01Z-00-DX1.44645529-F452-49AD-8044-0C43DDBAE774.svs",
+"file_size": 559354622,
+"patient": "TCGA-C5-A1ME"
+},
+{
+"file_id": "67cd60dc-841a-4b68-aa76-900dea5e897a",
+"file_name": "TCGA-EA-A3QE-01Z-00-DX1.7BCDA7C3-5A22-450D-AE15-7D5E79CC87DA.svs",
+"file_size": 717242909,
+"patient": "TCGA-EA-A3QE"
+},
+{
+"file_id": "d8f70939-c596-4e72-a381-0c1be4c8ee83",
+"file_name": "TCGA-ZJ-AB0I-01Z-00-DX1.32F22BAF-2A26-456D-80B8-423824E9EDC7.svs",
+"file_size": 208401308,
+"patient": "TCGA-ZJ-AB0I"
+},
+{
+"file_id": "1e999c0f-9aac-44e8-9a73-29d8be6e135d",
+"file_name": "TCGA-C5-A7CL-01Z-00-DX1.AF88B99D-C1BB-489F-BAD4-F65119B1938F.svs",
+"file_size": 285914518,
+"patient": "TCGA-C5-A7CL"
+},
+{
+"file_id": "a7720d86-b302-4d32-b412-5debb9feb961",
+"file_name": "TCGA-JW-A5VK-01Z-00-DX1.828A50C3-1C95-4552-8C37-CA9556DF4B94.svs",
+"file_size": 571314109,
+"patient": "TCGA-JW-A5VK"
+},
+{
+"file_id": "f79a20fe-5aed-4394-b754-d7b6bcae205a",
+"file_name": "TCGA-MA-AA3Z-01Z-00-DX1.5A2321A9-7174-4B3E-9A2D-C4790E5EECBC.svs",
+"file_size": 806914839,
+"patient": "TCGA-MA-AA3Z"
+},
+{
+"file_id": "8e3bd8e0-d358-4126-b0ad-0e71ba54ec4b",
+"file_name": "TCGA-VS-A9UT-01Z-00-DX1.A3044F45-36C0-492C-BCB4-56903A2DAF78.svs",
+"file_size": 157713947,
+"patient": "TCGA-VS-A9UT"
+},
+{
+"file_id": "90911d5b-8307-439c-8bd7-ca27f08eefae",
+"file_name": "TCGA-VS-A8QH-01Z-00-DX1.FE72CE6D-0140-4A57-83CC-38F5EAD09FE5.svs",
+"file_size": 364929091,
+"patient": "TCGA-VS-A8QH"
+},
+{
+"file_id": "0376d933-f1f7-4a20-94a1-bdeaa59769a1",
+"file_name": "TCGA-C5-A2LZ-01Z-00-DX1.D5CB77BD-EDA8-4D2E-8041-DFB946A131C1.svs",
+"file_size": 108778448,
+"patient": "TCGA-C5-A2LZ"
+},
+{
+"file_id": "ab92eeeb-719c-4da5-8822-81de8e97ce96",
+"file_name": "TCGA-MY-A5BD-01Z-00-DX1.E7DFAEEE-649B-47F5-A9E0-F0EE85680E45.svs",
+"file_size": 1423810361,
+"patient": "TCGA-MY-A5BD"
+},
+{
+"file_id": "430b8c21-1143-4e0b-8344-a98b3c5b7733",
+"file_name": "TCGA-VS-A8EK-01Z-00-DX1.DF077538-660B-4EE1-8626-EF925401B48C.svs",
+"file_size": 260747229,
+"patient": "TCGA-VS-A8EK"
+},
+{
+"file_id": "a5d047ba-6816-4c12-a971-03bded22f34d",
+"file_name": "TCGA-C5-A907-01Z-00-DX1.7DEEFC23-B631-419E-B5E0-8F9B8E974D1F.svs",
+"file_size": 300025421,
+"patient": "TCGA-C5-A907"
+},
+{
+"file_id": "1fdbf922-989b-4195-a06e-82332481ae7b",
+"file_name": "TCGA-VS-A8EL-01Z-00-DX1.EF7B6F23-A566-4E2F-9935-28643B7E5357.svs",
+"file_size": 206791381,
+"patient": "TCGA-VS-A8EL"
+},
+{
+"file_id": "53ad1493-220f-4131-9eeb-0f53b1ad9ca7",
+"file_name": "TCGA-DS-A7WH-01Z-00-DX1.F743D3D3-671A-4763-AB02-4D1488964EED.svs",
+"file_size": 1228449685,
+"patient": "TCGA-DS-A7WH"
+},
+{
+"file_id": "329b29e4-29ba-4b80-ae8e-6d473dc59a6a",
+"file_name": "TCGA-ZJ-A8QR-01Z-00-DX1.93187552-A4A9-4A48-BDED-C7B8EE8197DC.svs",
+"file_size": 756053459,
+"patient": "TCGA-ZJ-A8QR"
+},
+{
+"file_id": "bd4debad-fa98-421e-9565-0101a511e289",
+"file_name": "TCGA-IR-A3LB-01Z-00-DX1.E1DAA5F8-0906-4F6C-B241-E8144ADB50F5.svs",
+"file_size": 1979085233,
+"patient": "TCGA-IR-A3LB"
+},
+{
+"file_id": "bf7f4f3f-27df-4605-a23a-d068c067413e",
+"file_name": "TCGA-C5-A8XJ-01Z-00-DX1.E94CFC7B-A580-4862-BD2E-3F65CF761321.svs",
+"file_size": 285305828,
+"patient": "TCGA-C5-A8XJ"
+},
+{
+"file_id": "f53927b2-420c-4c89-9400-ff76d3f9702a",
+"file_name": "TCGA-C5-A1M7-01Z-00-DX1.5E02FF3D-8955-4747-A355-A39BBECE42B0.svs",
+"file_size": 2006758298,
+"patient": "TCGA-C5-A1M7"
+},
+{
+"file_id": "5f6e6017-06f5-436c-8cb1-9ba87098e4fd",
+"file_name": "TCGA-C5-A901-01Z-00-DX1.44C62D0E-8DDC-4FF3-9D55-3CA9ED7BFFC0.svs",
+"file_size": 321365532,
+"patient": "TCGA-C5-A901"
+},
+{
+"file_id": "789f5e3f-7b59-40f6-9d47-7dfb31201815",
+"file_name": "TCGA-EA-A5FO-01Z-00-DX1.202FDE15-12C5-4AA6-B431-213BA1551866.svs",
+"file_size": 641294409,
+"patient": "TCGA-EA-A5FO"
+},
+{
+"file_id": "c8d09b9a-1559-469f-ad19-7830f1b4bb0f",
+"file_name": "TCGA-ZJ-A8QO-01Z-00-DX1.A70D772D-689C-4924-8A91-54D5CCF5DD4B.svs",
+"file_size": 320908589,
+"patient": "TCGA-ZJ-A8QO"
+},
+{
+"file_id": "7594f512-bfbd-43a3-9b9d-ea9be28131fd",
+"file_name": "TCGA-DS-A0VM-01Z-00-DX1.9F3A1D5D-297F-42ED-BAB3-AD272B9D3F93.svs",
+"file_size": 2257971957,
+"patient": "TCGA-DS-A0VM"
+},
+{
+"file_id": "5f85d494-ec97-4b75-b041-f70638d6d7f2",
+"file_name": "TCGA-VS-A9UM-01Z-00-DX1.D921E19D-7C09-4543-9940-09B3FBA3624B.svs",
+"file_size": 82893471,
+"patient": "TCGA-VS-A9UM"
+},
+{
+"file_id": "d4bcc8f6-0112-4808-a40d-b1b09aae0a6c",
+"file_name": "TCGA-DS-A0VN-01Z-00-DX1.DD5F880D-4BA9-45EB-8023-8BA6B59EF32D.svs",
+"file_size": 2451358777,
+"patient": "TCGA-DS-A0VN"
+},
+{
+"file_id": "d260d357-dda7-42ac-98f1-12803708023f",
+"file_name": "TCGA-HM-A3JJ-01Z-00-DX1.13577649-8FC2-474C-8402-CAF702270254.svs",
+"file_size": 1002853509,
+"patient": "TCGA-HM-A3JJ"
+},
+{
+"file_id": "fd37ef68-7de4-4a9b-9fc3-0da2939410dc",
+"file_name": "TCGA-MA-AA3W-01Z-00-DX1.40AA8BB7-17A1-4D8F-8F20-CBEDCCD67CAA.svs",
+"file_size": 1613149589,
+"patient": "TCGA-MA-AA3W"
+},
+{
+"file_id": "6e04183d-c36a-4447-8b31-fcf142fa6a48",
+"file_name": "TCGA-MY-A5BE-01Z-00-DX4.FEB6720A-6D9C-4EE7-9251-1BE636EA5269.svs",
+"file_size": 1631779983,
+"patient": "TCGA-MY-A5BE"
+},
+{
+"file_id": "09226d95-80b4-481a-82c4-762c17acb48a",
+"file_name": "TCGA-MY-A5BE-01Z-00-DX2.7152FFD0-9DD2-4B1A-AADC-8C00B156EBE0.svs",
+"file_size": 1660499147,
+"patient": "TCGA-MY-A5BE"
+}
+]

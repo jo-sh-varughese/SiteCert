@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sitecert"
+version = "0.1.0"
+description = "Statistical site-calibration, domain-drift auditing and sample-complexity certification for cross-hospital computational pathology (cervical primary; cross-cancer extension)."
+authors = [{ name = "Johan S. Varughese" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "requests>=2.31"]
+
+[project.scripts]
+sitecert = "sitecert.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sitecert*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

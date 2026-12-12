@@ -1,0 +1,92 @@
+{
+  "true_ece": 0.05123068701712177,
+  "residual_variance": 0.18581746637829236,
+  "bins": 5,
+  "delta": 0.05,
+  "rows": [
+    {
+      "n": 200,
+      "method": "hoeffding (Prop. 1)",
+      "coverage": 1.0,
+      "mean_ucb": 0.3205642885319752,
+      "slack": 0.2693336015148534
+    },
+    {
+      "n": 200,
+      "method": "empirical Bernstein (Prop. 2)",
+      "coverage": 1.0,
+      "mean_ucb": 0.34772440263925264,
+      "slack": 0.2964937156221309
+    },
+    {
+      "n": 200,
+      "method": "betting (WSR 2024)",
+      "coverage": 1.0,
+      "mean_ucb": 0.17734999999999992,
+      "slack": 0.12611931298287815
+    },
+    {
+      "n": 500,
+      "method": "hoeffding (Prop. 1)",
+      "coverage": 1.0,
+      "mean_ucb": 0.2194087288480838,
+      "slack": 0.16817804183096202
+    },
+    {
+      "n": 500,
+      "method": "empirical Bernstein (Prop. 2)",
+      "coverage": 1.0,
+      "mean_ucb": 0.19464697085293836,
+      "slack": 0.1434162838358166
+    },
+    {
+      "n": 500,
+      "method": "betting (WSR 2024)",
+      "coverage": 1.0,
+      "mean_ucb": 0.13032499999999994,
+      "slack": 0.07909431298287817
+    },
+    {
+      "n": 1000,
+      "method": "hoeffding (Prop. 1)",
+      "coverage": 1.0,
+      "mean_ucb": 0.16727772719366663,
+      "slack": 0.11604704017654485
+    },
+    {
+      "n": 1000,
+      "method": "empirical Bernstein (Prop. 2)",
+      "coverage": 1.0,
+      "mean_ucb": 0.1378595212803687,
+      "slack": 0.08662883426324694
+    },
+    {
+      "n": 1000,
+      "method": "betting (WSR 2024)",
+      "coverage": 1.0,
+      "mean_ucb": 0.10504999999999992,
+      "slack": 0.05381931298287815
+    },
+    {
+      "n": 2000,
+      "method": "hoeffding (Prop. 1)",
+      "coverage": 1.0,
+      "mean_ucb": 0.13326001338875001,
+      "slack": 0.08202932637162824
+    },
+    {
+      "n": 2000,
+      "method": "empirical Bernstein (Prop. 2)",
+      "coverage": 1.0,
+      "mean_ucb": 0.10474881223566487,
+      "slack": 0.0535181252185431
+    },
+    {
+      "n": 2000,
+      "method": "betting (WSR 2024)",
+      "coverage": 1.0,
+      "mean_ucb": 0.0891999999999999,
+      "slack": 0.03796931298287813
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+ "TCGA-BRCA": {
+  "n": 1098,
+  "diagnosis": [
+   [
+    "Infiltrating duct carcinoma, NOS",
+    752
+   ],
+   [
+    "Lobular carcinoma, NOS",
+    186
+   ],
+   [
+    "Not Reported",
+    34
+   ],
+   [
+    "Infiltrating duct and lobular carcinoma",
+    28
+   ],
+   [
+    "Infiltrating duct mixed with other types of carcinoma",
+    18
+   ]
+  ],
+  "grade": [
+   [
+    null,
+    1097
+   ],
+   [
+    "Not Reported",
+    1
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-KIRC": {
+  "n": 537,
+  "diagnosis": [
+   [
+    "Clear cell adenocarcinoma, NOS",
+    446
+   ],
+   [
+    "Not Reported",
+    52
+   ],
+   [
+    "Renal cell carcinoma, NOS",
+    13
+   ],
+   [
+    "Adenocarcinoma, NOS",
+    6
+   ],
+   [
+    "Squamous cell carcinoma, NOS",
+    3
+   ]
+  ],
+  "grade": [
+   [
+    "G2",
+    195
+   ],
+   [
+    "G3",
+    171
+   ],
+   [
+    null,
+    100
+   ],
+   [
+    "G4",
+    54
+   ],
+   [
+    "G1",
+    12
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-PRAD": {
+  "n": 500,
+  "diagnosis": [
+   [
+    "Adenocarcinoma, NOS",
+    282
+   ],
+   [
+    "Acinar cell carcinoma",
+    184
+   ],
+   [
+    "Not Reported",
+    10
+   ],
+   [
+    "Infiltrating duct carcinoma, NOS",
+    9
+   ],
+   [
+    "Squamous cell carcinoma, NOS",
+    3
+   ]
+  ],
+  "grade": [
+   [
+    null,
+    500
+   ]
+  ],
+  "gleason_n": 471
+ },
+ "TCGA-HNSC": {
+  "n": 528,
+  "diagnosis": [
+   [
+    "Squamous cell carcinoma, NOS",
+    434
+   ],
+   [
+    "Squamous cell carcinoma, keratinizing, NOS",
+    56
+   ],
+   [
+    "Squamous cell carcinoma, large cell, nonkeratinizing, NOS",
+    11
+   ],
+   [
+    "Not Reported",
+    9
+   ],
+   [
+    "Basaloid squamous cell carcinoma",
+    8
+   ]
+  ],
+  "grade": [
+   [
+    "G2",
+    247
+   ],
+   [
+    null,
+    108
+   ],
+   [
+    "G3",
+    100
+   ],
+   [
+    "G1",
+    51
+   ],
+   [
+    "GX",
+    17
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-THCA": {
+  "n": 507,
+  "diagnosis": [
+   [
+    "Papillary adenocarcinoma, NOS",
+    341
+   ],
+   [
+    "Papillary carcinoma, follicular variant",
+    102
+   ],
+   [
+    "Papillary carcinoma, columnar cell",
+    32
+   ],
+   [
+    "Adenocarcinoma, NOS",
+    5
+   ],
+   [
+    "Not Reported",
+    4
+   ]
+  ],
+  "grade": [
+   [
+    null,
+    507
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-UCEC": {
+  "n": 560,
+  "diagnosis": [
+   [
+    "Endometrioid adenocarcinoma, NOS",
+    386
+   ],
+   [
+    "Serous cystadenocarcinoma, NOS",
+    115
+   ],
+   [
+    "Not Reported",
+    21
+   ],
+   [
+    null,
+    12
+   ],
+   [
+    "Adenocarcinoma, NOS",
+    6
+   ]
+  ],
+  "grade": [
+   [
+    "G3",
+    260
+   ],
+   [
+    "G2",
+    108
+   ],
+   [
+    "G1",
+    92
+   ],
+   [
+    null,
+    90
+   ],
+   [
+    "High Grade",
+    10
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-STAD": {
+  "n": 443,
+  "diagnosis": [
+   [
+    "Adenocarcinoma, NOS",
+    163
+   ],
+   [
+    "Adenocarcinoma, intestinal type",
+    84
+   ],
+   [
+    "Tubular adenocarcinoma",
+    75
+   ],
+   [
+    "Carcinoma, diffuse type",
+    67
+   ],
+   [
+    "Mucinous adenocarcinoma",
+    21
+   ]
+  ],
+  "grade": [
+   [
+    "G3",
+    225
+   ],
+   [
+    "G2",
+    138
+   ],
+   [
+    null,
+    60
+   ],
+   [
+    "G1",
+    11
+   ],
+   [
+    "GX",
+    9
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-LUAD": {
+  "n": 585,
+  "diagnosis": [
+   [
+    "Adenocarcinoma, NOS",
+    275
+   ],
+   [
+    "Adenocarcinoma with mixed subtypes",
+    95
+   ],
+   [
+    null,
+    63
+   ],
+   [
+    "Not Reported",
+    44
+   ],
+   [
+    "Acinar cell carcinoma",
+    23
+   ]
+  ],
+  "grade": [
+   [
+    null,
+    585
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-LUSC": {
+  "n": 504,
+  "diagnosis": [
+   [
+    "Squamous cell carcinoma, NOS",
+    417
+   ],
+   [
+    "Not Reported",
+    42
+   ],
+   [
+    "Basaloid squamous cell carcinoma",
+    13
+   ],
+   [
+    "Squamous cell carcinoma, keratinizing, NOS",
+    12
+   ],
+   [
+    "Papillary squamous cell carcinoma",
+    4
+   ]
+  ],
+  "grade": [
+   [
+    null,
+    504
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-COAD": {
+  "n": 461,
+  "diagnosis": [
+   [
+    "Adenocarcinoma, NOS",
+    330
+   ],
+   [
+    "Not Reported",
+    61
+   ],
+   [
+    "Mucinous adenocarcinoma",
+    56
+   ],
+   [
+    "Papillary adenocarcinoma, NOS",
+    2
+   ],
+   [
+    "Basaloid squamous cell carcinoma",
+    1
+   ]
+  ],
+  "grade": [
+   [
+    null,
+    460
+   ],
+   [
+    "Not Reported",
+    1
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-BLCA": {
+  "n": 412,
+  "diagnosis": [
+   [
+    "Transitional cell carcinoma",
+    272
+   ],
+   [
+    "Papillary transitional cell carcinoma",
+    53
+   ],
+   [
+    "Adenocarcinoma, NOS",
+    28
+   ],
+   [
+    "Carcinoma, NOS",
+    21
+   ],
+   [
+    "Not Reported",
+    14
+   ]
+  ],
+  "grade": [
+   [
+    "High Grade",
+    227
+   ],
+   [
+    null,
+    163
+   ],
+   [
+    "Low Grade",
+    19
+   ],
+   [
+    "Unknown",
+    2
+   ],
+   [
+    "Not Reported",
+    1
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-CESC": {
+  "n": 307,
+  "diagnosis": [
+   [
+    "Squamous cell carcinoma, NOS",
+    167
+   ],
+   [
+    "Squamous cell carcinoma, large cell, nonkeratinizing, NOS",
+    49
+   ],
+   [
+    "Squamous cell carcinoma, keratinizing, NOS",
+    30
+   ],
+   [
+    "Adenocarcinoma, endocervical type",
+    21
+   ],
+   [
+    "Mucinous adenocarcinoma, endocervical type",
+    15
+   ]
+  ],
+  "grade": [
+   [
+    "G2",
+    117
+   ],
+   [
+    "G3",
+    101
+   ],
+   [
+    null,
+    49
+   ],
+   [
+    "GX",
+    22
+   ],
+   [
+    "G1",
+    17
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-LIHC": {
+  "n": 377,
+  "diagnosis": [
+   [
+    "Hepatocellular carcinoma, NOS",
+    339
+   ],
+   [
+    "Not Reported",
+    10
+   ],
+   [
+    "Combined hepatocellular carcinoma and cholangiocarcinoma",
+    6
+   ],
+   [
+    "Adenocarcinoma, NOS",
+    4
+   ],
+   [
+    "Hepatocellular carcinoma, fibrolamellar",
+    4
+   ]
+  ],
+  "grade": [
+   [
+    "G2",
+    122
+   ],
+   [
+    null,
+    117
+   ],
+   [
+    "G3",
+    85
+   ],
+   [
+    "G1",
+    42
+   ],
+   [
+    "G4",
+    11
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-SKCM": {
+  "n": 470,
+  "diagnosis": [
+   [
+    "Malignant melanoma, NOS",
+    427
+   ],
+   [
+    "Nodular melanoma",
+    9
+   ],
+   [
+    "Not Reported",
+    7
+   ],
+   [
+    "Epithelioid cell melanoma",
+    6
+   ],
+   [
+    "Superficial spreading melanoma",
+    3
+   ]
+  ],
+  "grade": [
+   [
+    null,
+    470
+   ]
+  ],
+  "gleason_n": 0
+ },
+ "TCGA-OV": {
+  "n": 608,
+  "diagnosis": [
+   [
+    "Serous cystadenocarcinoma, NOS",
+    556
+   ],
+   [
+    "Unknown",
+    26
+   ],
+   [
+    null,
+    21
+   ],
+   [
+    "Papillary serous cystadenocarcinoma",
+    3
+   ],
+   [
+    "Serous surface papillary carcinoma",
+    2
+   ]
+  ],
+  "grade": [
+   [
+    "G3",
+    320
+   ],
+   [
+    null,
+    231
+   ],
+   [
+    "G2",
+    44
+   ],
+   [
+    "GX",
+    7
+   ],
+   [
+    "G1",
+    3
+   ]
+  ],
+  "gleason_n": 0
+ }
+}

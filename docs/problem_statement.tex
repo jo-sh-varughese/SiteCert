@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\providecommand{\E}{\mathbb{E}}
+\newcommand{\ECE}{\mathrm{ECE}}
+\newcommand{\Nstar}{N^{\ast}}
+\graphicspath{{../figures/}}
+
+\title{\textbf{SiteCert: Certifying Site-Level Calibration and Uncertainty for Cross-Hospital Computational Pathology, from Cervical Biopsy Grading to Cross-Cancer Transfer}\\[4pt]
+\large Research Problem Statement --- Week 1 Draft v0.3}
+\author{Johan S. Varughese\\
+\small Virtual Research Intern, Department of Bioscience \& Engineering, National Institute of Technology Calicut\\
+\small Advisor: Prof.\ Rajanikant G.\ K.}
+\date{Prepared 5 December 2026 \quad$\cdot$\quad For review 12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deep-learning models for histopathology are developed at one or a few hospitals and deployed at others. Staining, scanners, case mix and grading practice differ between hospitals, and the resulting loss of reliability is most visible in calibration. This project formulates \emph{SiteCert}, a statistical module that, for each prospective deployment site, (i)~audits the shift with unlabeled site slides and attributes it to prevalence, acquisition or annotation mechanisms, (ii)~selects the post-hoc correction that the attributed mechanism licenses, and (iii)~states the number of labeled site cases $\Nstar(\varepsilon,\delta)$ required to fit that correction and then certify, with probability at least $1-\delta$, calibration error and conformal coverage within tolerance $\varepsilon$. The primary application is cervical biopsy grading (normal / LSIL / HSIL / cancer): India has among the highest cervical cancer incidence and mortality rates worldwide, and public whole-slide cohorts from four countries share one grading scheme. The extension tests whether a hospital certified for one cancer requires fewer labels for another. On a semi-synthetic cervical benchmark, conformal sets calibrated at the source covered only 0.663 of cases at the most strongly shifted site against a nominal 0.90, while sets calibrated on site labels covered 0.899--0.902. Site recalibration with 300 labels reduced ECE from 0.157 to 0.042, and a variance-adaptive betting certificate verified calibration with about 787--1002 cases instead of the worst-case 2{,}020 (110 suffice for coverage). In a cross-cancer simulation, hospital drift rankings agreed across cancers (Spearman 0.93), and harmonisation fitted on a cancer's own unlabeled slides removed most detectable drift while worsening ECE by 0.049, so unlabeled drift removal is no substitute for certification.
+\end{abstract}
+
+\noindent\textit{Scope note.} Draft v0.1 targeted HER2 breast cancer and v0.2 oral cancer. Draft v0.3 adopts a two-level scope after a comparative audit of public data and research density: cervical biopsy grading as the primary task (MICCAI paper) and cross-cancer SiteCert (cervical, oral, endometrial) as the extension (journal paper). Advisor confirmation of the revised scope is requested.
+
+\section{Background and Motivation}
+India has among the highest cervical cancer burdens worldwide; in GLOBOCAN 2022 estimates its age-standardised incidence and mortality rates were 17.71 and 11.15 per 100{,}000 person-years~\citep{india2025femalecancers}. Cervical biopsy histopathology distinguishes normal tissue, low- and high-grade squamous intraepithelial lesions and invasive cancer; the two-tier LSIL/HSIL system improves reproducibility over CIN~1--3, yet grading still shows significant inter- and intra-observer variability~\citep{oliveira2023cervical}. AI for cervical histology is less developed than for breast or colorectal cancer: an OpenAlex count since 2015 finds 127 deep-learning histopathology studies for cervical cancer against 205 for HER2 breast and 467 for colorectal cancer, of which only 4 address calibration or uncertainty. TissueNet showed slide-level grading on multi-centre French data~\citep{lomenie2022tissuenet}; a CAD system trained in one Portuguese laboratory released a 600-slide test set~\citep{oliveira2023cervical,oliveira2024imp}; a conformal study in cervical atypia addresses prediction-set quality rather than cross-hospital validity~\citep{hagos2025cervicalcp}. Histopathology models carry site-specific signatures across cancer types~\citep{howard2021site}, foundation models encode the medical centre~\citep{dejong2025unrobust,komen2024batch}, and calibration obtained in-domain does not survive dataset shift~\citep{ovadia2019trust}.
+
+\section{Research Gap}
+Shift diagnostics detect that a site differs~\citep{gretton2012mmd,lopezpaz2017c2st,rabanser2019failing} but do not quantify the labels needed to repair the difference. Shift-specific corrections are valid only under their own invariance assumptions~\citep{saerens2002adjusting,lipton2018bbse,alexandari2020mlls,tibshirani2019weighted,podkopaev2021labelshift}, which stain and scanner differences violate. Sample-size theory sizes external validation of regression models~\citep{riley2020samplesize,riley2021external} but not post-hoc recalibration with distribution-free certificates. Site signatures are documented across cancers~\citep{howard2021site}, but whether certification evidence for one cancer reduces the labeled requirement for another at the same hospital has not been studied.
+
+\section{Formal Problem}
+\subsection{Setting}
+Let $\mathcal{H}$ be hospitals with source $h_0$ and $\mathcal{C}$ cancer tasks. Task $c$ at hospital $h$ generates $(X,Y)\sim P_{h,c}$ with $X$ a slide representation from a shared frozen extractor; the primary task uses $\mathcal{Y}=\{\text{normal},\text{LSIL},\text{HSIL},\text{cancer}\}$ ($K=4$, ordinal). Following~\citet{castro2020causality}, a target hospital differs through \emph{prevalence shift} ($P_t(y)\neq P_{h_0}(y)$, $P_t(x\mid y)=P_{h_0}(x\mid y)$), \emph{acquisition shift} ($P_t(x\mid y)\neq P_{h_0}(x\mid y)$) and \emph{annotation shift} (a site-specific channel $P_t(\tilde y\mid y)$).
+
+\subsection{Certified calibration error}
+For confidence bins $B_1,\dots,B_B$ fixed in advance,
+\begin{equation}
+\ECE_t(g)=\sum_{b=1}^{B}\Bigl|\E_t\bigl[(\mathbf 1\{\hat Y=Y\}-\max_k g_k(X))\,\mathbf 1\{\max_k g_k(X)\in B_b\}\bigr]\Bigr|.
+\end{equation}
+\begin{proposition}[Uniform ECE deviation]\label{prop:ece}
+For $n$ i.i.d.\ labeled cases from $P_t$, with probability at least $1-\delta$,
+\[
+\bigl|\widehat{\ECE}{}^{(n)}_t(g)-\ECE_t(g)\bigr|\le r(n)=\sqrt{\frac{2\,(B\ln 2+\ln(1/\delta))}{n}}.
+\]
+\end{proposition}
+\begin{proof}
+Write $Z_b=(\mathbf 1\{\hat Y=Y\}-\max_k g_k(X))\mathbf 1\{\max_k g_k(X)\in B_b\}$. By the triangle inequality the deviation is at most $\sum_b|\hat Z_b-\E Z_b|=\max_{\sigma\in\{-1,1\}^B}\sigma^\top(\hat Z-\E Z)$. Exactly one bin is active per case, so $\sigma^\top Z\in[-1,1]$, and Hoeffding's inequality gives $\Pr(\sigma^\top(\hat Z-\E Z)\ge \tau)\le e^{-n\tau^2/2}$. A union bound over the $2^B$ sign vectors and solving $2^B e^{-n\tau^2/2}=\delta$ yields $r(n)$.
+\end{proof}
+\begin{proposition}[Variance-adaptive ECE certificate]\label{prop:eb}
+Since $\ECE_t(g)=\max_{\sigma\in\{-1,1\}^B}\sigma^\top\E Z$, an upper confidence bound on each $\sigma^\top\E Z$ at level $\delta/2^B$ bounds the ECE. With the empirical Bernstein inequality~\citep{maurer2009empirical}, rescaled from $[0,1]$ to $[-1,1]$, with probability at least $1-\delta$,
+\[
+\ECE_t(g)\le\max_{\sigma}\Bigl[\overline{\sigma^\top Z}+\sqrt{\tfrac{2V_\sigma L}{n}}+\tfrac{14L}{3(n-1)}\Bigr],\qquad L=B\ln2+\ln(2/\delta),
+\]
+where $V_\sigma$ is the sample variance of $\sigma^\top Z$, at most $\E[(\mathbf 1\{\hat Y=Y\}-\max_k g_k(X))^2]$ (about 0.1 for a recalibrated classifier, against the worst case of 1 in Proposition~\ref{prop:ece}). A betting confidence bound~\citep{waudbysmith2024betting} at the same level is tighter still and is the certificate SiteCert reports.
+\end{proposition}
+
+\subsection{Coverage certificate}
+Split-conformal coverage with $n$ exchangeable site cases at level $\alpha$ is $\mathrm{Beta}(k,n+1-k)$ with $k=\lceil (n+1)(1-\alpha)\rceil$~\citep{vovk2012conditional}; $N_{\mathrm{conf}}(\alpha,\varepsilon,\delta)$ is the smallest $n$ with $\Pr(\text{coverage}\ge 1-\alpha-\varepsilon)\ge 1-\delta$.
+
+\subsection{The SiteCert objective}
+\begin{definition}[Site sample complexity]
+Let $\mathcal{A}$ map $n$ labeled site cases to a recalibrated predictor $g_n$ and let $g_{\mathrm{pool}}$ use all available site labels. With $\Delta_t(n)=\ECE_t(g_n)-\ECE_t(g_{\mathrm{pool}})$,
+\[
+\Nstar_{\mathrm{fit},t}(\varepsilon,\delta)=\min\bigl\{n:\Pr_{S_n\sim P_t^n}[\Delta_t(n)\le\varepsilon]\ge 1-\delta\bigr\}.
+\]
+\end{definition}
+With disjoint fitting and verification samples and the two certificates sharing the verification sample at $\delta/2$ each,
+\begin{equation}
+\Nstar_t(\varepsilon,\delta)=\Nstar_{\mathrm{fit},t}(\varepsilon,\delta)+\max\bigl\{N_{\ECE}(\varepsilon_{\ECE},\delta/2),\,N_{\mathrm{conf}}(\alpha,\varepsilon,\delta/2)\bigr\}.
+\end{equation}
+$\Nstar_{\mathrm{fit}}$ is estimated by repeated subsampling with inverse power-law extrapolation~\citep{figueroa2012predicting,hestness2017scaling}. SiteCert issues \textsc{Ready} if $n_t\ge\Nstar_t$, the certified ECE upper bound (Proposition~\ref{prop:eb} or the betting certificate) meets a clinical tolerance and coverage meets $1-\alpha-\varepsilon$; \textsc{Conditional} if the shift is prevalence-explained and not refuted by a labeled consistency test, or $n_t\ge\Nstar_t/2$; and \textsc{Not Ready} otherwise.
+
+\subsection{Cross-cancer transfer}
+For cancers $a\neq b$ audited at the same hospitals, transfer holds to the degree that drift statistics and $\Nstar_{\mathrm{fit}}$ rank hospitals consistently across cancers, and that hospital-level evidence from $a$ reduces the labeled requirement for $b$.
+
+\section{Research Questions and Hypotheses}
+\begin{description}
+\item[H1.] Relative degradation in calibration (ECE, Brier) exceeds that in AUROC across site pairs (one-sided paired Wilcoxon, Holm-corrected).
+\item[H2.] When the audit attributes shift to prevalence, label-free prior correction attains ECE within $\varepsilon$ of labeled BCTS; otherwise it does not (agreement CI lower bound $>0.7$).
+\item[H3.] $\Nstar_{\mathrm{fit}}$ increases monotonically with unlabeled drift statistics (leave-one-site-out Spearman $\rho\ge0.6$).
+\item[H4.] Foundation-model features reduce drift and $\Nstar_{\mathrm{fit}}$, but source-calibrated sets still under-cover at shifted sites.
+\item[H5.] The institution explains a substantial share of the variance in drift and $\Nstar_{\mathrm{fit}}$ across cancers, and hospital-level evidence from one cancer lowers the labeled requirement for another (intraclass correlation over the 14 multi-cancer TCGA institutions, cluster bootstrap, pass if ICC $\ge0.3$; plus the Glasgow cervical--endometrial pair).
+\end{description}
+
+\section{Evaluation Metrics and Protocol}
+Discrimination: macro one-vs-rest AUROC, Macro-F1, accuracy. Calibration: top-label ECE (15 bins for reporting, 5 fixed bins for certification), classwise ECE~\citep{kull2019dirichlet}, Brier score, NLL. Uncertainty sets: marginal and worst-class coverage, set size, conformal risk control loss~\citep{angelopoulos2024crc} with costs derived from the pathologist-defined TissueNet error-cost matrix~\citep{lomenie2022tissuenet}. Certification: $\Nstar_{\mathrm{fit}}$ with bootstrap intervals, $N_{\ECE}$, $N_{\mathrm{conf}}$, certified ECE bound. Protocol: patient-level splits, disjoint fitting and verification sets, at least three seeds, bootstrap 95\% CIs, Holm correction, script-generated numbers.
+
+\section{Data}
+Primary (cervical): TissueNet open dataset (France; 759 labeled WSIs from two main sites with distinct scanners, 40$\times$ and 20$\times$)~\citep{lomenie2022tissuenet}; Glasgow cohort (UK; 2{,}540 WSIs from four hospitals, one Philips scanner)~\citep{mohammadi2025cervical}; IMP 2024 (Portugal; 600 WSIs)~\citep{oliveira2024imp,oliveira2023cervical}; TCGA-CESC (279 slides from 29 tissue-source sites, including Barretos Cancer Hospital, Brazil; invasive carcinoma, label-set shift)~\citep{tcga2017cesc}. Cross-cancer: Glasgow endometrial (2{,}909 WSIs, same health system)~\citep{mohammadi2025endometrial}; 14 TCGA institutions contributing at least 40 slides to two or more cancers, including UCEC~\citep{tcga2013ucec} and HNSC~\citep{tcga2015hnsc}; oral cohorts from India, Brazil and China~\citep{rahman2020oraldb,ribeiro2023ndbufes,multioscc2025}.
+
+\section{Preliminary Evidence (Semi-Synthetic)}
+Table~\ref{tab:bench} is generated by \texttt{reports/benchmark\_summary.py}. The data are simulated and validate the methodology only. Source-calibrated conformal sets lose up to 0.237 coverage at shifted sites (worst-class coverage 0.601), whereas site-labeled sets restore nominal coverage and conformal risk control holds its loss at 0.099--0.101. Label-free prior correction lowers ECE under pure prevalence shift (0.010 to 0.006); density-ratio weighting lowers coverage under acquisition shift (0.820 versus 0.842). In the cross-cancer simulation, drift rankings agree across cancers (Spearman 0.93; 0.50 under strong organ-specific shift); moment-matching harmonisation transferred from another cancer recovers at most 8\% of the own-cancer drift reduction, because second moments identify the acquisition map only up to an organ-dependent rotation; and own-cancer harmonisation removes drift (C2ST AUC gain about 0.40) while worsening ECE by 0.049. In a Monte Carlo study, the betting certificate's mean slack at $n=500$ (0.079) matched the worst-case certificate's at $n=2{,}000$ (0.082), with full coverage of the true ECE.
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Semi-synthetic cervical benchmark ($\alpha=0.1$, $\delta=0.1$, $\varepsilon_{\mathrm{fit}}=0.02$, $\varepsilon_{\ECE}=0.08$). ECE columns: source-calibrated, label-free prior correction, site recalibration. Coverage: source split vs site-labeled split conformal, mean over 50 splits.}
+\label{tab:bench}
+\input{generated/benchmark_table.tex}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.49\linewidth]{conformal_coverage.png}\hfill
+\includegraphics[width=0.47\linewidth]{sample_complexity.png}
+\caption{Left: conformal coverage by site and method. Right: $(1-\delta)$ quantile of excess ECE against labeled site cases, with empirical $\Nstar_{\mathrm{fit}}$.}
+\end{figure}
+
+\section{Scope and Limitations}
+Public, de-identified data only; no clinical deployment claims. Acquisition versus mixed shift is not identifiable from unlabeled data once predictions move across class boundaries, so the audit commits only to prevalence-explained versus not. Proposition~\ref{prop:ece} is worst-case; Proposition~\ref{prop:eb} and the betting certificate adapt to the residual variance, but their union bound over $2^B$ sign vectors remains conservative. TCGA slides are read tile by tile over HTTP range requests; TissueNet (DEFLATE-compressed ZIP members) and Glasgow (iSyntax) slides are processed one at a time through a bounded temporary file, so download volume (about 2.1\,TB), not storage, is the binding constraint. TissueNet site and scanner are confounded. No public Indian cervical histology cohort exists; Paper~1 adds a controlled low-resource acquisition stress test (HED stain perturbation within published ranges~\citep{tellez2019quantifying}, defocus blur, recompression, referral-prevalence scenarios), reported as a simulation.
+
+\section{Expected Contributions}
+(1)~A definition and estimator of site sample complexity $\Nstar(\varepsilon,\delta)$ with finite-sample calibration and coverage certificates; (2)~an unlabeled drift audit mapped to licensed corrections; (3)~the first multi-country, multi-scanner study of cross-site calibration, coverage and labeling budgets for cervical biopsy grading (MICCAI paper); (4)~the first test of whether site certification transfers across cancer types (journal paper); (5)~an open-source, tested Python package.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

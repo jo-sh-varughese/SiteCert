@@ -1,0 +1,144 @@
+{
+ "TCGA-CESC": {
+  "n_slides": 279,
+  "n_patients": 269,
+  "n_tss": 29,
+  "tss": {
+   "C5": 62,
+   "VS": 54,
+   "EA": 26,
+   "ZJ": 16,
+   "FU": 15,
+   "MY": 12,
+   "DS": 11,
+   "Q1": 11,
+   "IR": 9,
+   "LP": 7,
+   "EX": 7,
+   "MA": 7,
+   "JW": 6,
+   "HM": 5,
+   "DG": 5,
+   "UC": 4,
+   "JX": 4,
+   "MU": 3,
+   "BI": 3,
+   "HG": 2,
+   "DR": 2,
+   "WL": 1,
+   "ZX": 1,
+   "GH": 1,
+   "PN": 1,
+   "XS": 1,
+   "4J": 1,
+   "2W": 1,
+   "RA": 1
+  },
+  "GB": 238.4,
+  "example": {
+   "id": "fc037dde-4333-4ab7-b3a9-2b596cd16799",
+   "cases": [
+    {
+     "submitter_id": "TCGA-C5-A8XK"
+    }
+   ],
+   "file_name": "TCGA-C5-A8XK-01Z-00-DX1.DF0D3695-161F-4873-BAE9-27CEE0D4A7A0.svs",
+   "file_id": "fc037dde-4333-4ab7-b3a9-2b596cd16799",
+   "file_size": 45633948
+  }
+ },
+ "TCGA-UCEC": {
+  "n_slides": 566,
+  "n_patients": 505,
+  "n_tss": 30,
+  "tss": {
+   "D1": 78,
+   "AX": 61,
+   "B5": 59,
+   "A5": 46,
+   "AP": 45,
+   "BG": 43,
+   "EY": 41,
+   "AJ": 35,
+   "PG": 29,
+   "BS": 25,
+   "EO": 22,
+   "BK": 20,
+   "FI": 16,
+   "DI": 9,
+   "DF": 8,
+   "QS": 4,
+   "E6": 4,
+   "4E": 3,
+   "EC": 3,
+   "SJ": 2,
+   "SL": 2,
+   "JU": 2,
+   "QF": 2,
+   "H5": 1,
+   "5B": 1,
+   "AW": 1,
+   "KJ": 1,
+   "2E": 1,
+   "K6": 1,
+   "5S": 1
+  },
+  "GB": 858.3,
+  "example": {
+   "id": "4f713b45-869f-46d4-8a74-fb48bccf2600",
+   "cases": [
+    {
+     "submitter_id": "TCGA-BK-A6W4"
+    }
+   ],
+   "file_name": "TCGA-BK-A6W4-01Z-00-DX1.1C36AB2B-FC3E-4F51-A18A-1B3080E18672.svs",
+   "file_id": "4f713b45-869f-46d4-8a74-fb48bccf2600",
+   "file_size": 61248227
+  }
+ },
+ "TCGA-HNSC": {
+  "n_slides": 472,
+  "n_patients": 450,
+  "n_tss": 26,
+  "tss": {
+   "CV": 135,
+   "CN": 61,
+   "CQ": 38,
+   "BA": 32,
+   "D6": 30,
+   "QK": 22,
+   "BB": 21,
+   "UF": 18,
+   "HD": 15,
+   "P3": 15,
+   "DQ": 15,
+   "F7": 13,
+   "IQ": 13,
+   "MT": 7,
+   "T3": 6,
+   "CX": 5,
+   "KU": 4,
+   "T2": 4,
+   "WA": 4,
+   "TN": 3,
+   "H7": 3,
+   "RS": 2,
+   "C9": 2,
+   "MZ": 2,
+   "4P": 1,
+   "HL": 1
+  },
+  "GB": 455.9,
+  "example": {
+   "id": "4ae10d07-1d8f-401e-bf99-e9dce26cab44",
+   "cases": [
+    {
+     "submitter_id": "TCGA-DQ-5630"
+    }
+   ],
+   "file_name": "TCGA-DQ-5630-01Z-00-DX1.07FE0581-2412-43DA-96A9-0DA192DAED3D.svs",
+   "file_id": "4ae10d07-1d8f-401e-bf99-e9dce26cab44",
+   "file_size": 10817493
+  }
+ }
+}

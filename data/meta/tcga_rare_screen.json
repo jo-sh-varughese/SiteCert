@@ -1,0 +1,353 @@
+{
+ "TCGA-SARC": {
+  "slides": 600,
+  "patients": 254,
+  "inst": 32,
+  "top": [
+   [
+    "Memorial Sloan Kettering",
+    347
+   ],
+   [
+    "University of Iowa",
+    55
+   ],
+   [
+    "Brigham and Women's Hospital",
+    40
+   ],
+   [
+    "Washington University St. Louis",
+    26
+   ]
+  ],
+  "ge20": 4,
+  "shared_common": 9,
+  "shared_slides": 383,
+  "GB": 1024
+ },
+ "TCGA-THYM": {
+  "slides": 181,
+  "patients": 121,
+  "inst": 19,
+  "top": [
+   [
+    "Yale University",
+    60
+   ],
+   [
+    "Thoraxklinik",
+    23
+   ],
+   [
+    "University Health Network",
+    22
+   ],
+   [
+    "ABS IUPUI",
+    20
+   ]
+  ],
+  "ge20": 4,
+  "shared_common": 6,
+  "shared_slides": 51,
+  "GB": 284
+ },
+ "TCGA-TGCT": {
+  "slides": 390,
+  "patients": 261,
+  "inst": 15,
+  "top": [
+   [
+    "Erasmus MC",
+    263
+   ],
+   [
+    "University of Southern California",
+    39
+   ],
+   [
+    "Barretos Cancer Hospital",
+    24
+   ],
+   [
+    "Baylor College of Medicine",
+    19
+   ]
+  ],
+  "ge20": 3,
+  "shared_common": 4,
+  "shared_slides": 70,
+  "GB": 656
+ },
+ "TCGA-PCPG": {
+  "slides": 196,
+  "patients": 176,
+  "inst": 17,
+  "top": [
+   [
+    "National Institutes of Health",
+    47
+   ],
+   [
+    "Erasmus MC",
+    36
+   ],
+   [
+    "University Hospital Motol",
+    30
+   ],
+   [
+    "Michigan University",
+    21
+   ]
+  ],
+  "ge20": 4,
+  "shared_common": 6,
+  "shared_slides": 34,
+  "GB": 299
+ },
+ "TCGA-ACC": {
+  "slides": 227,
+  "patients": 56,
+  "inst": 5,
+  "top": [
+   [
+    "University of Michigan",
+    201
+   ],
+   [
+    "University Health Network",
+    19
+   ],
+   [
+    "Roswell Park",
+    5
+   ],
+   [
+    "Translational Genomics Research Institute",
+    1
+   ]
+  ],
+  "ge20": 1,
+  "shared_common": 2,
+  "shared_slides": 24,
+  "GB": 392
+ },
+ "TCGA-UVM": {
+  "slides": 80,
+  "patients": 80,
+  "inst": 6,
+  "top": [
+   [
+    "Institut Curie",
+    33
+   ],
+   [
+    "University of Liverpool",
+    25
+   ],
+   [
+    "MD Anderson",
+    14
+   ],
+   [
+    "The Ohio State University",
+    5
+   ]
+  ],
+  "ge20": 2,
+  "shared_common": 1,
+  "shared_slides": 14,
+  "GB": 81
+ },
+ "TCGA-MESO": {
+  "slides": 87,
+  "patients": 75,
+  "inst": 13,
+  "top": [
+   [
+    "University of Pennsylvania",
+    15
+   ],
+   [
+    "Asbestos Diseases Research Institute",
+    13
+   ],
+   [
+    "MD Anderson Cancer Center",
+    9
+   ],
+   [
+    "University of Pittsburgh",
+    9
+   ]
+  ],
+  "ge20": 0,
+  "shared_common": 6,
+  "shared_slides": 31,
+  "GB": 88
+ },
+ "TCGA-CHOL": {
+  "slides": 39,
+  "patients": 39,
+  "inst": 9,
+  "top": [
+   [
+    "Mayo Clinic Rochester",
+    18
+   ],
+   [
+    "University of North Carolina",
+    8
+   ],
+   [
+    "Alberta Health Services",
+    5
+   ],
+   [
+    "Sapienza University of Rome",
+    2
+   ]
+  ],
+  "ge20": 0,
+  "shared_common": 2,
+  "shared_slides": 9,
+  "GB": 77
+ },
+ "TCGA-DLBC": {
+  "slides": 44,
+  "patients": 44,
+  "inst": 8,
+  "top": [
+   [
+    "Fundacio Clinic per a la Recerca Biomedica",
+    10
+   ],
+   [
+    "Asterand",
+    9
+   ],
+   [
+    "SingHealth",
+    7
+   ],
+   [
+    "Roswell Park",
+    7
+   ]
+  ],
+  "ge20": 0,
+  "shared_common": 3,
+  "shared_slides": 17,
+  "GB": 35
+ },
+ "TCGA-UCS": {
+  "slides": 91,
+  "patients": 57,
+  "inst": 11,
+  "top": [
+   [
+    "MSKCC",
+    17
+   ],
+   [
+    "Cedars Sinai",
+    14
+   ],
+   [
+    "Duke University",
+    12
+   ],
+   [
+    "University of North Carolina",
+    11
+   ]
+  ],
+  "ge20": 0,
+  "shared_common": 8,
+  "shared_slides": 68,
+  "GB": 149
+ },
+ "TCGA-KICH": {
+  "slides": 121,
+  "patients": 109,
+  "inst": 6,
+  "top": [
+   [
+    "University of North Carolina",
+    37
+   ],
+   [
+    "MSKCC",
+    24
+   ],
+   [
+    "NCI Urologic Oncology Branch",
+    20
+   ],
+   [
+    "Harvard",
+    19
+   ]
+  ],
+  "ge20": 3,
+  "shared_common": 5,
+  "shared_slides": 101,
+  "GB": 154
+ },
+ "TCGA-LGG": {
+  "slides": 844,
+  "patients": 491,
+  "inst": 25,
+  "top": [
+   [
+    "Case Western - St Joes",
+    295
+   ],
+   [
+    "Henry Ford Hospital",
+    86
+   ],
+   [
+    "Huntsman Cancer Institute",
+    70
+   ],
+   [
+    "Case Western",
+    64
+   ]
+  ],
+  "ge20": 12,
+  "shared_common": 8,
+  "shared_slides": 143,
+  "GB": 973
+ },
+ "TCGA-GBM": {
+  "slides": 860,
+  "patients": 389,
+  "inst": 16,
+  "top": [
+   [
+    "Henry Ford Hospital",
+    274
+   ],
+   [
+    "Duke",
+    193
+   ],
+   [
+    "Emory University",
+    101
+   ],
+   [
+    "MD Anderson Cancer Center",
+    96
+   ]
+  ],
+  "ge20": 7,
+  "shared_common": 8,
+  "shared_slides": 323,
+  "GB": 444
+ }
+}

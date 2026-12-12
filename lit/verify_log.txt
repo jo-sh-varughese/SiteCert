@@ -1,0 +1,160 @@
+VERIFIED howard2021site 2021 Nature Communications
+VERIFIED stacke2021measuring 2020 IEEE journal of biomedical and health informatics
+VERIFIED tellez2019quantifying 2019 Medical Image Anal.
+VERIFIED bandi2019camelyon17 2019 IEEE Transactions on Medical Imaging
+VERIFIED koh2021wilds 2020 International Conference on Machine Learning
+VERIFIED aubreville2023midog 2022 Medical Image Anal.
+VERIFIED qaiser2018her2 2017 Histopathology
+VERIFIED condesousa2022herohe 2021 Journal of Imaging
+VERIFIED liu2022bci 2022 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+VERIFIED farahmand2022her2 2021 Modern Pathology
+VERIFIED kather2020pancancer 2019 Nature Cancer
+VERIFIED wolff2018asco 2018 Archives of Pathology & Laboratory Medicine
+VERIFIED modi2022destiny 2022 New England Journal of Medicine
+VERIFIED chen2024uni 2024 Nature Medicine
+VERIFIED macenko2009 2009 IEEE International Symposium on Biomedical Imaging
+VERIFIED vahadane2016 2016 IEEE Transactions on Medical Imaging
+VERIFIED guo2017calibration 2017 International Conference on Machine Learning
+VERIFIED naeini2015ece 2015 AAAI Conference on Artificial Intelligence
+VERIFIED kull2019dirichlet 2019 Neural Information Processing Systems
+VERIFIED kumar2019verified 2019 Neural Information Processing Systems
+VERIFIED ovadia2019trust 2019 Neural Information Processing Systems
+VERIFIED dolezal2022uncertainty 2022 Nature Communications
+VERIFIED olsson2022conformal 2022 Nature Communications
+VERIFIED saerens2002adjusting 2002 Neural Computation
+VERIFIED lipton2018bbse 2018 International Conference on Machine Learning
+VERIFIED alexandari2020mlls 2020 International Conference on Machine Learning
+VERIFIED bendavid2010theory 2010 Machine-mediated learning
+VERIFIED gretton2012mmd 2012 Journal of machine learning research
+VERIFIED lopezpaz2017c2st 2016 International Conference on Learning Representations
+VERIFIED rabanser2019failing 2018 Neural Information Processing Systems
+VERIFIED tibshirani2019weighted 2019 Neural Information Processing Systems
+VERIFIED podkopaev2021labelshift 2021 Conference on Uncertainty in Artificial Intelligence
+VERIFIED barber2023beyond 2022 Annals of Statistics
+VERIFIED angelopoulos2024crc 2022 International Conference on Learning Representations
+VERIFIED angelopoulos2021ltt 2021 Annals of Applied Statistics
+VERIFIED angelopoulos2021gentle 2021 arXiv.org
+VERIFIED vovk2012conditional 2012 Machine-mediated learning
+VERIFIED park2020pac 2019 International Conference on Learning Representations
+VERIFIED riley2020samplesize 2020 British medical journal
+VERIFIED riley2021exVERIFIED ovadia2019trust 2019 Neural Information Processing Systems
+VERIFIED dolezal2022uncertainty 2022 Nature Communications
+VERIFIED olsson2022conformal 2022 Nature Communications
+VERIFIED saerens2002adjusting 2002 Neural Computation
+VERIFIED lipton2018bbse 2018 International Conference on Machine Learning
+VERIFIED alexandari2020mlls 2020 International Conference on Machine Learning
+VERIFIED bendavid2010theory 2010 Machine-mediated learning
+VERIFITraceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 149, in <module>
+    print("searched:", q, len(res.get("data", [])), flush=True)
+^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 141, in main
+    with open(OUT / "discovery.jsonl", "w", encoding="utf-8") as f:
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 99, in get
+    raise RuntimeError("rate limited by Semantic Scholar; set S2_API_KEY or retry later")
+RuntimeError: rate limited by Semantic Scholar; set S2_API_KEY or retry later
+e 2021 arXiv.org
+VERIFIED vovk2012conditional 2012 Machine-mediated learning
+VERIFIED park2020pac 2019 International Conference on Learning Representations
+VERIFIED riley2020samplesize 2020 British medical journal
+VERIFIED riley2021external 2021 Statistics in Medicine
+VERIFIED figueroa2012predicting 2012 BMC Medical Informatics and Decision Making
+VERIFIED balki2019samplesize 2019 Canadian Association of Radiologists journal = Journal l'Association canadienne des radiologistes
+VERIFIED janssen2008updating 2008 Journal of Clinical Epidemiology
+VERIFIED hestness2017scaling 2017 arXiv.org
+VERIFIED jahanifar2023dg 2023 ACM Computing Surveys
+VERIFIED dejong2025unrobust 2025 arXiv.org
+searched: HER2 scoring deep learning multicenter external validation 15
+Traceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 154, in <module>
+    main()
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 146, in main
+    res = get(f"{API}/paper/search", params) or {}
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 99, in get
+    raise RuntimeError("rate limited by Semantic Scholar; set S2_API_KEY or retry later")
+RuntimeError: rate limited by Semantic Scholar; set S2_API_KEY or retry later
+VERIFIED castro2020causality 2019 Nature Communications
+Traceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 167, in <module>
+    main()
+  File "F:\NIT CALICUT INTERNSHIP\lit\verVERIFIED kleppe2021designing 2021 Nature Reviews. Cancer
+Traceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 167, in <module>
+    
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 157, in main
+    if years:
+          ^^^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 104, in get
+    r.raise_for_status()
+^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: rate limited by Semantic Scholar; set S2_API_KEY or retry later
+VERIFIED albuquerque2025meta 2025 npj Digital Medicine
+VERIFIED komen2024batch 2024 arXiv.org
+Traceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 169, in <module>
+    main()
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 159, in main
+    res = get(f"{API}/paper/search", params) or {}
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 106, in get
+    raise RuntimeError("rate limited by Semantic Scholar; set S2_API_KEY or retry later")
+RuntimeError: rate limited by Semantic Scholar; set S2_API_KEY or retry later
+searched: HER2 status prediction hematoxylin eosin whole slide images deep learning 15
+Traceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 169, in <module>
+    main()
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 159, in main
+    res = get(f"{API}/paper/search", params) or {}
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 106, in get
+    raise RuntimeError("rate limited by Semantic Scholar; set S2_API_KEY or retry later")
+RuntimeError: rate limited by Semantic Scholar; set S2_API_KEY or retry later
+VERIFIED rahman2020oraldb 2020 Data in Brief
+VERIFIED ribeiro2023ndbufes 2023 Data in Brief
+Traceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 187, in <module>
+    main()
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 150, in main
+    res = get(f"{API}/paper/{title}", {"fields": FIELDS})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 118, in get
+    raise RuntimeError("rate limited by Semantic Scholar; set S2_API_KEY or retry later")
+RuntimeError: rate limited by Semantic Scholar; set S2_API_KEY or retry later
+Traceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 187, in <module>
+    main()
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 150, in main
+    res = get(f"{API}/paper/{title}", {"fields": FIELDS})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 118, in get
+    raise RuntimeError("rate limited by Semantic Scholar; set S2_API_KEY or retry later")
+RuntimeError: rate limited by Semantic Scholar; set S2_API_KEY or retry later
+VERIFIED multioscc2025 2025 Scientific Data
+VERIFIED shephard2024oed 2024 npj Precision Oncology
+VERIFIED oedpipeline2025 2024 Communications Medicine
+VERIFIED ghosh2026adaconred 2026 arXiv.org
+VERIFIED asadi2024ocean 2024 medRxiv
+VERIFIED india2026oralburden 2026 ecancermedicalscience
+VERIFIED tcga2015hnsc 2015 Nature
+NOT_FOUND warnakulasuriya2021opmd None None
+VERIFIED kujan2007oed 2007 Oral Oncology
+Traceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 187, in <module>
+    main()
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 177, in main
+    res = get(f"{API}/paper/search", params) or {}
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 118, in get
+    raise RuntimeError("rate limited by Semantic Scholar; set S2_API_KEY or retry later")
+RuntimeError: rate limited by Semantic Scholar; set S2_API_KEY or retry later
+Traceback (most recent call last):
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 187, in <module>
+    main()
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 177, in main
+    res = get(f"{API}/paper/search", params) or {}
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\NIT CALICUT INTERNSHIP\lit\verify_refs.py", line 118, in get
+    raise RuntimeError("rate limited by Semantic Scholar; set S2_API_KEY or retry later")
+RuntimeError: rate limited by Semantic Scholar; set S2_API_KEY or retry later
