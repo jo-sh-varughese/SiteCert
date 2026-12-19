@@ -1,0 +1,274 @@
+{
+  "encoder": "lunit_bt_rn50",
+  "n_slides": 37,
+  "sites": {
+    "GBR": {
+      "slides": 8,
+      "labels": {
+        "HSIL": 4,
+        "LSIL": 4
+      }
+    },
+    "PRT": {
+      "slides": 21,
+      "labels": {
+        "HSIL": 5,
+        "LSIL": 11,
+        "normal": 5
+      }
+    },
+    "TCGA-C5": {
+      "slides": 4,
+      "labels": {
+        "cancer": 4
+      }
+    },
+    "TCGA-VS": {
+      "slides": 3,
+      "labels": {
+        "cancer": 3
+      }
+    },
+    "FRA-S01": {
+      "slides": 1,
+      "labels": {
+        "normal": 1
+      }
+    }
+  },
+  "pairs": [
+    {
+      "a": "GBR",
+      "b": "PRT",
+      "n_a": 8,
+      "n_b": 21,
+      "c2st_auc": 0.9285714285714286,
+      "c2st_p": 0.002997002997002997,
+      "mmd2": 0.32749526994084477,
+      "mmd_p": 0.000999000999000999,
+      "c2st_p_bonf": 0.002997002997002997,
+      "mmd_p_bonf": 0.000999000999000999,
+      "shift_detected": true
+    }
+  ],
+  "cancer_only_pairs": [
+    {
+      "a": "TCGA-C5",
+      "b": "TCGA-VS",
+      "n_a": 4,
+      "n_b": 3,
+      "c2st_auc": 0.3333333333333333,
+      "c2st_p": 0.7492507492507493,
+      "mmd2": 0.20276368010580248,
+      "mmd_p": 0.0919080919080919,
+      "c2st_p_bonf": 0.7492507492507493,
+      "mmd_p_bonf": 0.0919080919080919,
+      "shift_detected": false
+    }
+  ],
+  "colour": {
+    "GBR": {
+      "H_od": [
+        0.0063788652770495925,
+        0.0029775456877390713
+      ],
+      "E_od": [
+        0.02810572456566584,
+        0.00511382564486686
+      ],
+      "residual_od": [
+        0.01604780189514483,
+        0.00211465100838575
+      ],
+      "brightness": [
+        192.57635423639078,
+        7.0839355980497425
+      ]
+    },
+    "PRT": {
+      "H_od": [
+        0.024268832993370508,
+        0.005375571248791379
+      ],
+      "E_od": [
+        0.006999665391697627,
+        0.0012993030347746089
+      ],
+      "residual_od": [
+        0.015134394624475966,
+        0.0019571071964533636
+      ],
+      "brightness": [
+        185.1963396032279,
+        7.077470817459071
+      ]
+    },
+    "TCGA-C5": {
+      "H_od": [
+        0.023818387484351864,
+        0.010399316946772763
+      ],
+      "E_od": [
+        0.035498549826531736,
+        0.01473607169847962
+      ],
+      "residual_od": [
+        0.06629429477092816,
+        0.026552150172690747
+      ],
+      "brightness": [
+        130.83969277522144,
+        19.06536462341979
+      ]
+    },
+    "TCGA-VS": {
+      "H_od": [
+        0.06457006902095962,
+        0.02310100411062081
+      ],
+      "E_od": [
+        0.016949127347125077,
+        0.0019310979999816497
+      ],
+      "residual_od": [
+        0.042223778406293135,
+        0.006361441660916916
+      ],
+      "brightness": [
+        119.61449955274385,
+        12.158457011337529
+      ]
+    },
+    "FRA-S01": {
+      "H_od": [
+        0.038255254272005455,
+        0.0
+      ],
+      "E_od": [
+        0.019117579343182586,
+        0.0
+      ],
+      "residual_od": [
+        0.02414276665297394,
+        0.0
+      ],
+      "brightness": [
+        155.37084106334282,
+        0.0
+      ]
+    }
+  },
+  "stress_site": "PRT",
+  "stress": [
+    {
+      "condition": "stain=none,blur=none,jpeg=none",
+      "n_slides": 21,
+      "displacement_ratio": 0.0,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 0.8272727272727273,
+      "c2st_p": 0.029970029970029972,
+      "mmd_p": 0.04495504495504495
+    },
+    {
+      "condition": "stain=light,blur=none,jpeg=none",
+      "n_slides": 21,
+      "displacement_ratio": 0.031268827617168427,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 0.8181818181818182,
+      "c2st_p": 0.029970029970029972,
+      "mmd_p": 0.04495504495504495
+    },
+    {
+      "condition": "stain=medium,blur=none,jpeg=none",
+      "n_slides": 21,
+      "displacement_ratio": 0.05875950679183006,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 0.8090909090909091,
+      "c2st_p": 0.03996003996003996,
+      "mmd_p": 0.04495504495504495
+    },
+    {
+      "condition": "stain=strong,blur=none,jpeg=none",
+      "n_slides": 21,
+      "displacement_ratio": 0.13490010797977448,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 0.8,
+      "c2st_p": 0.04595404595404595,
+      "mmd_p": 0.03896103896103896
+    },
+    {
+      "condition": "stain=none,blur=mild,jpeg=none",
+      "n_slides": 21,
+      "displacement_ratio": 0.23228766024112701,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 0.9818181818181818,
+      "c2st_p": 0.000999000999000999,
+      "mmd_p": 0.006993006993006993
+    },
+    {
+      "condition": "stain=none,blur=moderate,jpeg=none",
+      "n_slides": 21,
+      "displacement_ratio": 0.5202138423919678,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 1.0,
+      "c2st_p": 0.000999000999000999,
+      "mmd_p": 0.000999000999000999
+    },
+    {
+      "condition": "stain=none,blur=severe,jpeg=none",
+      "n_slides": 21,
+      "displacement_ratio": 1.2651797533035278,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 1.0,
+      "c2st_p": 0.000999000999000999,
+      "mmd_p": 0.000999000999000999
+    },
+    {
+      "condition": "stain=none,blur=none,jpeg=q80",
+      "n_slides": 21,
+      "displacement_ratio": 0.9926526546478271,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 1.0,
+      "c2st_p": 0.000999000999000999,
+      "mmd_p": 0.000999000999000999
+    },
+    {
+      "condition": "stain=none,blur=none,jpeg=q50",
+      "n_slides": 21,
+      "displacement_ratio": 1.4451855421066284,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 1.0,
+      "c2st_p": 0.001998001998001998,
+      "mmd_p": 0.000999000999000999
+    },
+    {
+      "condition": "stain=none,blur=none,jpeg=q20",
+      "n_slides": 21,
+      "displacement_ratio": 2.1144187450408936,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 0.990909090909091,
+      "c2st_p": 0.000999000999000999,
+      "mmd_p": 0.000999000999000999
+    },
+    {
+      "condition": "stain=strong,blur=moderate,jpeg=q50",
+      "n_slides": 21,
+      "displacement_ratio": 1.8567349910736084,
+      "n_clean": 10,
+      "n_perturbed": 11,
+      "c2st_auc": 0.9818181818181818,
+      "c2st_p": 0.000999000999000999,
+      "mmd_p": 0.000999000999000999
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "sources": {
+    "glasgow": {
+      "slides": 8,
+      "median_s": 44.95,
+      "min_s": 22.8,
+      "max_s": 132.8,
+      "effective_mpp": [
+        0.5
+      ],
+      "mb_per_s": 1.6810494542168979
+    },
+    "imp": {
+      "slides": 21,
+      "median_s": 188.1,
+      "min_s": 92.6,
+      "max_s": 749.7,
+      "effective_mpp": [
+        0.5252,
+        0.5258,
+        0.5266
+      ],
+      "mb_fetched_median": 5.049982
+    },
+    "tcga_cesc": {
+      "slides": 7,
+      "median_s": 1451.2,
+      "min_s": 138.6,
+      "max_s": 1982.8,
+      "effective_mpp": [
+        0.5002,
+        0.505,
+        0.5054
+      ],
+      "mb_fetched_median": 3.550078
+    },
+    "tissuenet": {
+      "slides": 1,
+      "median_s": 1935.7,
+      "min_s": 1935.7,
+      "max_s": 1935.7,
+      "effective_mpp": [
+        0.4526
+      ],
+      "mb_fetched_median": 2.441301,
+      "mb_per_s": 0.2557649759776825
+    }
+  },
+  "encoders": {
+    "resnet50": {
+      "s_per_tile": 0.0373,
+      "dim": 2048,
+      "finite": true
+    },
+    "lunit_bt_rn50": {
+      "s_per_tile": 0.0367,
+      "dim": 2048,
+      "finite": true
+    },
+    "phikon": {
+      "s_per_tile": 0.158,
+      "dim": 768,
+      "finite": true
+    }
+  },
+  "projection": {
+    "minimal 260 GB": {
+      "slides": 1382,
+      "hours_by_source": {
+        "glasgow": 15.11426516360441,
+        "imp": 27.9015,
+        "tcga_cesc": 112.468,
+        "tissuenet": 169.73453418252947
+      },
+      "wall_hours_parallel": 169.73453418252947,
+      "encode_hours": 0.9016782222222224
+    },
+    "reduced 430 GB": {
+      "slides": 1477,
+      "hours_by_source": {
+        "glasgow": 16.56600710670386,
+        "imp": 27.9015,
+        "tcga_cesc": 112.468,
+        "tissuenet": 344.29003674631934
+      },
+      "wall_hours_parallel": 344.29003674631934,
+      "encode_hours": 0.9636604444444445
+    },
+    "lean 650 GB": {
+      "slides": 2015,
+      "hours_by_source": {
+        "glasgow": 39.817955916289584,
+        "imp": 27.9015,
+        "tcga_cesc": 112.468,
+        "tissuenet": 430.7878706415425
+      },
+      "wall_hours_parallel": 430.7878706415425,
+      "encode_hours": 1.3146755555555556
+    }
+  }
+}

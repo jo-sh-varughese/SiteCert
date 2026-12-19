@@ -1,0 +1,1817 @@
+{
+  "config": {
+    "alpha": 0.1,
+    "delta": 0.1,
+    "eps_coverage": 0.05,
+    "eps_recal": 0.02,
+    "eps_ece": 0.08,
+    "ece_tolerance": 0.1,
+    "cert_bins": 5,
+    "n_labeled_fit": 300,
+    "source_train_frac": 0.6,
+    "target_pool_frac": 0.375,
+    "overconfidence": 2.0,
+    "n_rep": 100,
+    "n_conformal_splits": 50,
+    "seed": 2
+  },
+  "benchmark": {
+    "sites": [
+      {
+        "name": "SRC-GBR",
+        "n": 3000,
+        "prevalence": [
+          0.4,
+          0.25,
+          0.25,
+          0.1
+        ],
+        "country": "GBR",
+        "scanner": "Scanner-A",
+        "stain_protocol": "Protocol-A",
+        "magnification": 40,
+        "stain_shift": 0.0,
+        "scanner_shift": 0.0,
+        "sensor_noise": 0.0,
+        "label_noise": 0.0,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "source",
+        "notes": "reference hospital used for model training and source calibration"
+      },
+      {
+        "name": "GBR-B",
+        "n": 4000,
+        "prevalence": [
+          0.2,
+          0.2,
+          0.4,
+          0.2
+        ],
+        "country": "GBR",
+        "scanner": "Scanner-A",
+        "stain_protocol": "Protocol-A",
+        "magnification": 40,
+        "stain_shift": 0.0,
+        "scanner_shift": 0.0,
+        "sensor_noise": 0.0,
+        "label_noise": 0.0,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "prevalence shift only (colposcopy referral case mix, same laboratory and scanner)"
+      },
+      {
+        "name": "FRA-A",
+        "n": 4000,
+        "prevalence": [
+          0.4,
+          0.25,
+          0.25,
+          0.1
+        ],
+        "country": "FRA",
+        "scanner": "Scanner-B",
+        "stain_protocol": "Protocol-B",
+        "magnification": 20,
+        "stain_shift": 0.35,
+        "scanner_shift": 0.6,
+        "sensor_noise": 0.0,
+        "label_noise": 0.0,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "acquisition shift only (different scanner vendor and staining, 20x)"
+      },
+      {
+        "name": "FRA-B",
+        "n": 4000,
+        "prevalence": [
+          0.5,
+          0.25,
+          0.18,
+          0.07
+        ],
+        "country": "FRA",
+        "scanner": "Scanner-A",
+        "stain_protocol": "Protocol-A",
+        "magnification": 40,
+        "stain_shift": 0.1,
+        "scanner_shift": 0.0,
+        "sensor_noise": 0.0,
+        "label_noise": 0.18,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "annotation shift (LSIL/HSIL boundary disagreement) with a screening case mix"
+      },
+      {
+        "name": "PRT-A",
+        "n": 4000,
+        "prevalence": [
+          0.25,
+          0.2,
+          0.45,
+          0.1
+        ],
+        "country": "PRT",
+        "scanner": "Scanner-C",
+        "stain_protocol": "Protocol-C",
+        "magnification": 40,
+        "stain_shift": 0.45,
+        "scanner_shift": 0.9,
+        "sensor_noise": 0.25,
+        "label_noise": 0.0,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "prevalence + acquisition shift (excision specimens enriched for HSIL)"
+      },
+      {
+        "name": "USA-A",
+        "n": 4000,
+        "prevalence": [
+          0.1,
+          0.1,
+          0.2,
+          0.6
+        ],
+        "country": "USA",
+        "scanner": "Scanner-D",
+        "stain_protocol": "Protocol-D",
+        "magnification": 20,
+        "stain_shift": 0.7,
+        "scanner_shift": 1.3,
+        "sensor_noise": 0.4,
+        "label_noise": 0.1,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "severe mixed shift (carcinoma-dominated)"
+      }
+    ],
+    "dim": 32,
+    "class_sep": 1.6,
+    "seed": 20261207,
+    "class_names": [
+      "normal",
+      "LSIL",
+      "HSIL",
+      "cancer"
+    ],
+    "reference_magnification": 40,
+    "task": "cervical",
+    "extra": {}
+  },
+  "cohort": [
+    {
+      "site": "SRC-GBR",
+      "n": 3000,
+      "prev[normal]": 0.403,
+      "prev[LSIL]": 0.248,
+      "prev[HSIL]": 0.241,
+      "prev[cancer]": 0.108,
+      "name": "SRC-GBR",
+      "country": "GBR",
+      "scanner": "Scanner-A",
+      "stain_protocol": "Protocol-A",
+      "magnification": 40,
+      "stain_shift": 0.0,
+      "scanner_shift": 0.0,
+      "sensor_noise": 0.0,
+      "label_noise": 0.0,
+      "hospital": "",
+      "organ_shift": 0.0,
+      "role": "source",
+      "notes": "reference hospital used for model training and source calibration",
+      "task": "cervical"
+    },
+    {
+      "site": "GBR-B",
+      "n": 4000,
+      "prev[normal]": 0.204,
+      "prev[LSIL]": 0.203,
+      "prev[HSIL]": 0.399,
+      "prev[cancer]": 0.194,
+      "name": "GBR-B",
+      "country": "GBR",
+      "scanner": "Scanner-A",
+      "stain_protocol": "Protocol-A",
+      "magnification": 40,
+      "stain_shift": 0.0,
+      "scanner_shift": 0.0,
+      "sensor_noise": 0.0,
+      "label_noise": 0.0,
+      "hospital": "",
+      "organ_shift": 0.0,
+      "role": "target",
+      "notes": "prevalence shift only (colposcopy referral case mix, same laboratory and scanner)",
+      "task": "cervical"
+    },
+    {
+      "site": "FRA-A",
+      "n": 4000,
+      "prev[normal]": 0.403,
+      "prev[LSIL]": 0.249,
+      "prev[HSIL]": 0.245,
+      "prev[cancer]": 0.102,
+      "name": "FRA-A",
+      "country": "FRA",
+      "scanner": "Scanner-B",
+      "stain_protocol": "Protocol-B",
+      "magnification": 20,
+      "stain_shift": 0.35,
+      "scanner_shift": 0.6,
+      "sensor_noise": 0.0,
+      "label_noise": 0.0,
+      "hospital": "",
+      "organ_shift": 0.0,
+      "role": "target",
+      "notes": "acquisition shift only (different scanner vendor and staining, 20x)",
+      "task": "cervical"
+    },
+    {
+      "site": "FRA-B",
+      "n": 4000,
+      "prev[normal]": 0.479,
+      "prev[LSIL]": 0.275,
+      "prev[HSIL]": 0.172,
+      "prev[cancer]": 0.074,
+      "name": "FRA-B",
+      "country": "FRA",
+      "scanner": "Scanner-A",
+      "stain_protocol": "Protocol-A",
+      "magnification": 40,
+      "stain_shift": 0.1,
+      "scanner_shift": 0.0,
+      "sensor_noise": 0.0,
+      "label_noise": 0.18,
+      "hospital": "",
+      "organ_shift": 0.0,
+      "role": "target",
+      "notes": "annotation shift (LSIL/HSIL boundary disagreement) with a screening case mix",
+      "task": "cervical"
+    },
+    {
+      "site": "PRT-A",
+      "n": 4000,
+      "prev[normal]": 0.246,
+      "prev[LSIL]": 0.209,
+      "prev[HSIL]": 0.45,
+      "prev[cancer]": 0.096,
+      "name": "PRT-A",
+      "country": "PRT",
+      "scanner": "Scanner-C",
+      "stain_protocol": "Protocol-C",
+      "magnification": 40,
+      "stain_shift": 0.45,
+      "scanner_shift": 0.9,
+      "sensor_noise": 0.25,
+      "label_noise": 0.0,
+      "hospital": "",
+      "organ_shift": 0.0,
+      "role": "target",
+      "notes": "prevalence + acquisition shift (excision specimens enriched for HSIL)",
+      "task": "cervical"
+    },
+    {
+      "site": "USA-A",
+      "n": 4000,
+      "prev[normal]": 0.097,
+      "prev[LSIL]": 0.107,
+      "prev[HSIL]": 0.211,
+      "prev[cancer]": 0.585,
+      "name": "USA-A",
+      "country": "USA",
+      "scanner": "Scanner-D",
+      "stain_protocol": "Protocol-D",
+      "magnification": 20,
+      "stain_shift": 0.7,
+      "scanner_shift": 1.3,
+      "sensor_noise": 0.4,
+      "label_noise": 0.1,
+      "hospital": "",
+      "organ_shift": 0.0,
+      "role": "target",
+      "notes": "severe mixed shift (carcinoma-dominated)",
+      "task": "cervical"
+    }
+  ],
+  "source": {
+    "site": "SRC-GBR",
+    "n_train": 1800,
+    "n_cal": 1200,
+    "temperature": 1.9107027299415253,
+    "metrics_raw": {
+      "accuracy": 0.9108333333333334,
+      "auroc": 0.9891150336925842,
+      "macro_f1": 0.9061953390678573,
+      "nll": 0.28837724399400105,
+      "brier": 0.1436027972842516,
+      "ece": 0.05118581520819314,
+      "classwise_ece": 0.02806063347462052
+    },
+    "metrics_ts": {
+      "accuracy": 0.9108333333333334,
+      "auroc": 0.9892630145628938,
+      "macro_f1": 0.9061953390678573,
+      "nll": 0.23049520087343145,
+      "brier": 0.13425591806472018,
+      "ece": 0.015125887090720918,
+      "classwise_ece": 0.015162062941348982
+    }
+  },
+  "sites": [
+    {
+      "site": "GBR-B",
+      "meta": {
+        "name": "GBR-B",
+        "country": "GBR",
+        "scanner": "Scanner-A",
+        "stain_protocol": "Protocol-A",
+        "magnification": 40,
+        "stain_shift": 0.0,
+        "scanner_shift": 0.0,
+        "sensor_noise": 0.0,
+        "label_noise": 0.0,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "prevalence shift only (colposcopy referral case mix, same laboratory and scanner)",
+        "true_prevalence": [
+          0.2,
+          0.2,
+          0.4,
+          0.2
+        ],
+        "task": "cervical"
+      },
+      "n_pool": 1499,
+      "n_verify": 2501,
+      "audit": {
+        "site": "GBR-B",
+        "c2st_auc": 0.6304969979986658,
+        "c2st_p": 9.274378630702254e-32,
+        "mmd2": 0.006294043400472127,
+        "mmd_p": 0.0033222591362126247,
+        "bbsd_p": 1.3626406857581969e-34,
+        "pi_source": [
+          0.4033333333333333,
+          0.24833333333333332,
+          0.24083333333333334,
+          0.1075
+        ],
+        "pi_target_mlls": [
+          0.2099081325036119,
+          0.202216238131956,
+          0.39491356819506557,
+          0.19296206116936554
+        ],
+        "pi_target_bbse": [
+          0.20857091678556564,
+          0.19481658870714372,
+          0.4068508125809202,
+          0.1897616819263704
+        ],
+        "prior_l1_shift": 0.4790845920621965,
+        "residual_mmd_p": 0.13953488372093023,
+        "verdict": "prevalence_shift",
+        "alpha": 0.05
+      },
+      "calibration_test_source_ts": {
+        "ece": 0.013304332462270179,
+        "p_value": 0.4318936877076412,
+        "null_mean": 0.01285720843614364
+      },
+      "calibration_test_prior_corrected": {
+        "ece": 0.009443773735071877,
+        "p_value": 0.8239202657807309,
+        "null_mean": 0.01246552178339759
+      },
+      "metrics": {
+        "source_ts": {
+          "accuracy": 0.8940423830467813,
+          "auroc": 0.9860760250428855,
+          "macro_f1": 0.8901769557202143,
+          "nll": 0.2768014974745346,
+          "brier": 0.15785056806683917,
+          "ece": 0.013304332462270179,
+          "classwise_ece": 0.018286858786834982
+        },
+        "prior_shift_mlls": {
+          "accuracy": 0.9012395041983207,
+          "auroc": 0.986901265953265,
+          "macro_f1": 0.8979516904648462,
+          "nll": 0.25945271183637364,
+          "brier": 0.14948611162396072,
+          "ece": 0.009443773735071877,
+          "classwise_ece": 0.013675153905599346
+        },
+        "site_ts": {
+          "accuracy": 0.8940423830467813,
+          "auroc": 0.9860935730427273,
+          "macro_f1": 0.8901769557202143,
+          "nll": 0.2774574357141085,
+          "brier": 0.15781792263555275,
+          "ece": 0.013114227253644679,
+          "classwise_ece": 0.021582130046930215
+        },
+        "site_bcts": {
+          "accuracy": 0.9016393442622951,
+          "auroc": 0.9869342191638474,
+          "macro_f1": 0.898367817780015,
+          "nll": 0.2607655967629289,
+          "brier": 0.14916500131706711,
+          "ece": 0.02287573151849551,
+          "classwise_ece": 0.014660329789012322
+        }
+      },
+      "conformal": {
+        "source split": {
+          "coverage": 0.8851159072741807,
+          "avg_size": 0.981806554756195,
+          "worst_class_coverage": 0.8503973086598339,
+          "class_coverage": [
+            0.9380676359774062,
+            0.8744146931048447,
+            0.8796105015423413,
+            0.8519901149349357
+          ],
+          "empty_rate": 0.018193445243804958,
+          "coverage_sd": 0.005091685592417345,
+          "n_splits": 50
+        },
+        "label-shift weighted": {
+          "coverage": 0.8905995203836932,
+          "avg_size": 0.9927418065547562,
+          "worst_class_coverage": 0.8536264144453648,
+          "class_coverage": [
+            0.9392494292798594,
+            0.8842128830021955,
+            0.8865839269742462,
+            0.8544622414754961
+          ],
+          "empty_rate": 0.010231814548361312,
+          "coverage_sd": 0.005339145003093731,
+          "n_splits": 50
+        },
+        "covariate-shift weighted": {
+          "coverage": 0.8839008792965629,
+          "avg_size": 0.9799040767386091,
+          "worst_class_coverage": 0.8502401394109955,
+          "class_coverage": [
+            0.9345274501160271,
+            0.8744146931048447,
+            0.8783603765906133,
+            0.8519901149349357
+          ],
+          "empty_rate": 0.020095923261390886,
+          "coverage_sd": 0.005013015294174339,
+          "n_splits": 50
+        },
+        "site-labeled split": {
+          "coverage": 0.8970263788968825,
+          "avg_size": 0.9942605915267785,
+          "worst_class_coverage": 0.8636879619355727,
+          "class_coverage": [
+            0.9110499432129113,
+            0.8918041058403122,
+            0.9082995794350651,
+            0.8648607664789257
+          ],
+          "empty_rate": 0.012454036770583534,
+          "coverage_sd": 0.011200004339082994,
+          "n_splits": 50
+        }
+      },
+      "crc_clinical": {
+        "lambda": 0.43800000000000006,
+        "risk": 0.1018880895283773,
+        "coverage": 0.8720223820943244,
+        "avg_size": 0.9503916866506793,
+        "worst_class_coverage": 0.8418628481586219,
+        "class_coverage": [
+          0.8933527538813945,
+          0.8675137959390179,
+          0.8773902250960063,
+          0.8433708713104537
+        ],
+        "empty_rate": 0.049608313349320546,
+        "coverage_sd": 0.011792744779747982,
+        "n_splits": 50
+      },
+      "learning_curve": {
+        "grid": [
+          25,
+          50,
+          75,
+          100,
+          150,
+          200,
+          300,
+          400,
+          600,
+          800,
+          1000
+        ],
+        "q": [
+          0.08173156274757394,
+          0.060281411612908606,
+          0.026107380427207855,
+          0.019414497191979484,
+          0.020210136601578315,
+          0.011922917627259947,
+          0.011647856403720461,
+          0.00833405640197528,
+          0.007690306970621378,
+          0.004570410881635179,
+          0.004889381716532609
+        ],
+        "median": [
+          0.03561869312979801,
+          0.009059877616362441,
+          0.0037563382025183056,
+          0.002235282398083129,
+          0.0016230254273366662,
+          0.0006684433221120292,
+          0.0018498495687981464,
+          -0.0005838478913920125,
+          -0.0007463059576689988,
+          -1.4887126926529937e-05,
+          -0.00027653361509643974
+        ],
+        "pooled_ece": 0.017051009946726276,
+        "method": "bcts"
+      },
+      "n_star": {
+        "eps": 0.02,
+        "delta": 0.1,
+        "empirical": 200.0,
+        "extrapolated": 137.0,
+        "power_law": {
+          "a": 1.3399231588347476,
+          "b": 0.8596300452650517,
+          "c": 0.0004275021907443898,
+          "rmse": 0.005205745572697683
+        }
+      },
+      "certificate": {
+        "site": "GBR-B",
+        "drift_verdict": "prevalence_shift",
+        "n_labeled": 2801,
+        "eps": 0.05,
+        "delta": 0.1,
+        "alpha": 0.1,
+        "ece_tolerance": 0.1,
+        "n_star": {
+          "recalibration_fit": 200.0,
+          "ece_verification": 772,
+          "conformal_verification": 110
+        },
+        "metrics_before": {
+          "accuracy": 0.8940423830467813,
+          "auroc": 0.9860760250428855,
+          "macro_f1": 0.8901769557202143,
+          "nll": 0.2768014974745346,
+          "brier": 0.15785056806683917,
+          "ece": 0.013304332462270179,
+          "classwise_ece": 0.018286858786834982
+        },
+        "metrics_after": {
+          "accuracy": 0.9016393442622951,
+          "auroc": 0.9869342191638474,
+          "macro_f1": 0.898367817780015,
+          "nll": 0.2607655967629289,
+          "brier": 0.14916500131706711,
+          "ece": 0.02287573151849551,
+          "classwise_ece": 0.014660329789012322
+        },
+        "ece_upper_bound": 0.039999999999999813,
+        "conformal": {
+          "coverage": 0.8970263788968825,
+          "avg_size": 0.9942605915267785,
+          "worst_class_coverage": 0.8636879619355727,
+          "class_coverage": [
+            0.9110499432129113,
+            0.8918041058403122,
+            0.9082995794350651,
+            0.8648607664789257
+          ],
+          "empty_rate": 0.012454036770583534,
+          "coverage_sd": 0.011200004339082994,
+          "n_splits": 50
+        },
+        "recalibrator": "bcts",
+        "labeled_calibration_p": 0.8239202657807309,
+        "status": "READY",
+        "reasons": [
+          "labeled budget 2801 vs required 972 (met)",
+          "certified ECE upper bound 0.040 vs tolerance 0.100 (met)",
+          "conformal coverage 0.897 vs 0.850 (met)"
+        ],
+        "n_required": 972.0
+      },
+      "certificate_bounds": {
+        "residual_variance": 0.07255671772137247,
+        "ece_upper_hoeffding": 0.08865627453874679,
+        "ece_upper_betting": 0.039999999999999813,
+        "n_ece_worst_case": 2020
+      },
+      "certificate_md": "## SiteCert certificate: GBR-B\n\n**Status: READY**  (eps = 0.05, delta = 0.1, alpha = 0.1)\n\nDrift verdict (unlabeled audit): `prevalence_shift`; recalibrator: `bcts`; labeled target cases: 2801\n\n| N* component | required n |\n|---|---|\n| recalibration_fit | 200 |\n| ece_verification | 772 |\n| conformal_verification | 110 |\n\n| metric | source-calibrated | site-recalibrated |\n|---|---|---|\n| accuracy | 0.894 | 0.902 |\n| auroc | 0.986 | 0.987 |\n| macro_f1 | 0.890 | 0.898 |\n| ece | 0.013 | 0.023 |\n| brier | 0.158 | 0.149 |\n| nll | 0.277 | 0.261 |\n\n- labeled budget 2801 vs required 972 (met)\n- certified ECE upper bound 0.040 vs tolerance 0.100 (met)\n- conformal coverage 0.897 vs 0.850 (met)\n"
+    },
+    {
+      "site": "FRA-A",
+      "meta": {
+        "name": "FRA-A",
+        "country": "FRA",
+        "scanner": "Scanner-B",
+        "stain_protocol": "Protocol-B",
+        "magnification": 20,
+        "stain_shift": 0.35,
+        "scanner_shift": 0.6,
+        "sensor_noise": 0.0,
+        "label_noise": 0.0,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "acquisition shift only (different scanner vendor and staining, 20x)",
+        "true_prevalence": [
+          0.4,
+          0.25,
+          0.25,
+          0.1
+        ],
+        "task": "cervical"
+      },
+      "n_pool": 1500,
+      "n_verify": 2500,
+      "audit": {
+        "site": "FRA-A",
+        "c2st_auc": 0.7317955555555555,
+        "c2st_p": 9.566368955969631e-96,
+        "mmd2": 0.016244353146959822,
+        "mmd_p": 0.0033222591362126247,
+        "bbsd_p": 0.0024948105221518726,
+        "pi_source": [
+          0.4033333333333333,
+          0.24833333333333332,
+          0.24083333333333334,
+          0.1075
+        ],
+        "pi_target_mlls": [
+          0.47473518698953976,
+          0.2597185601193954,
+          0.19492785872851678,
+          0.07061839416254784
+        ],
+        "pi_target_bbse": [
+          0.46257925729597366,
+          0.2515590630824666,
+          0.21101775261277594,
+          0.07484392700878387
+        ],
+        "prior_l1_shift": 0.16557416088453725,
+        "residual_mmd_p": 0.0033222591362126247,
+        "verdict": "mixed_shift",
+        "alpha": 0.05
+      },
+      "calibration_test_source_ts": {
+        "ece": 0.020906234970647496,
+        "p_value": 0.029900332225913623,
+        "null_mean": 0.014207095543339623
+      },
+      "calibration_test_prior_corrected": {
+        "ece": 0.029206325406566456,
+        "p_value": 0.0033222591362126247,
+        "null_mean": 0.014287849512304163
+      },
+      "metrics": {
+        "source_ts": {
+          "accuracy": 0.8584,
+          "auroc": 0.9770813161290764,
+          "macro_f1": 0.8343155316686479,
+          "nll": 0.3698346525590416,
+          "brier": 0.20374477976463112,
+          "ece": 0.020906234970647496,
+          "classwise_ece": 0.03270602442556604
+        },
+        "prior_shift_mlls": {
+          "accuracy": 0.8484,
+          "auroc": 0.9754885419843744,
+          "macro_f1": 0.822461266402924,
+          "nll": 0.3984661556363227,
+          "brier": 0.21763112480741828,
+          "ece": 0.029206325406566456,
+          "classwise_ece": 0.037920802254111215
+        },
+        "site_ts": {
+          "accuracy": 0.8584,
+          "auroc": 0.9773638221935941,
+          "macro_f1": 0.8343155316686479,
+          "nll": 0.36594995880919706,
+          "brier": 0.20340532976956163,
+          "ece": 0.017656823161477275,
+          "classwise_ece": 0.03653805834508378
+        },
+        "site_bcts": {
+          "accuracy": 0.8832,
+          "auroc": 0.9813711775275903,
+          "macro_f1": 0.8647414433713021,
+          "nll": 0.30220167407688403,
+          "brier": 0.16928909945822507,
+          "ece": 0.01423674121533954,
+          "classwise_ece": 0.015865271065179817
+        }
+      },
+      "conformal": {
+        "source split": {
+          "coverage": 0.841936,
+          "avg_size": 0.965376,
+          "worst_class_coverage": 0.6559280404268852,
+          "class_coverage": [
+            0.9524742711264742,
+            0.8424875937267663,
+            0.7372180743382902,
+            0.6559280404268855
+          ],
+          "empty_rate": 0.034624,
+          "coverage_sd": 0.008532620718544251,
+          "n_splits": 50
+        },
+        "label-shift weighted": {
+          "coverage": 0.839712,
+          "avg_size": 0.9599040000000001,
+          "worst_class_coverage": 0.6518797747219217,
+          "class_coverage": [
+            0.9511674303317803,
+            0.8408000217392848,
+            0.733703930926274,
+            0.6518797747219216
+          ],
+          "empty_rate": 0.040096,
+          "coverage_sd": 0.008544353428446413,
+          "n_splits": 50
+        },
+        "covariate-shift weighted": {
+          "coverage": 0.867056,
+          "avg_size": 1.0196,
+          "worst_class_coverage": 0.6898983200715599,
+          "class_coverage": [
+            0.9638038216984284,
+            0.867097933652027,
+            0.7819008269324499,
+            0.6898983200715602
+          ],
+          "empty_rate": 0.011760000000000001,
+          "coverage_sd": 0.007713549171187438,
+          "n_splits": 50
+        },
+        "site-labeled split": {
+          "coverage": 0.9014719999999999,
+          "avg_size": 1.033312,
+          "worst_class_coverage": 0.809876635308233,
+          "class_coverage": [
+            0.9275768625420286,
+            0.9043197376404063,
+            0.8937456307006824,
+            0.8098766353082332
+          ],
+          "empty_rate": 0.0044,
+          "coverage_sd": 0.012120063312288326,
+          "n_splits": 50
+        }
+      },
+      "crc_clinical": {
+        "lambda": 0.44994000000000006,
+        "risk": 0.0986352,
+        "coverage": 0.8558879999999999,
+        "avg_size": 0.9431359999999998,
+        "worst_class_coverage": 0.7437028144665604,
+        "class_coverage": [
+          0.8902404422979215,
+          0.8539260654210145,
+          0.8480709539492076,
+          0.7437028144665605
+        ],
+        "empty_rate": 0.05688,
+        "coverage_sd": 0.01645873801793008,
+        "n_splits": 50
+      },
+      "learning_curve": {
+        "grid": [
+          25,
+          50,
+          75,
+          100,
+          150,
+          200,
+          300,
+          400,
+          600,
+          800,
+          1000
+        ],
+        "q": [
+          0.08546726506308672,
+          0.041425931491838736,
+          0.024026446032688463,
+          0.017418460131237202,
+          0.008536028700837653,
+          0.008835493372605602,
+          0.008557444353574705,
+          0.002104385659452191,
+          0.002427836818806095,
+          0.0031041244373842263,
+          0.0009701249465829925
+        ],
+        "median": [
+          0.029017061176195545,
+          0.007501193661717946,
+          0.0030327016971599657,
+          0.0018460046500227822,
+          0.0006387275254098011,
+          -0.00022741582837479055,
+          -0.0021776024350678973,
+          -0.002714847832605824,
+          -0.002282577974250785,
+          -0.002461042002811718,
+          -0.0031274389226215475
+        ],
+        "pooled_ece": 0.01803791734088255,
+        "method": "bcts"
+      },
+      "n_star": {
+        "eps": 0.02,
+        "delta": 0.1,
+        "empirical": 100.0,
+        "extrapolated": 91.0,
+        "power_law": {
+          "a": 3.3038067571170635,
+          "b": 1.1345525245853916,
+          "c": 0.00020776587065683135,
+          "rmse": 0.0016543004178129373
+        }
+      },
+      "certificate": {
+        "site": "FRA-A",
+        "drift_verdict": "mixed_shift",
+        "n_labeled": 2800,
+        "eps": 0.05,
+        "delta": 0.1,
+        "alpha": 0.1,
+        "ece_tolerance": 0.1,
+        "n_star": {
+          "recalibration_fit": 100.0,
+          "ece_verification": 801,
+          "conformal_verification": 110
+        },
+        "metrics_before": {
+          "accuracy": 0.8584,
+          "auroc": 0.9770813161290764,
+          "macro_f1": 0.8343155316686479,
+          "nll": 0.3698346525590416,
+          "brier": 0.20374477976463112,
+          "ece": 0.020906234970647496,
+          "classwise_ece": 0.03270602442556604
+        },
+        "metrics_after": {
+          "accuracy": 0.8832,
+          "auroc": 0.9813711775275903,
+          "macro_f1": 0.8647414433713021,
+          "nll": 0.30220167407688403,
+          "brier": 0.16928909945822507,
+          "ece": 0.01423674121533954,
+          "classwise_ece": 0.015865271065179817
+        },
+        "ece_upper_bound": 0.03499999999999992,
+        "conformal": {
+          "coverage": 0.9014719999999999,
+          "avg_size": 1.033312,
+          "worst_class_coverage": 0.809876635308233,
+          "class_coverage": [
+            0.9275768625420286,
+            0.9043197376404063,
+            0.8937456307006824,
+            0.8098766353082332
+          ],
+          "empty_rate": 0.0044,
+          "coverage_sd": 0.012120063312288326,
+          "n_splits": 50
+        },
+        "recalibrator": "bcts",
+        "labeled_calibration_p": 0.0033222591362126247,
+        "status": "READY",
+        "reasons": [
+          "labeled budget 2800 vs required 901 (met)",
+          "certified ECE upper bound 0.035 vs tolerance 0.100 (met)",
+          "conformal coverage 0.901 vs 0.850 (met)",
+          "labeled consistency test rejects calibration of the label-free correction (p = 0.003): annotation or unmodelled shift suspected"
+        ],
+        "n_required": 901.0
+      },
+      "certificate_bounds": {
+        "residual_variance": 0.08166496448009694,
+        "ece_upper_hoeffding": 0.08455485254527144,
+        "ece_upper_betting": 0.03499999999999992,
+        "n_ece_worst_case": 2020
+      },
+      "certificate_md": "## SiteCert certificate: FRA-A\n\n**Status: READY**  (eps = 0.05, delta = 0.1, alpha = 0.1)\n\nDrift verdict (unlabeled audit): `mixed_shift`; recalibrator: `bcts`; labeled target cases: 2800\n\n| N* component | required n |\n|---|---|\n| recalibration_fit | 100 |\n| ece_verification | 801 |\n| conformal_verification | 110 |\n\n| metric | source-calibrated | site-recalibrated |\n|---|---|---|\n| accuracy | 0.858 | 0.883 |\n| auroc | 0.977 | 0.981 |\n| macro_f1 | 0.834 | 0.865 |\n| ece | 0.021 | 0.014 |\n| brier | 0.204 | 0.169 |\n| nll | 0.370 | 0.302 |\n\n- labeled budget 2800 vs required 901 (met)\n- certified ECE upper bound 0.035 vs tolerance 0.100 (met)\n- conformal coverage 0.901 vs 0.850 (met)\n- labeled consistency test rejects calibration of the label-free correction (p = 0.003): annotation or unmodelled shift suspected\n"
+    },
+    {
+      "site": "FRA-B",
+      "meta": {
+        "name": "FRA-B",
+        "country": "FRA",
+        "scanner": "Scanner-A",
+        "stain_protocol": "Protocol-A",
+        "magnification": 40,
+        "stain_shift": 0.1,
+        "scanner_shift": 0.0,
+        "sensor_noise": 0.0,
+        "label_noise": 0.18,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "annotation shift (LSIL/HSIL boundary disagreement) with a screening case mix",
+        "true_prevalence": [
+          0.5,
+          0.25,
+          0.18,
+          0.07
+        ],
+        "task": "cervical"
+      },
+      "n_pool": 1500,
+      "n_verify": 2500,
+      "audit": {
+        "site": "FRA-B",
+        "c2st_auc": 0.5699433333333334,
+        "c2st_p": 1.9905907663339607e-10,
+        "mmd2": 0.0033680942301675953,
+        "mmd_p": 0.0033222591362126247,
+        "bbsd_p": 6.3572042193538335e-09,
+        "pi_source": [
+          0.4033333333333333,
+          0.24833333333333332,
+          0.24083333333333334,
+          0.1075
+        ],
+        "pi_target_mlls": [
+          0.5217235667944367,
+          0.23719520717312964,
+          0.17852053448106184,
+          0.06256069155137187
+        ],
+        "pi_target_bbse": [
+          0.5219270236382233,
+          0.23025392503866418,
+          0.1844541933205428,
+          0.06336485800256977
+        ],
+        "prior_l1_shift": 0.23678046692220667,
+        "residual_mmd_p": 0.019933554817275746,
+        "verdict": "mixed_shift",
+        "alpha": 0.05
+      },
+      "calibration_test_source_ts": {
+        "ece": 0.11453374021470057,
+        "p_value": 0.0033222591362126247,
+        "null_mean": 0.01180991607972503
+      },
+      "calibration_test_prior_corrected": {
+        "ece": 0.11410499763469453,
+        "p_value": 0.0033222591362126247,
+        "null_mean": 0.011339718108150886
+      },
+      "metrics": {
+        "source_ts": {
+          "accuracy": 0.8052,
+          "auroc": 0.9172523857153759,
+          "macro_f1": 0.7731051338729025,
+          "nll": 0.8649424051672535,
+          "brier": 0.3248059034486098,
+          "ece": 0.11453374021470057,
+          "classwise_ece": 0.06083883603426265
+        },
+        "prior_shift_mlls": {
+          "accuracy": 0.8064,
+          "auroc": 0.9176122697613097,
+          "macro_f1": 0.7751546752031657,
+          "nll": 0.8779052323625328,
+          "brier": 0.32533737502781784,
+          "ece": 0.11410499763469453,
+          "classwise_ece": 0.0613216246225894
+        },
+        "site_ts": {
+          "accuracy": 0.8052,
+          "auroc": 0.9175283555909992,
+          "macro_f1": 0.7731051338729025,
+          "nll": 0.6045180536442811,
+          "brier": 0.3183513554072636,
+          "ece": 0.08332804001822262,
+          "classwise_ece": 0.044968354467186694
+        },
+        "site_bcts": {
+          "accuracy": 0.7996,
+          "auroc": 0.9170738284408417,
+          "macro_f1": 0.7655297650036074,
+          "nll": 0.6081661555635156,
+          "brier": 0.32474549680337295,
+          "ece": 0.0778864126549459,
+          "classwise_ece": 0.045498782949056744
+        }
+      },
+      "conformal": {
+        "source split": {
+          "coverage": 0.8000479999999999,
+          "avg_size": 0.98936,
+          "worst_class_coverage": 0.6566423872462767,
+          "class_coverage": [
+            0.9037788374240892,
+            0.669103281857136,
+            0.7725206929258955,
+            0.6793599717089513
+          ],
+          "empty_rate": 0.01064,
+          "coverage_sd": 0.007733368988892707,
+          "n_splits": 50
+        },
+        "label-shift weighted": {
+          "coverage": 0.7954239999999999,
+          "avg_size": 0.9806079999999998,
+          "worst_class_coverage": 0.6479250152917718,
+          "class_coverage": [
+            0.9037788374240892,
+            0.6585305817039435,
+            0.7653546083525469,
+            0.6728111637514208
+          ],
+          "empty_rate": 0.019392,
+          "coverage_sd": 0.007692099312719166,
+          "n_splits": 50
+        },
+        "covariate-shift weighted": {
+          "coverage": 0.7954239999999999,
+          "avg_size": 0.980192,
+          "worst_class_coverage": 0.6479250152917718,
+          "class_coverage": [
+            0.9037788374240892,
+            0.6585305817039435,
+            0.7653546083525469,
+            0.6728111637514208
+          ],
+          "empty_rate": 0.019808000000000003,
+          "coverage_sd": 0.007692099312719166,
+          "n_splits": 50
+        },
+        "site-labeled split": {
+          "coverage": 0.9013120000000001,
+          "avg_size": 1.4084640000000002,
+          "worst_class_coverage": 0.7840561895034402,
+          "class_coverage": [
+            0.9730694617790117,
+            0.8298231727710411,
+            0.866502910617628,
+            0.7852564367345019
+          ],
+          "empty_rate": 0.0,
+          "coverage_sd": 0.011906311822915178,
+          "n_splits": 50
+        }
+      },
+      "crc_clinical": {
+        "lambda": 0.68938,
+        "risk": 0.0988656,
+        "coverage": 0.8607200000000002,
+        "avg_size": 1.1946080000000001,
+        "worst_class_coverage": 0.684434106440534,
+        "class_coverage": [
+          0.9518311329516578,
+          0.7784519452082667,
+          0.8152064925631654,
+          0.684434106440534
+        ],
+        "empty_rate": 0.001152,
+        "coverage_sd": 0.015178287392300411,
+        "n_splits": 50
+      },
+      "learning_curve": {
+        "grid": [
+          25,
+          50,
+          75,
+          100,
+          150,
+          200,
+          300,
+          400,
+          600,
+          800,
+          1000
+        ],
+        "q": [
+          0.07676081953699353,
+          0.035359111571857525,
+          0.03445936495139097,
+          0.02185082729600671,
+          0.024871331408158483,
+          0.02022287799434667,
+          0.012973816342817777,
+          0.014473594357736215,
+          0.012494402990610621,
+          0.008393094868085576,
+          0.003303044986761008
+        ],
+        "median": [
+          0.0029699272146625037,
+          -0.0033598192505842686,
+          -0.0022758179047472696,
+          -0.0051922140652071146,
+          -0.0036982508078747325,
+          -0.0023470675011687883,
+          -0.0007836498444414829,
+          -0.00026068981068714386,
+          0.0013597190836409784,
+          -0.00015951983603541137,
+          0.00031658562610470745
+        ],
+        "pooled_ece": 0.059680158328010005,
+        "method": "bcts"
+      },
+      "n_star": {
+        "eps": 0.02,
+        "delta": 0.1,
+        "empirical": 300.0,
+        "extrapolated": 146.0,
+        "power_law": {
+          "a": 1.4056418553563235,
+          "b": 0.9425189422278362,
+          "c": 0.007129400660874769,
+          "rmse": 0.0038538432806641586
+        }
+      },
+      "certificate": {
+        "site": "FRA-B",
+        "drift_verdict": "mixed_shift",
+        "n_labeled": 2800,
+        "eps": 0.05,
+        "delta": 0.1,
+        "alpha": 0.1,
+        "ece_tolerance": 0.1,
+        "n_star": {
+          "recalibration_fit": 300.0,
+          "ece_verification": 1008,
+          "conformal_verification": 110
+        },
+        "metrics_before": {
+          "accuracy": 0.8052,
+          "auroc": 0.9172523857153759,
+          "macro_f1": 0.7731051338729025,
+          "nll": 0.8649424051672535,
+          "brier": 0.3248059034486098,
+          "ece": 0.11453374021470057,
+          "classwise_ece": 0.06083883603426265
+        },
+        "metrics_after": {
+          "accuracy": 0.7996,
+          "auroc": 0.9170738284408417,
+          "macro_f1": 0.7655297650036074,
+          "nll": 0.6081661555635156,
+          "brier": 0.32474549680337295,
+          "ece": 0.0778864126549459,
+          "classwise_ece": 0.045498782949056744
+        },
+        "ece_upper_bound": 0.09499999999999997,
+        "conformal": {
+          "coverage": 0.9013120000000001,
+          "avg_size": 1.4084640000000002,
+          "worst_class_coverage": 0.7840561895034402,
+          "class_coverage": [
+            0.9730694617790117,
+            0.8298231727710411,
+            0.866502910617628,
+            0.7852564367345019
+          ],
+          "empty_rate": 0.0,
+          "coverage_sd": 0.011906311822915178,
+          "n_splits": 50
+        },
+        "recalibrator": "bcts",
+        "labeled_calibration_p": 0.0033222591362126247,
+        "status": "READY",
+        "reasons": [
+          "labeled budget 2800 vs required 1308 (met)",
+          "certified ECE upper bound 0.095 vs tolerance 0.100 (met)",
+          "conformal coverage 0.901 vs 0.850 (met)",
+          "labeled consistency test rejects calibration of the label-free correction (p = 0.003): annotation or unmodelled shift suspected"
+        ],
+        "n_required": 1308.0
+      },
+      "certificate_bounds": {
+        "residual_variance": 0.15455429592665745,
+        "ece_upper_hoeffding": 0.13537792740583127,
+        "ece_upper_betting": 0.09499999999999997,
+        "n_ece_worst_case": 2020
+      },
+      "certificate_md": "## SiteCert certificate: FRA-B\n\n**Status: READY**  (eps = 0.05, delta = 0.1, alpha = 0.1)\n\nDrift verdict (unlabeled audit): `mixed_shift`; recalibrator: `bcts`; labeled target cases: 2800\n\n| N* component | required n |\n|---|---|\n| recalibration_fit | 300 |\n| ece_verification | 1008 |\n| conformal_verification | 110 |\n\n| metric | source-calibrated | site-recalibrated |\n|---|---|---|\n| accuracy | 0.805 | 0.800 |\n| auroc | 0.917 | 0.917 |\n| macro_f1 | 0.773 | 0.766 |\n| ece | 0.115 | 0.078 |\n| brier | 0.325 | 0.325 |\n| nll | 0.865 | 0.608 |\n\n- labeled budget 2800 vs required 1308 (met)\n- certified ECE upper bound 0.095 vs tolerance 0.100 (met)\n- conformal coverage 0.901 vs 0.850 (met)\n- labeled consistency test rejects calibration of the label-free correction (p = 0.003): annotation or unmodelled shift suspected\n"
+    },
+    {
+      "site": "PRT-A",
+      "meta": {
+        "name": "PRT-A",
+        "country": "PRT",
+        "scanner": "Scanner-C",
+        "stain_protocol": "Protocol-C",
+        "magnification": 40,
+        "stain_shift": 0.45,
+        "scanner_shift": 0.9,
+        "sensor_noise": 0.25,
+        "label_noise": 0.0,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "prevalence + acquisition shift (excision specimens enriched for HSIL)",
+        "true_prevalence": [
+          0.25,
+          0.2,
+          0.45,
+          0.1
+        ],
+        "task": "cervical"
+      },
+      "n_pool": 1499,
+      "n_verify": 2501,
+      "audit": {
+        "site": "PRT-A",
+        "c2st_auc": 0.8352045808316655,
+        "c2st_p": 1.1504488650319854e-197,
+        "mmd2": 0.019899646962053708,
+        "mmd_p": 0.0033222591362126247,
+        "bbsd_p": 5.461997459100761e-26,
+        "pi_source": [
+          0.4033333333333333,
+          0.24833333333333332,
+          0.24083333333333334,
+          0.1075
+        ],
+        "pi_target_mlls": [
+          0.2540774414216175,
+          0.1924213101083806,
+          0.451226611230414,
+          0.10227463723958598
+        ],
+        "pi_target_bbse": [
+          0.25963093338103677,
+          0.18067082039595397,
+          0.4581659991687104,
+          0.10153224705429878
+        ],
+        "prior_l1_shift": 0.4207865557941633,
+        "residual_mmd_p": 0.0033222591362126247,
+        "verdict": "mixed_shift",
+        "alpha": 0.05
+      },
+      "calibration_test_source_ts": {
+        "ece": 0.024300203166510825,
+        "p_value": 0.0033222591362126247,
+        "null_mean": 0.01334523122430519
+      },
+      "calibration_test_prior_corrected": {
+        "ece": 0.022983109813483893,
+        "p_value": 0.006644518272425249,
+        "null_mean": 0.012900522194843323
+      },
+      "metrics": {
+        "source_ts": {
+          "accuracy": 0.8656537385045981,
+          "auroc": 0.9789202178019867,
+          "macro_f1": 0.8405625637061593,
+          "nll": 0.3392877032702214,
+          "brier": 0.19252027241207992,
+          "ece": 0.024300203166510825,
+          "classwise_ece": 0.030942660132594637
+        },
+        "prior_shift_mlls": {
+          "accuracy": 0.8712514994002399,
+          "auroc": 0.9789147351728874,
+          "macro_f1": 0.8465319871363877,
+          "nll": 0.32039372456888926,
+          "brier": 0.1817498325342843,
+          "ece": 0.022983109813483893,
+          "classwise_ece": 0.020969884667781352
+        },
+        "site_ts": {
+          "accuracy": 0.8656537385045981,
+          "auroc": 0.9789556668944496,
+          "macro_f1": 0.8405625637061593,
+          "nll": 0.3356347205508274,
+          "brier": 0.19133515305279838,
+          "ece": 0.012624601486510663,
+          "classwise_ece": 0.033155768478787685
+        },
+        "site_bcts": {
+          "accuracy": 0.8720511795281887,
+          "auroc": 0.978977466633632,
+          "macro_f1": 0.8473241839936182,
+          "nll": 0.31313604181772026,
+          "brier": 0.17757247313319544,
+          "ece": 0.01890667824277839,
+          "classwise_ece": 0.01821551733988518
+        }
+      },
+      "conformal": {
+        "source split": {
+          "coverage": 0.8528057553956835,
+          "avg_size": 0.9776019184652278,
+          "worst_class_coverage": 0.7366878100804776,
+          "class_coverage": [
+            0.9374761571858832,
+            0.7366878100804775,
+            0.8641692413639581,
+            0.8348409506502885
+          ],
+          "empty_rate": 0.022398081534772185,
+          "coverage_sd": 0.006240092197172514,
+          "n_splits": 50
+        },
+        "label-shift weighted": {
+          "coverage": 0.8601918465227818,
+          "avg_size": 0.9894484412470024,
+          "worst_class_coverage": 0.7448407775389011,
+          "class_coverage": [
+            0.944048586015228,
+            0.7448407775389011,
+            0.87221529412715,
+            0.8395732018090298
+          ],
+          "empty_rate": 0.012725819344524379,
+          "coverage_sd": 0.00594743252712106,
+          "n_splits": 50
+        },
+        "covariate-shift weighted": {
+          "coverage": 0.8451798561151078,
+          "avg_size": 0.9581294964028777,
+          "worst_class_coverage": 0.7114093320842136,
+          "class_coverage": [
+            0.9329910550635262,
+            0.7114093320842136,
+            0.8613485940294148,
+            0.8348409506502885
+          ],
+          "empty_rate": 0.042973621103117504,
+          "coverage_sd": 0.006418169973098336,
+          "n_splits": 50
+        },
+        "site-labeled split": {
+          "coverage": 0.8992965627498002,
+          "avg_size": 1.0559392486011192,
+          "worst_class_coverage": 0.8207266389509025,
+          "class_coverage": [
+            0.9202642781127479,
+            0.8268578368613901,
+            0.9350818284657697,
+            0.8365179166140579
+          ],
+          "empty_rate": 0.004652278177458034,
+          "coverage_sd": 0.012351470047902878,
+          "n_splits": 50
+        }
+      },
+      "crc_clinical": {
+        "lambda": 0.503,
+        "risk": 0.09926618705035972,
+        "coverage": 0.8612629896083135,
+        "avg_size": 0.9745003996802559,
+        "worst_class_coverage": 0.7582794805136964,
+        "class_coverage": [
+          0.8868840677213257,
+          0.7595983005472539,
+          0.9075004174658381,
+          0.8009986016522448
+        ],
+        "empty_rate": 0.02935251798561151,
+        "coverage_sd": 0.014281290965673826,
+        "n_splits": 50
+      },
+      "learning_curve": {
+        "grid": [
+          25,
+          50,
+          75,
+          100,
+          150,
+          200,
+          300,
+          400,
+          600,
+          800,
+          1000
+        ],
+        "q": [
+          0.08709451780077652,
+          0.0456586402463004,
+          0.03209419448805764,
+          0.0215160840068171,
+          0.019075104633818143,
+          0.014469146363306977,
+          0.01127113141741801,
+          0.010128605382196985,
+          0.00726537753399256,
+          0.0059672207784924715,
+          0.004985944231960644
+        ],
+        "median": [
+          0.03681611742316955,
+          0.014555258133708334,
+          0.007898616906182512,
+          0.006085846980400272,
+          0.004555577769279149,
+          0.002383186362869723,
+          0.0019481921886512505,
+          0.0014116728518556686,
+          0.0018541384719235714,
+          0.0010974513497168867,
+          0.0019728112885034343
+        ],
+        "pooled_ece": 0.015543843335942475,
+        "method": "bcts"
+      },
+      "n_star": {
+        "eps": 0.02,
+        "delta": 0.1,
+        "empirical": 150.0,
+        "extrapolated": 128.0,
+        "power_law": {
+          "a": 2.1208630126342323,
+          "b": 1.0060484836954477,
+          "c": 0.0038923282986007223,
+          "rmse": 0.0011468461657353284
+        }
+      },
+      "certificate": {
+        "site": "PRT-A",
+        "drift_verdict": "mixed_shift",
+        "n_labeled": 2801,
+        "eps": 0.05,
+        "delta": 0.1,
+        "alpha": 0.1,
+        "ece_tolerance": 0.1,
+        "n_star": {
+          "recalibration_fit": 150.0,
+          "ece_verification": 810,
+          "conformal_verification": 110
+        },
+        "metrics_before": {
+          "accuracy": 0.8656537385045981,
+          "auroc": 0.9789202178019867,
+          "macro_f1": 0.8405625637061593,
+          "nll": 0.3392877032702214,
+          "brier": 0.19252027241207992,
+          "ece": 0.024300203166510825,
+          "classwise_ece": 0.030942660132594637
+        },
+        "metrics_after": {
+          "accuracy": 0.8720511795281887,
+          "auroc": 0.978977466633632,
+          "macro_f1": 0.8473241839936182,
+          "nll": 0.31313604181772026,
+          "brier": 0.17757247313319544,
+          "ece": 0.01890667824277839,
+          "classwise_ece": 0.01821551733988518
+        },
+        "ece_upper_bound": 0.03499999999999992,
+        "conformal": {
+          "coverage": 0.8992965627498002,
+          "avg_size": 1.0559392486011192,
+          "worst_class_coverage": 0.8207266389509025,
+          "class_coverage": [
+            0.9202642781127479,
+            0.8268578368613901,
+            0.9350818284657697,
+            0.8365179166140579
+          ],
+          "empty_rate": 0.004652278177458034,
+          "coverage_sd": 0.012351470047902878,
+          "n_splits": 50
+        },
+        "recalibrator": "bcts",
+        "labeled_calibration_p": 0.006644518272425249,
+        "status": "READY",
+        "reasons": [
+          "labeled budget 2801 vs required 960 (met)",
+          "certified ECE upper bound 0.035 vs tolerance 0.100 (met)",
+          "conformal coverage 0.899 vs 0.850 (met)",
+          "labeled consistency test rejects calibration of the label-free correction (p = 0.007): annotation or unmodelled shift suspected"
+        ],
+        "n_required": 960.0
+      },
+      "certificate_bounds": {
+        "residual_variance": 0.08463475144184177,
+        "ece_upper_hoeffding": 0.0841217193990128,
+        "ece_upper_betting": 0.03499999999999992,
+        "n_ece_worst_case": 2020
+      },
+      "certificate_md": "## SiteCert certificate: PRT-A\n\n**Status: READY**  (eps = 0.05, delta = 0.1, alpha = 0.1)\n\nDrift verdict (unlabeled audit): `mixed_shift`; recalibrator: `bcts`; labeled target cases: 2801\n\n| N* component | required n |\n|---|---|\n| recalibration_fit | 150 |\n| ece_verification | 810 |\n| conformal_verification | 110 |\n\n| metric | source-calibrated | site-recalibrated |\n|---|---|---|\n| accuracy | 0.866 | 0.872 |\n| auroc | 0.979 | 0.979 |\n| macro_f1 | 0.841 | 0.847 |\n| ece | 0.024 | 0.019 |\n| brier | 0.193 | 0.178 |\n| nll | 0.339 | 0.313 |\n\n- labeled budget 2801 vs required 960 (met)\n- certified ECE upper bound 0.035 vs tolerance 0.100 (met)\n- conformal coverage 0.899 vs 0.850 (met)\n- labeled consistency test rejects calibration of the label-free correction (p = 0.007): annotation or unmodelled shift suspected\n"
+    },
+    {
+      "site": "USA-A",
+      "meta": {
+        "name": "USA-A",
+        "country": "USA",
+        "scanner": "Scanner-D",
+        "stain_protocol": "Protocol-D",
+        "magnification": 20,
+        "stain_shift": 0.7,
+        "scanner_shift": 1.3,
+        "sensor_noise": 0.4,
+        "label_noise": 0.1,
+        "hospital": "",
+        "organ_shift": 0.0,
+        "role": "target",
+        "notes": "severe mixed shift (carcinoma-dominated)",
+        "true_prevalence": [
+          0.1,
+          0.1,
+          0.2,
+          0.6
+        ],
+        "task": "cervical"
+      },
+      "n_pool": 1500,
+      "n_verify": 2500,
+      "audit": {
+        "site": "USA-A",
+        "c2st_auc": 0.8789944444444444,
+        "c2st_p": 4.366743199724522e-252,
+        "mmd2": 0.04867743056747964,
+        "mmd_p": 0.0033222591362126247,
+        "bbsd_p": 1.4401628959556399e-87,
+        "pi_source": [
+          0.4033333333333333,
+          0.24833333333333332,
+          0.24083333333333334,
+          0.1075
+        ],
+        "pi_target_mlls": [
+          0.1177416957758675,
+          0.16115185468048038,
+          0.2368768059408206,
+          0.48422964360283355
+        ],
+        "pi_target_bbse": [
+          0.13275633001153309,
+          0.17222116595803902,
+          0.26744639231010936,
+          0.42757611172031845
+        ],
+        "prior_l1_shift": 0.753459287205665,
+        "residual_mmd_p": 0.0033222591362126247,
+        "verdict": "mixed_shift",
+        "alpha": 0.05
+      },
+      "calibration_test_source_ts": {
+        "ece": 0.17022023154979699,
+        "p_value": 0.0033222591362126247,
+        "null_mean": 0.015949586475537993
+      },
+      "calibration_test_prior_corrected": {
+        "ece": 0.12591201081311998,
+        "p_value": 0.0033222591362126247,
+        "null_mean": 0.014426675861600157
+      },
+      "metrics": {
+        "source_ts": {
+          "accuracy": 0.676,
+          "auroc": 0.8963689606251753,
+          "macro_f1": 0.6434614213921308,
+          "nll": 1.1295090503993601,
+          "brier": 0.49228728064449606,
+          "ece": 0.17022023154979699,
+          "classwise_ece": 0.12206013766342656
+        },
+        "prior_shift_mlls": {
+          "accuracy": 0.7504,
+          "auroc": 0.9104425050068321,
+          "macro_f1": 0.7024650230704546,
+          "nll": 0.8448840454188207,
+          "brier": 0.37536539305457794,
+          "ece": 0.12591201081311998,
+          "classwise_ece": 0.08163967703874674
+        },
+        "site_ts": {
+          "accuracy": 0.676,
+          "auroc": 0.8993760973627275,
+          "macro_f1": 0.6434614213921308,
+          "nll": 0.8207002991970815,
+          "brier": 0.44247420919744834,
+          "ece": 0.03269208497666152,
+          "classwise_ece": 0.12287292871726893
+        },
+        "site_bcts": {
+          "accuracy": 0.808,
+          "auroc": 0.9185037980259665,
+          "macro_f1": 0.748588207519188,
+          "nll": 0.5595107896189434,
+          "brier": 0.2962811999448666,
+          "ece": 0.04922985197709416,
+          "classwise_ece": 0.028645154351664058
+        }
+      },
+      "conformal": {
+        "source split": {
+          "coverage": 0.6626080000000001,
+          "avg_size": 0.947664,
+          "worst_class_coverage": 0.6190471472690094,
+          "class_coverage": [
+            0.8818111455912855,
+            0.71803473840474,
+            0.6292853781804206,
+            0.6281270832543783
+          ],
+          "empty_rate": 0.052335999999999994,
+          "coverage_sd": 0.01043799652369032,
+          "n_splits": 50
+        },
+        "label-shift weighted": {
+          "coverage": 0.673712,
+          "avg_size": 0.9815520000000001,
+          "worst_class_coverage": 0.6315478250731343,
+          "class_coverage": [
+            0.8944259278723259,
+            0.7220859494384322,
+            0.6452834939201904,
+            0.638475458857041
+          ],
+          "empty_rate": 0.0324,
+          "coverage_sd": 0.010042859987806949,
+          "n_splits": 50
+        },
+        "covariate-shift weighted": {
+          "coverage": 0.7298719999999999,
+          "avg_size": 1.144048,
+          "worst_class_coverage": 0.6948687735416216,
+          "class_coverage": [
+            0.9108515422386801,
+            0.7596099286603856,
+            0.7020588445912044,
+            0.7044202432044494
+          ],
+          "empty_rate": 0.0008,
+          "coverage_sd": 0.008919573523254048,
+          "n_splits": 50
+        },
+        "site-labeled split": {
+          "coverage": 0.902064,
+          "avg_size": 1.338848,
+          "worst_class_coverage": 0.7422834814772861,
+          "class_coverage": [
+            0.928795744303942,
+            0.756304065996343,
+            0.7528918118591457,
+            0.9776622907702402
+          ],
+          "empty_rate": 0.0,
+          "coverage_sd": 0.01271819779300671,
+          "n_splits": 50
+        }
+      },
+      "crc_clinical": {
+        "lambda": 0.7332000000000001,
+        "risk": 0.098024,
+        "coverage": 0.884448,
+        "avg_size": 1.25128,
+        "worst_class_coverage": 0.7031036995010597,
+        "class_coverage": [
+          0.9076514648655258,
+          0.7338026662128789,
+          0.7072550793853012,
+          0.9716454143401962
+        ],
+        "empty_rate": 0.000144,
+        "coverage_sd": 0.014538256920474142,
+        "n_splits": 50
+      },
+      "learning_curve": {
+        "grid": [
+          25,
+          50,
+          75,
+          100,
+          150,
+          200,
+          300,
+          400,
+          600,
+          800,
+          1000
+        ],
+        "q": [
+          0.06266438480670253,
+          0.02764910934705957,
+          0.015549745975633545,
+          0.013465674393208317,
+          0.018286785374781858,
+          0.008590323606898624,
+          0.008090638074373888,
+          0.005537538562453696,
+          0.006291618300367575,
+          0.0020180584388067597,
+          0.003149167376970522
+        ],
+        "median": [
+          0.01063743744087143,
+          -0.0036450876485156145,
+          -0.006029783776221428,
+          -0.005746022829670638,
+          -0.005523574488054402,
+          -0.004952207797603161,
+          -0.004093151256849732,
+          -0.003908686738092321,
+          -0.0019067569038416186,
+          -0.0024882695578453927,
+          -0.0010731978897199276
+        ],
+        "pooled_ece": 0.04759078460541834,
+        "method": "bcts"
+      },
+      "n_star": {
+        "eps": 0.02,
+        "delta": 0.1,
+        "empirical": 75.0,
+        "extrapolated": 71.0,
+        "power_law": {
+          "a": 3.263693733834293,
+          "b": 1.253167566512578,
+          "c": 0.00430552888785791,
+          "rmse": 0.002859805166035574
+        }
+      },
+      "certificate": {
+        "site": "USA-A",
+        "drift_verdict": "mixed_shift",
+        "n_labeled": 2800,
+        "eps": 0.05,
+        "delta": 0.1,
+        "alpha": 0.1,
+        "ece_tolerance": 0.1,
+        "n_star": {
+          "recalibration_fit": 75.0,
+          "ece_verification": 962,
+          "conformal_verification": 110
+        },
+        "metrics_before": {
+          "accuracy": 0.676,
+          "auroc": 0.8963689606251753,
+          "macro_f1": 0.6434614213921308,
+          "nll": 1.1295090503993601,
+          "brier": 0.49228728064449606,
+          "ece": 0.17022023154979699,
+          "classwise_ece": 0.12206013766342656
+        },
+        "metrics_after": {
+          "accuracy": 0.808,
+          "auroc": 0.9185037980259665,
+          "macro_f1": 0.748588207519188,
+          "nll": 0.5595107896189434,
+          "brier": 0.2962811999448666,
+          "ece": 0.04922985197709416,
+          "classwise_ece": 0.028645154351664058
+        },
+        "ece_upper_bound": 0.06999999999999984,
+        "conformal": {
+          "coverage": 0.902064,
+          "avg_size": 1.338848,
+          "worst_class_coverage": 0.7422834814772861,
+          "class_coverage": [
+            0.928795744303942,
+            0.756304065996343,
+            0.7528918118591457,
+            0.9776622907702402
+          ],
+          "empty_rate": 0.0,
+          "coverage_sd": 0.01271819779300671,
+          "n_splits": 50
+        },
+        "recalibrator": "bcts",
+        "labeled_calibration_p": 0.0033222591362126247,
+        "status": "READY",
+        "reasons": [
+          "labeled budget 2800 vs required 1037 (met)",
+          "certified ECE upper bound 0.070 vs tolerance 0.100 (met)",
+          "conformal coverage 0.902 vs 0.850 (met)",
+          "labeled consistency test rejects calibration of the label-free correction (p = 0.003): annotation or unmodelled shift suspected"
+        ],
+        "n_required": 1037.0
+      },
+      "certificate_bounds": {
+        "residual_variance": 0.1376449802401225,
+        "ece_upper_hoeffding": 0.11218502421270488,
+        "ece_upper_betting": 0.06999999999999984,
+        "n_ece_worst_case": 2020
+      },
+      "certificate_md": "## SiteCert certificate: USA-A\n\n**Status: READY**  (eps = 0.05, delta = 0.1, alpha = 0.1)\n\nDrift verdict (unlabeled audit): `mixed_shift`; recalibrator: `bcts`; labeled target cases: 2800\n\n| N* component | required n |\n|---|---|\n| recalibration_fit | 75 |\n| ece_verification | 962 |\n| conformal_verification | 110 |\n\n| metric | source-calibrated | site-recalibrated |\n|---|---|---|\n| accuracy | 0.676 | 0.808 |\n| auroc | 0.896 | 0.919 |\n| macro_f1 | 0.643 | 0.749 |\n| ece | 0.170 | 0.049 |\n| brier | 0.492 | 0.296 |\n| nll | 1.130 | 0.560 |\n\n- labeled budget 2800 vs required 1037 (met)\n- certified ECE upper bound 0.070 vs tolerance 0.100 (met)\n- conformal coverage 0.902 vs 0.850 (met)\n- labeled consistency test rejects calibration of the label-free correction (p = 0.003): annotation or unmodelled shift suspected\n"
+    }
+  ],
+  "figures": [],
+  "runtime_s": 109.5
+}

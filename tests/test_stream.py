@@ -3,7 +3,7 @@ import pytest
 import tifffile
 
 from sitecert import workspace
-from sitecert.data.stream import merge_ranges, sample_tiles, tissue_mask
+from sitecert.data.stream import center_crop, merge_ranges, physical_crop, sample_tiles, tissue_mask
 
 
 def test_merge_ranges_respects_gap_and_span():
@@ -44,3 +44,78 @@ def test_disk_guard_and_workspace(tmp_path, monkeypatch):
     assert tempfile.gettempdir().startswith(str(cache))
     with pytest.raises(workspace.DiskSpaceError):
         workspace.disk_guard(10 ** 18, path=tmp_path)
+
+
+def test_center_crop_gives_one_field_of_view_across_scanners():
+    aperio, gt450 = np.zeros((2, 240, 240, 3), np.uint8), np.zeros((2, 256, 256, 3), np.uint8)
+    gt450[:, 16:240, 16:240] = 1
+    assert center_crop(aperio).shape == center_crop(gt450).shape == (2, 224, 224, 3)
+    assert center_crop(gt450).all()                     # the crop is centred
+    assert center_crop(np.zeros((1, 128, 128, 3), np.uint8)).shape == (1, 128, 128, 3)
+
+
+def test_zip_member_download_resumes_after_a_dropped_connection(tmp_path, monkeypatch):
+    import zipfile
+
+    from sitecert.data import stream
+    payload = np.random.default_rng(0).integers(0, 255, 300_000).astype(np.uint8).tobytes() * 3
+    zpath = tmp_path / "images.zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("images/a.tif", payload)
+    blob = zpath.read_bytes()
+    calls = []
+
+    class Resp:
+        def __init__(self, start, end, drop):
+            self.status_code, self.data, self.drop = 206, blob[start:end + 1], drop
+
+        def iter_content(self, n):
+            for i in range(0, len(self.data), 50_000):
+                if self.drop and i >= 100_000:
+                    raise ConnectionError("dropped")
+                yield self.data[i:i + 50_000]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    class Session:
+        def get(self, url, headers, stream, timeout):
+            a, b = headers["Range"][6:].split("-")
+            calls.append(int(a))
+            return Resp(int(a), int(b), drop=len(calls) == 1)
+
+    monkeypatch.setattr(stream, "_session", Session)
+    monkeypatch.setattr(stream.time, "sleep", lambda s: None)
+    out = tmp_path / "a.tif"
+    with open(out, "wb") as f:
+        n = stream._download_zip_member(str(zpath), "images/a.tif", f)
+    assert n == len(payload) and out.read_bytes() == payload
+    assert len(calls) == 2 and calls[1] == calls[0] + 100_000     # resumed, not restarted
+
+
+def test_implausible_resolution_tag_is_rejected_unless_metadata_given(tmp_path):
+    """TissueNet regression: a tag decoding to 1000 um/px must not be trusted."""
+    rng = np.random.default_rng(0)
+    img = np.full((1024, 1024, 3), 245, np.uint8)
+    img[:, :512] = rng.integers(60, 200, (1024, 512, 3)).astype(np.uint8)
+    img[:, :512, 1] //= 2
+    path = tmp_path / "tn.tif"
+    with tifffile.TiffWriter(path) as tw:          # 10 px/cm -> 1000 um/px
+        tw.write(img, tile=(128, 128), subifds=1, resolution=(10, 10), resolutionunit=3)
+        tw.write(img[::4, ::4], tile=(128, 128), subfiletype=1)
+    with tifffile.TiffFile(path) as tif:
+        with pytest.raises(ValueError, match="resolution"):
+            sample_tiles(tif, k=2, seed=0)
+        tiles, info = sample_tiles(tif, k=2, seed=0, base_mpp=0.25)
+    assert info["pool"] == 2 and info["effective_mpp"] == 0.5 and info["mpp_source"] == "metadata"
+
+
+def test_physical_crop_gives_112_um_at_any_effective_resolution():
+    tiles = np.zeros((1, 256, 256, 3), np.uint8)
+    tiles[:, 128 - 107:128 + 106, 128 - 107:128 + 106] = 255   # 213 px = 112 um at 0.525
+    out = physical_crop(tiles, 0.525)
+    assert out.shape == (1, 224, 224, 3) and out.min() > 200  # only the 112 um field remains
+    assert physical_crop(tiles, 0.5).shape == (1, 224, 224, 3)

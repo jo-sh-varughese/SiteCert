@@ -1,0 +1,7 @@
+site     verdict               ECE src  ECE site  N*fit  N*total  status
+GBR-B    prevalence_shift        0.013     0.023  200.0    972.0  READY
+FRA-A    mixed_shift             0.021     0.014  100.0    901.0  READY
+FRA-B    mixed_shift             0.115     0.078  300.0   1308.0  READY
+PRT-A    mixed_shift             0.024     0.019  150.0    960.0  READY
+USA-A    mixed_shift             0.170     0.049   75.0   1037.0  READY
+results: results/week2/benchmark_seed2/results.json  (109.5 s)

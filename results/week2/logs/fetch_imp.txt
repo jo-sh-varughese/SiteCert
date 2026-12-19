@@ -1,0 +1,23 @@
+imp:* 30 of 534 slides, ~0.5 GB to read
+OK cervix_332 64 tiles 108.5s
+OK cervix_014 64 tiles 92.6s
+OK cervix_079 64 tiles 110.6s
+OK cervix_427 64 tiles 125.3s
+OK cervix_342 64 tiles 175.3s
+OK cervix_391 64 tiles 363.4s
+OK cervix_062 64 tiles 749.7s
+OK cervix_426 64 tiles 156.6s
+OK cervix_026 64 tiles 276.1s
+OK cervix_438 64 tiles 220.9s
+OK cervix_309 64 tiles 293.8s
+imp:* 30 of 534 slides, ~0.5 GB to read
+OK cervix_135 64 tiles 249.3s
+OK cervix_038 64 tiles 216.2s
+OK cervix_305 64 tiles 114.5s
+OK cervix_509 64 tiles 391.3s
+OK cervix_022 64 tiles 519.1s
+OK cervix_155 64 tiles 386.3s
+OK cervix_599 64 tiles 159.4s
+OK cervix_430 64 tiles 141.3s
+OK cervix_129 64 tiles 168.0s
+OK cervix_266 64 tiles 188.1s

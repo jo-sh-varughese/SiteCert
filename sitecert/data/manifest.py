@@ -1,30 +1,27 @@
 """Download manifest under a byte budget (Paper 1, cervical).
 
 Access modes:
-* ``tile-range`` -- TCGA slides on GDC are read tile by tile over HTTP range requests, so only
-  the tile index and the sampled tiles are fetched (estimated per slide, not the file size);
+* ``tile-range`` -- TCGA slides on GDC and IMP slides (INESC TEC nginx server) are read tile by
+  tile over HTTP range requests, so only the tile index and the sampled tiles are fetched
+  (estimated per slide, not the file size);
 * ``full-temp`` -- TissueNet (DEFLATE-compressed ZIP members) and Glasgow (iSyntax) slides must
   be downloaded whole, one at a time, to a temporary file that is deleted after extraction.
 
-Allocation: TCGA-CESC (cheap) and TissueNet S01 (smallest full-download site) are taken in
-full; TissueNet S11 is class-stratified and Glasgow is sampled at random (labels unknown before
-download, so random sampling keeps the natural prevalence). The remaining budget is split
+Allocation: TCGA-CESC and IMP (cheap, tile-range) and TissueNet S01 (smallest full-download
+site) are taken in full; TissueNet S11 is class-stratified and Glasgow is stratified by staining
+site x class (labels and staining sites come from the release spreadsheet, Week 2). The remaining budget is split
 between S11 and Glasgow in proportion to ``weights``, subject to per-site minimums that keep
 the coverage certificate (about 60 cases) and recalibration (100-300 cases) feasible.
 """
 from __future__ import annotations
 
 import csv
-import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import numpy as np
 
-TISSUENET = "https://oos.eu-west-2.outscale.com/hdh-datachallenge/Tissuenet"
-GLASGOW = "https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/168/S-BIAD1168/Files/"
-GDC = "https://api.gdc.cancer.gov/data/"
-TILE_RANGE_MB = 15.0   # conservative per-slide estimate: tile index + K=200 tissue tiles
+from sitecert.data.cervical import Slide, load_all
 
 
 @dataclass
@@ -37,47 +34,43 @@ class Item:
     url: str
     member: str
     bytes_est: int
+    subsite: str = ""
+    mpp: float = 0.0          # base um/px from the release metadata (0 = read from the file)
 
 
-def _tissuenet(meta_dir: Path) -> list[Item]:
-    items = []
-    for part, folder in (("diagnosed_biopsies", "diagnosed_biopsies"),
-                         ("annotated_biopsies", "fully_annotated_biopsies"),
-                         ("diagnosed_conizations", "diagnosed_conizations")):
-        meta = {r["filename"]: r for r in csv.DictReader(open(meta_dir / f"{part}_metadata.csv"))}
-        zip_name = "fully_annotated_biopsies_images.zip" if part == "annotated_biopsies" else f"{part}_images.zip"
-        for r in csv.DictReader(open(meta_dir / f"{part}_labels.csv")):
-            y = [k for k in "0123" if r[k] == "1"]
-            if len(y) != 1:
-                continue
-            fn = r["filename"]
-            items.append(Item("tissuenet", fn.split("_")[0], fn, y[0], "full-temp",
-                              f"{TISSUENET}/{folder}/{zip_name}", f"images/{fn}",
-                              int(meta[fn]["tif_size"])))
-    return items
+def _item(s: Slide) -> Item:
+    sub = f"stain{s.meta['staining_site']}" if s.cohort == "glasgow" else ""
+    return Item(s.cohort, s.site, s.slide_id, s.label or "", s.access, s.url, s.member,
+                int(s.bytes_est), sub, float(s.meta.get("mpp", 0.0)))
 
 
-def _glasgow(filelist: Path) -> list[Item]:
-    d = json.loads(filelist.read_text())
-    return [Item("glasgow", "GBR", Path(r["path"]).stem, "", "full-temp", GLASGOW + r["path"], "",
-                 int(r["size"])) for r in d if r["path"].endswith(".isyntax")]
-
-
-def _tcga(filelist: Path) -> list[Item]:
-    rows = json.loads(filelist.read_text())
-    return [Item("tcga_cesc", r["file_name"].split("-")[1], r["file_name"], "cancer", "tile-range",
-                 GDC + r["file_id"], "", int(TILE_RANGE_MB * 1e6)) for r in rows]
+def _stratified(items: list[Item], n: int, key, rng: np.random.Generator) -> list[Item]:
+    """Proportional sample of ``n`` items within strata ``key(item)`` (largest remainder)."""
+    groups: dict = {}
+    for i in items:
+        groups.setdefault(key(i), []).append(i)
+    quota = {k: n * len(v) / len(items) for k, v in groups.items()}
+    take = {k: int(q) for k, q in quota.items()}
+    for k in sorted(quota, key=lambda k: quota[k] - take[k], reverse=True)[: n - sum(take.values())]:
+        take[k] += 1
+    out = []
+    for k in sorted(groups, key=str):
+        g = groups[k]
+        out += [g[j] for j in rng.permutation(len(g))[: take[k]]]
+    return out
 
 
 def build(budget_gb: float, meta_root: str | Path = "data/meta", seed: int = 0,
           weights: tuple[float, float] = (0.5, 0.5), min_s11: int = 120,
           min_glasgow: int = 300, include_s11: bool = True,
           include_s15: bool = False) -> tuple[list[Item], dict]:
-    root = Path(meta_root)
     rng = np.random.default_rng(seed)
-    tn = _tissuenet(root / "tissuenet")
-    tcga, gla = _tcga(root / "tcga_cesc_files.json"), _glasgow(root / "glasgow_cervical_filelist.json")
-    fixed = tcga + [i for i in tn if i.site == "S01" or (include_s15 and i.site == "S15")]
+    slides = [s for s in load_all(meta_root) if s.label is not None]
+    items = [_item(s) for s in slides]
+    tn = [i for i in items if i.source == "tissuenet"]
+    gla = [i for i in items if i.source == "glasgow"]
+    cheap = [i for i in items if i.access == "tile-range"]      # TCGA-CESC and IMP
+    fixed = cheap + [i for i in tn if i.site == "S01" or (include_s15 and i.site == "S15")]
     s11 = [i for i in tn if i.site == "S11"] if include_s11 else []
     if not include_s11:
         min_s11, weights = 0, (0.0, 1.0)
@@ -92,15 +85,11 @@ def build(budget_gb: float, meta_root: str | Path = "data/meta", seed: int = 0,
     n_s11 = int(min(len(s11), max(min_s11, w[0] * remaining // mean_s11))) if s11 else 0
     n_gla = int(min(len(gla), max(min_glasgow, (remaining - n_s11 * mean_s11) // mean_gla)))
 
-    # class-stratified S11 sample (proportional to the site's class mix)
-    by_cls: dict[str, list[Item]] = {}
-    for i in s11:
-        by_cls.setdefault(i.label, []).append(i)
-    pick_s11 = []
-    for cls, members in sorted(by_cls.items()):
-        k = round(n_s11 * len(members) / len(s11))
-        pick_s11 += [members[j] for j in rng.permutation(len(members))[:k]]
-    pick_gla = [gla[j] for j in rng.permutation(len(gla))[:n_gla]]
+    # S11 is stratified by class; Glasgow by staining site x class, so that every staining site
+    # keeps the cohort's balanced class mix (the controlled stain-variation design)
+    pick_s11 = _stratified(s11, n_s11, lambda i: i.label, rng) if s11 else []
+    pick_gla = _stratified(gla, n_gla, lambda i: (i.subsite, i.label), rng)
+    pick_gla = [pick_gla[j] for j in rng.permutation(len(pick_gla))]   # trim at random below
     # the budget is a hard cap: drop the last random Glasgow picks if sampled files ran large
     over = sum(i.bytes_est for i in fixed + pick_s11 + pick_gla) - budget_gb * 1e9
     while over > 0 and len(pick_gla) > min_glasgow:
@@ -109,6 +98,7 @@ def build(budget_gb: float, meta_root: str | Path = "data/meta", seed: int = 0,
     summary = {}
     for i in chosen:
         key = f"{i.source}:{i.site}" if i.source != "tcga_cesc" else "tcga_cesc"
+        key = "imp" if i.source == "imp" else key
         s = summary.setdefault(key, {"slides": 0, "GB": 0.0, "access": i.access})
         s["slides"] += 1
         s["GB"] += i.bytes_est / 1e9

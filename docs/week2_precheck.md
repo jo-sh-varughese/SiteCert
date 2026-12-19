@@ -87,6 +87,10 @@ central to Paper 2.
 
 ## 5. Download tiers (lean manifest, `python -m sitecert manifest`)
 
+> **Superseded on 19 Dec 2026.** IMP turned out to be range-readable and Glasgow labels became
+> available, so the tiers were rebuilt at 260 / 430 / 650 GB; see `docs/datasets.md` and
+> `docs/week2_report.md`. The table below is the 5 Dec version.
+
 Download volume, not storage, is the constraint. TCGA-CESC is read tile by tile (~15 MB per
 slide, conservative), TissueNet and Glasgow slides are downloaded whole, one at a time. The
 manifest builder (`sitecert/data/manifest.py`) treats the budget as a hard cap, keeps

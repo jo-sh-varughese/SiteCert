@@ -98,11 +98,43 @@
       "start": "2026-12-21",
       "end": "2026-12-26",
       "goals": [
-        "Full-resolution streamed extraction for TissueNet, Glasgow and IMP",
-        "Compact pathology foundation-model features alongside the ResNet-50 baseline",
-        "Per-site stain and scanner statistics"
+        "Bulk resumable tile fetch for the chosen download tier (IMP and TCGA-CESC by tile reads; Glasgow and TissueNet one slide at a time)",
+        "Pathology-pretrained features (Lunit Barlow Twins ResNet-50) with Phikon ViT-B as the second encoder and ImageNet ResNet-50 as the baseline",
+        "Per-site stain and scanner statistics, including the eight Glasgow staining sites",
+        "Real-slide drift audit repeated at adequate sample size (at least 20 slides per site)"
       ],
-      "notes": "Public holiday: Fri 25 Dec 2026"
+      "daily_plan": [
+        {
+          "day": "Mon",
+          "date": "2026-12-21",
+          "task": "Fix the download tier against the data allowance and the measured connection throughput (about 4.4 MB/s in the morning and 0.6 MB/s in the afternoon of 19 Dec); launch the bulk resumable fetch from the manifest at K = 64 tiles per slide: IMP (534) and TCGA-CESC (279) by tile reads first, then Glasgow stratified by staining site × class and TissueNet S01; log throughput per source daily."
+        },
+        {
+          "day": "Tue",
+          "date": "2026-12-22",
+          "task": "Slide and tile quality control on the tile cache (blank, pen-mark and out-of-focus tiles by Laplacian variance; slides with fewer than K tissue blocks); exclusion log with reasons; retry the failed Week 2 slides."
+        },
+        {
+          "day": "Wed",
+          "date": "2026-12-23",
+          "task": "Encode the cache with Lunit BT ResNet-50 (primary), Phikon ViT-B and ImageNet ResNet-50; record seconds per tile; check embeddings for near-duplicate slides across cohorts."
+        },
+        {
+          "day": "Thu",
+          "date": "2026-12-24",
+          "task": "Per-site stain and scanner statistics (H and E optical density, brightness, effective µm/px); within-Glasgow staining-site audit at fixed prevalence and scanner as the positive control for acquisition-shift detection; rerun the real-slide audit with at least 20 slides per site, including Barretos vs Wisconsin on cancer slides only."
+        },
+        {
+          "day": "Fri",
+          "date": "2026-12-25",
+          "task": "Public holiday (Christmas)."
+        },
+        {
+          "day": "Sat",
+          "date": "2026-12-26",
+          "task": "Diary wrap-up; Week 3 update to Prof. Rajanikant G. K. with extraction progress; publish the Week 4 plan (Glasgow source model)."
+        }
+      ]
     },
     {
       "week": 4,

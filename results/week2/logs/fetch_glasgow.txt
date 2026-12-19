@@ -1,0 +1,11 @@
+glasgow:* 16 of 2539 slides, ~2.1 GB to read
+OK IC-CX-01221-01 64 tiles 38.0s
+OK IC-CX-02900-01 64 tiles 65.4s
+OK IC-CX-03056-01 64 tiles 51.9s
+OK IC-CX-00630-01 64 tiles 22.8s
+OK IC-CX-00042-01 64 tiles 24.2s
+OK IC-CX-01763-01 64 tiles 132.8s
+OK IC-CX-00648-01 64 tiles 112.1s
+OK IC-CX-00060-01 64 tiles 37.0s
+FAILED IC-CX-01867-01: OSError: download failed after retries: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/168/S-BIAD1168/Files/Cervical%20Images/IC-CX-01867-01.isyntax
+glasgow:* 16 of 2539 slides, ~2.1 GB to read

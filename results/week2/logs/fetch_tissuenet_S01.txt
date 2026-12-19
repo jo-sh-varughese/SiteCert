@@ -1,0 +1,12 @@
+tissuenet:S01 8 of 243 slides, ~7.0 GB to read
+OK S01_B0290.tif 64 tiles 219.4s
+OK S01_B0050.tif 64 tiles 80.4s
+OK S01_B0325.tif 64 tiles 95.4s
+FAILED S01_B0356.tif: ClientPayloadError: Response payload is not completed: <ContentLengthError: 400, message='Not enough data to satisfy content length header.'>
+FAILED S01_C0155.tif: ClientPayloadError: Response payload is not completed: <ContentLengthError: 400, message='Not enough data to satisfy content length header.'>
+FAILED S01_B0337.tif: ClientPayloadError: Response payload is not completed: <ContentLengthError: 400, message='Not enough data to satisfy content length header.'>
+tissuenet:S01 8 of 243 slides, ~7.0 GB to read
+tissuenet:S01 8 of 243 slides, ~7.0 GB to read
+--- relaunch after resolution fix (19 Dec 2026) ---
+tissuenet:S01 8 of 243 slides, ~7.0 GB to read
+OK S01_B0337.tif 64 tiles 1935.7s

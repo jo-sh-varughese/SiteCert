@@ -1,0 +1,10 @@
+{
+  "site": "PRT",
+  "n": 21,
+  "splits": 50,
+  "n_perm": 200,
+  "c2st_reject_rate_0.05": 0.04,
+  "mmd_reject_rate_0.05": 0.12,
+  "c2st_p_median": 0.5248756218905473,
+  "mmd_p_median": 0.3805970149253731
+}

@@ -2,6 +2,8 @@
 
 **Statistical site-calibration, domain-drift auditing and sample-complexity certification for cross-hospital computational pathology.**
 
+**Preprint:** J. S. Varughese, *SiteCert: Finite-Sample Label-Budget Certificates for Site-Level Calibration and Coverage in Cross-Hospital Computational Pathology*, Zenodo, 2026. [doi:10.5281/zenodo.25134588](https://doi.org/10.5281/zenodo.25134588). Source and build script: [`preprint/`](preprint/).
+
 - **Paper 1 (MICCAI):** cervical biopsy grading (normal / LSIL / HSIL / cancer) across UK, French, Portuguese and US whole-slide cohorts.
 - **Paper 2 (journal):** cross-cancer SiteCert (cervical, endometrial, oral) at shared hospitals, testing whether site certification transfers across cancer types (H5).
 
@@ -26,7 +28,11 @@ python -m sitecert benchmark     # semi-synthetic 6-site cervical benchmark (nor
 python -m sitecert transfer      # cross-cancer transfer study (H5) -> results/transfer/
 python -m sitecert nstar --alpha 0.1 --eps 0.05 --delta 0.1   # closed-form verification sizes
 python -m sitecert datasets      # public cohort registry (cervical primary, cross-cancer)
-python -m sitecert manifest --budget-gb 650   # download list under a hard cap (250 / 420 / 650 GB tiers)
+python -m sitecert manifest --budget-gb 650   # download list under a hard cap (260 / 430 / 650 GB tiers)
+python -m sitecert cohorts      # harmonised cervical slide table + patient-level splits -> data/meta/cervical_slides.csv
+python scripts/fetch_pilot.py --cohort imp --n 30   # resumable tile fetch into data/tiles/ (K = 64, 112 um patches)
+python scripts/encode_tiles.py --encoder lunit_bt_rn50   # tile cache -> slide features
+python reports/real_drift_audit.py --features data/features/week2_lunit_bt_rn50 --stress-site PRT
 python reports/benchmark_summary.py   # Markdown + LaTeX tables generated from results.json
 ```
 
@@ -59,3 +65,18 @@ project take under 2 GB.
 - Every citation in `docs/references.bib` is generated from a verified registry record: Semantic Scholar (`lit/verified_refs.jsonl`), or Crossref, DataCite, Europe PMC or arXiv as fallbacks under rate limits (`lit/verified_refs_fallback.jsonl`). Years are corrected to the published venue where the record holds a preprint year, and each override states its basis in `lit/make_bib.py`.
 - Every reported number is generated from `results/*.json` by a script.
 - Semi-synthetic results validate methodology only. Real-cohort results begin in Week 2.
+
+## Citation
+
+```bibtex
+@misc{varughese2026sitecert,
+  author    = {Varughese, Johan S.},
+  title     = {{SiteCert}: Finite-Sample Label-Budget Certificates for Site-Level Calibration
+               and Coverage in Cross-Hospital Computational Pathology},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25134588},
+  url       = {https://doi.org/10.5281/zenodo.25134588},
+  note      = {Preprint, version 1}
+}
+```

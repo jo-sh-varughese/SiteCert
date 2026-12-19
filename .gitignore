@@ -4,6 +4,7 @@ __pycache__/
 *.egg-info/
 data/raw/
 data/features/
+data/tiles/
 *.aux
 *.log
 *.out
@@ -13,8 +14,14 @@ data/features/
 *.synctex.gz
 .cache/
 data/manifest/*.csv
+preprint/*.zip
+
+# IMP licence forbids redistribution: fetch its metadata locally (docs/datasets.md)
+data/meta/imp/
+data/meta/cervical_slides.csv
 
 # private: research diary and advisor correspondence
 diary/
 reports/weekly/
 tests/test_diary.py
+reports/funding/

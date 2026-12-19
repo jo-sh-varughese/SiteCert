@@ -5,6 +5,7 @@
     python -m sitecert nstar --alpha 0.1 --eps 0.05 --delta 0.1 [--bins 5]
     python -m sitecert datasets
     python -m sitecert manifest --budget-gb 650 [--out data/manifest/lean_manifest.csv]
+    python -m sitecert cohorts [--out data/meta/cervical_slides.csv] [--glasgow-cgin HSIL]
 """
 from __future__ import annotations
 
@@ -36,6 +37,11 @@ def main(argv: list[str] | None = None) -> None:
     n.add_argument("--bins", type=int, default=5)
 
     sub.add_parser("datasets", help="list the public cohort registry")
+
+    c = sub.add_parser("cohorts", help="harmonised cervical slide table with patient-level splits")
+    c.add_argument("--out", default="data/meta/cervical_slides.csv")
+    c.add_argument("--glasgow-cgin", default="HSIL", choices=["HSIL", "cancer"])
+    c.add_argument("--seed", type=int, default=0)
 
     m = sub.add_parser("manifest", help="download manifest for Paper 1 under a byte budget")
     m.add_argument("--budget-gb", type=float, default=650)
@@ -90,6 +96,17 @@ def main(argv: list[str] | None = None) -> None:
         for k, v in summary.items():
             print(f"{k:22s} {v['slides']:5d} slides  {v['GB']:8.1f} GB  {v.get('access', '')}")
         print(f"manifest: {args.out}")
+    elif args.cmd == "cohorts":
+        from sitecert.data.cervical import load_all, patient_split, site_table, write_table
+        slides = load_all(glasgow_cgin=args.glasgow_cgin)
+        write_table(slides, args.out, patient_split(slides, seed=args.seed))
+        print(f"{'cohort':10s} {'site':5s} {'slides':>6s} {'patients':>8s} {'normal':>6s} "
+              f"{'LSIL':>5s} {'HSIL':>5s} {'cancer':>6s} {'excl':>5s}")
+        for r in site_table(slides):
+            print(f"{r['cohort']:10s} {r['site']:5s} {r['slides']:6d} {r['patients']:8d} "
+                  f"{r['normal']:6d} {r['LSIL']:5d} {r['HSIL']:5d} {r['cancer']:6d} {r['excluded']:5d}"
+                  + (f"  {r['institution']}" if "institution" in r else ""))
+        print(f"table: {args.out}")
     elif args.cmd == "datasets":
         from sitecert.data.registry import REGISTRY
         for d in REGISTRY:

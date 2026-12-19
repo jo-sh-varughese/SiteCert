@@ -91,6 +91,26 @@ METRICS = {"accuracy": accuracy, "auroc": auroc, "macro_f1": macro_f1, "nll": nl
            "brier": brier, "ece": ece, "classwise_ece": classwise_ece}
 
 
+# TissueNet challenge error weights for (true, predicted) over normal / LSIL / HSIL / cancer, set
+# by expert pathologist consensus [lomenie2022tissuenet, J Pathol Inform 2022, Fig. / metric
+# section]. Symmetric; non-adjacent errors cost more. Score = 1 - mean cost.
+TISSUENET_COST = np.array([[0.0, 0.1, 0.7, 1.0],
+                           [0.1, 0.0, 0.3, 0.7],
+                           [0.7, 0.3, 0.0, 0.3],
+                           [1.0, 0.7, 0.3, 0.0]])
+
+
+def cost_score(y_pred: np.ndarray, y: np.ndarray, cost: np.ndarray = TISSUENET_COST) -> float:
+    """TissueNet score: 1 minus the mean misclassification cost of hard predictions."""
+    return float(1.0 - cost[np.asarray(y), np.asarray(y_pred)].mean())
+
+
+def bayes_decision(probs: np.ndarray, cost: np.ndarray = TISSUENET_COST) -> np.ndarray:
+    """Cost-minimising class under the model's probabilities: argmin_j sum_k p_k cost[k, j].
+    Optimal only if ``probs`` are calibrated, which is what the site certificate guards."""
+    return np.argmin(probs @ cost, axis=1)
+
+
 def evaluate(probs: np.ndarray, y: np.ndarray) -> dict[str, float]:
     return {name: fn(probs, y) for name, fn in METRICS.items()}
 

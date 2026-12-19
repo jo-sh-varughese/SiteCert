@@ -1,0 +1,70 @@
+{
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "n_tiles": 128,
+  "tile_px": [
+    224,
+    224
+  ],
+  "io": {
+    "tcga_cesc:VS": {
+      "level": 0,
+      "level_mpp": 0.2527,
+      "pool": 2,
+      "effective_mpp": 0.5054,
+      "base_mpp": 0.2527,
+      "tile_px": [
+        240,
+        240
+      ],
+      "out_px": 224,
+      "tissue_blocks": 1146,
+      "sampled": 64,
+      "bytes_fetched": 4683143,
+      "requests": 40,
+      "open_s": 34.4,
+      "total_s": 383.0,
+      "header_mb": 3.9,
+      "file_gb": 0.17
+    },
+    "imp:PRT": {
+      "level": 0,
+      "level_mpp": 0.2626,
+      "pool": 2,
+      "effective_mpp": 0.5252,
+      "base_mpp": 0.2626,
+      "tile_px": [
+        256,
+        256
+      ],
+      "out_px": 224,
+      "tissue_blocks": 20667,
+      "sampled": 64,
+      "bytes_fetched": 5980184,
+      "requests": 118,
+      "open_s": 40.5,
+      "total_s": 128.0,
+      "header_mb": 7.3,
+      "file_gb": 2.96
+    }
+  },
+  "encoders": {
+    "resnet50": {
+      "s_per_tile": 0.0373,
+      "dim": 2048,
+      "finite": true
+    },
+    "lunit_bt_rn50": {
+      "s_per_tile": 0.0367,
+      "dim": 2048,
+      "finite": true
+    },
+    "phikon": {
+      "s_per_tile": 0.158,
+      "dim": 768,
+      "finite": true
+    }
+  }
+}
