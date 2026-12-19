@@ -1,0 +1,7 @@
+{
+  "trials": 200,
+  "dim": 32,
+  "ece_signvector_max_abs_err": 1.3877787807814457e-17,
+  "moment_match_max_abs_err": 1.199040866595169e-14,
+  "coral_vs_true_inverse_rel_gap": 0.12734728956464614
+}

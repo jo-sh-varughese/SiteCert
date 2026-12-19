@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\providecommand{\E}{\mathbb{E}}
+\newcommand{\ECE}{\mathrm{ECE}}
+\newcommand{\Nstar}{N^{\ast}}
+\newcommand{\ind}{\mathbf{1}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+
+\input{generated/numbers.tex}
+
+\title{\textbf{SiteCert: Finite-Sample Label-Budget Certificates for Site-Level Calibration and Coverage in Cross-Hospital Computational Pathology}}
+\author{Johan S.\ Varughese\\[2pt]
+\small Department of Computer Science and Engineering, Mar Baselios College of Engineering and Technology,\\
+\small Thiruvananthapuram, Kerala, India\\
+\small \texttt{mail2joshvarkey@gmail.com}}
+\date{Version 1 \quad$\cdot$\quad 12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A histopathology classifier that is calibrated at its development hospital is not calibrated at a new hospital, and no existing procedure states how many labeled cases a new hospital must provide before its calibration and uncertainty sets can be trusted. This paper introduces \emph{SiteCert}, which (i)~audits a prospective site with unlabeled slides and attributes the shift to prevalence, acquisition or both, (ii)~applies the post-hoc correction that the attributed mechanism licenses, and (iii)~issues a \textsc{Ready}/\textsc{Conditional}/\textsc{Not Ready} certificate together with the site sample complexity $\Nstar(\varepsilon,\delta)$: the labeled cases needed to fit the correction plus those needed to certify calibration error and conformal coverage with probability at least $1-\delta$. The calibration certificate rewrites the binned ECE as a maximum over $2^B$ sign vectors, which turns any one-sided mean bound into an ECE bound; with a betting confidence sequence it needs \nEceRatio--\nEceRatioHi{} times fewer verification cases than the worst-case Hoeffding certificate (\nEceMin--\nEceMax{} versus \nEceWorst). On a seeded semi-synthetic cervical grading benchmark (normal/LSIL/HSIL/cancer, \nTargetSites{} target sites), source-calibrated conformal sets covered as little as \covSrcMin{} of cases against a nominal \cfgNominal{}, whereas sets calibrated on site labels covered \covSiteMin--\covSiteMax; the unlabeled audit matched the generating shift mechanism at \auditAgree{} of \nTargetSites{} sites; site recalibration with \cfgNfitBudget{} labels lowered ECE at the most shifted site from \sUSAAECEsrc{} to \sUSAAECEsite; and in a Monte Carlo study the betting certificate at $n=500$ was tighter (slack \mcBetSlackFiveH) than the worst-case certificate at $n=2{,}000$ (\mcHoeffSlackTwoK), with no coverage failure in \mcReps{} repetitions. A cross-cancer simulation finds that hospital drift rankings transfer between cancers (Spearman \trLowRhoDrift) but second-moment harmonisation does not (at most \trShareMax\% of the own-cancer drift reduction), a failure explained by a non-identifiability result. All results are simulation-based; the real-cohort evaluation on four public cervical whole-slide cohorts is specified and pending.
+\end{abstract}
+
+\section{Introduction}
+Calibration, not discrimination, is the first property a pathology model loses when it moves between hospitals. Staining protocols, scanners, magnification, case mix and grading practice all differ between sites~\citep{stacke2021measuring,howard2021site,jahanifar2023dg}, pathology foundation models encode the medical centre in their embeddings~\citep{dejong2025unrobust,komen2024batch,carretero2026center}, and calibration obtained in-distribution degrades under dataset shift~\citep{ovadia2019trust,roschewitz2025calibration}. Post-hoc remedies exist for each shift mechanism---prior correction for prevalence shift~\citep{saerens2002adjusting,lipton2018bbse,alexandari2020mlls}, temperature scaling and its bias-corrected variant~\citep{guo2017calibration,alexandari2020mlls}, weighted conformal prediction for covariate and label shift~\citep{tibshirani2019weighted,podkopaev2021labelshift}---but none answers the question a receiving hospital has to answer before deployment: \emph{how many local labeled cases are enough to fit the correction and to prove that it worked?}
+
+SiteCert answers that question with a certificate whose sample size is stated in advance and whose guarantee is distribution-free. On the semi-synthetic benchmark of Section~\ref{sec:results}, the certified requirement at every site lies between \nTotMin{} and \nTotMax{} labeled cases, of which \nFitMin--\nFitMax{} fit the recalibrator and the rest verify it; the certified ECE upper bounds lie between \ecebMin{} and \ecebMax{}. The variance-adaptive certificate halves or better the worst-case verification requirement of \nEceWorst{} cases, which is the difference between a feasible and an infeasible annotation budget for a single pathology department.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Site sample complexity} (Definition~\ref{def:nstar}, Section~\ref{sec:certs}): $\Nstar_t(\varepsilon,\delta)$ decomposes into a recalibration-fit term estimated by subsampled learning curves and a verification term with closed-form or certified sizes. On the benchmark, $\Nstar_t$ ranges from \nTotMin{} to \nTotMax.
+\item \textbf{Certificates for binned calibration error} (Propositions~\ref{prop:ece}--\ref{prop:bet}): an exact sign-vector representation of the binned ECE (verified numerically to $\idECEerr$) yields a worst-case, an empirical-Bernstein and a betting certificate. The betting certificate at $n=500$ has mean slack \mcBetSlackFiveH, below the worst-case certificate at $n=2{,}000$ (\mcHoeffSlackTwoK).
+\item \textbf{Mechanism-licensed correction} (Section~\ref{sec:audit}): an unlabeled audit that separates prevalence-explained shift from the rest by re-testing after prior reweighting, and a labeled consistency test that catches the annotation shift no unlabeled test can see. The audit verdict matched the generating mechanism at \auditAgree{} of \nTargetSites{} sites.
+\item \textbf{Cross-cancer transfer of certification} (Section~\ref{sec:transfer}, Proposition~\ref{prop:coral}): drift rankings agree across cancers at shared hospitals (Spearman \trLowRhoDrift), whereas second-moment harmonisation transferred between cancers recovers at most \trShareMax\% of the own-cancer drift reduction, because moment matching identifies an acquisition map only up to an orthogonal factor.
+\item \textbf{An open, tested implementation} with every reported number generated from result files.
+\end{enumerate}
+
+\section{Related Work}
+\paragraph{Calibration and its estimation.} Binned ECE~\citep{naeini2015ece,guo2017calibration} and its classwise variant~\citep{kull2019dirichlet} are the standard calibration summaries; plug-in ECE estimates are biased and their sample requirements are rarely stated~\citep{kumar2019verified}. PAC confidence sets~\citep{park2020pac} and risk-controlling calibration~\citep{angelopoulos2021ltt} give finite-sample guarantees for derived decisions but not a certificate on ECE itself at a new site. Betting confidence sequences~\citep{waudbysmith2024betting} and empirical Bernstein bounds~\citep{maurer2009empirical} provide the variance-adaptive mean bounds that SiteCert lifts to ECE.
+
+\paragraph{Shift detection and correction.} Kernel and classifier two-sample tests~\citep{gretton2012mmd,lopezpaz2017c2st} and black-box shift detection~\citep{rabanser2019failing,lipton2018bbse} detect that a site differs; the causal taxonomy of~\citet{castro2020causality} separates prevalence, acquisition and annotation shift in medical imaging. Corrections are valid only under their own invariance assumption~\citep{saerens2002adjusting,alexandari2020mlls,tibshirani2019weighted,podkopaev2021labelshift,barber2023beyond}. SiteCert couples the two: the audit decides which assumption the data do not refute, and the certificate verifies the outcome with labels.
+
+\paragraph{Uncertainty in computational pathology.} Conformal prediction and uncertainty thresholds have been applied to pathology classifiers~\citep{olsson2022conformal,dolezal2022uncertainty}, including prediction-set quality in cervical atypia~\citep{hagos2025cervicalcp}; conditional and risk-controlling extensions exist~\citep{vovk2012conditional,gibbs2025conditional,angelopoulos2024crc}. These works evaluate validity on held-out data from the development distribution and do not size the local sample a new hospital needs.
+
+\paragraph{Sample size for validation.} Clinical prediction research sizes external validation studies for regression models~\citep{riley2020samplesize,riley2021external,riley2024bmj,snell2021external} and model updating~\citep{janssen2008updating}; machine-learning practice extrapolates learning curves~\citep{figueroa2012predicting,hestness2017scaling,balki2019samplesize}. SiteCert combines learning-curve extrapolation for the fitting step with distribution-free certificates for the verification step.
+
+\section{Problem Setting}\label{sec:setting}
+A model trained and calibrated at a source hospital $h_0$ outputs class probabilities $g(x)\in\Delta^{K-1}$ for a slide representation $x$ produced by a frozen feature extractor. The primary task is cervical biopsy grading with $\mathcal{Y}=\{\text{normal},\text{LSIL},\text{HSIL},\text{cancer}\}$ ($K=4$, ordinal). A target hospital $t$ generates $(X,Y)\sim P_t$ and differs from $P_{h_0}$ through \emph{prevalence shift} ($P_t(y)\neq P_{h_0}(y)$ with $P_t(x\mid y)=P_{h_0}(x\mid y)$), \emph{acquisition shift} ($P_t(x\mid y)\neq P_{h_0}(x\mid y)$) or \emph{annotation shift} (a site-specific channel $P_t(\tilde y\mid y)$)~\citep{castro2020causality}. The receiving hospital holds unlabeled slides and can label a limited number of cases.
+
+For confidence bins $B_1,\dots,B_B$ fixed in advance, write $c(x)=\max_k g_k(x)$, $\hat y(x)=\arg\max_k g_k(x)$ and
+\begin{equation}\label{eq:z}
+Z_b=\bigl(\ind\{\hat y(X)=Y\}-c(X)\bigr)\,\ind\{c(X)\in B_b\},\qquad \ECE_t(g)=\sum_{b=1}^{B}\bigl|\E_t Z_b\bigr|.
+\end{equation}
+Exactly one bin is active per case, so for every sign vector $\sigma\in\{-1,1\}^B$ the scalar $\sigma^\top Z$ lies in $[-1,1]$, and
+\begin{equation}\label{eq:sign}
+\ECE_t(g)=\max_{\sigma\in\{-1,1\}^B}\sigma^\top\E_t Z.
+\end{equation}
+Identity~\eqref{eq:sign} holds because $\sum_b|a_b|=\max_\sigma\sigma^\top a$ for any vector $a$; its empirical counterpart was checked on \idSamples{} random samples with maximum absolute error $\idECEerr$ (script \nolinkurl{preprint/verify_identities.py}).
+
+\section{Certificates and Site Sample Complexity}\label{sec:certs}
+\subsection{Calibration certificates}
+\begin{proposition}[Uniform ECE deviation]\label{prop:ece}
+For $n$ i.i.d.\ labeled cases from $P_t$ and $g$ fixed independently of them, with probability at least $1-\delta$,
+\[
+\bigl|\widehat{\ECE}{}_t^{(n)}(g)-\ECE_t(g)\bigr|\le r(n)=\sqrt{\frac{2\,(B\ln 2+\ln(1/\delta))}{n}}.
+\]
+Consequently $n\ge N_{\ECE}^{\mathrm{wc}}(\varepsilon,\delta)=\lceil 2(B\ln2+\ln(1/\delta))/\varepsilon^2\rceil$ cases suffice for an $\varepsilon$-accurate estimate.
+\end{proposition}
+\begin{proof}
+By the triangle inequality the deviation is at most $\sum_b|\hat Z_b-\E Z_b|=\max_\sigma\sigma^\top(\hat Z-\E Z)$. Each $\sigma^\top Z_i\in[-1,1]$, so Hoeffding's inequality gives $\Pr(\sigma^\top(\hat Z-\E Z)\ge\tau)\le e^{-n\tau^2/2}$. A union bound over the $2^B$ sign vectors and solving $2^Be^{-n\tau^2/2}=\delta$ gives $r(n)$.
+\end{proof}
+
+The worst-case radius assumes unit variance for $\sigma^\top Z$. For a recalibrated classifier the second moment $\E[(\ind\{\hat y=Y\}-c)^2]$ is far smaller (\sUSAAResVar{} at the most shifted benchmark site), which the next two certificates exploit through~\eqref{eq:sign}: an upper confidence bound on every $\sigma^\top\E Z$ at level $\delta/2^B$ is an upper confidence bound on the ECE at level $\delta$.
+
+\begin{proposition}[Empirical Bernstein ECE certificate]\label{prop:eb}
+Let $L=B\ln2+\ln(2/\delta)$ and let $V_\sigma$ be the unbiased sample variance of $\sigma^\top Z_1,\dots,\sigma^\top Z_n$. With probability at least $1-\delta$,
+\[
+\ECE_t(g)\le U_{\mathrm{EB}}=\max_{\sigma}\Bigl[\overline{\sigma^\top Z}+\sqrt{2V_\sigma L/n}+\tfrac{14L}{3(n-1)}\Bigr].
+\]
+\end{proposition}
+\begin{proof}
+The empirical Bernstein inequality~\citep[Thm.~4]{maurer2009empirical} for variables in $[0,1]$, rescaled to $[-1,1]$, bounds each $\sigma^\top\E Z$ at level $\delta/2^B$; a union bound over $\sigma$ and identity~\eqref{eq:sign} complete the proof.
+\end{proof}
+
+\begin{proposition}[Betting ECE certificate]\label{prop:bet}
+For each $\sigma$ let $Y_i^\sigma=(\sigma^\top Z_i+1)/2\in[0,1]$ with mean $\mu_\sigma$. For a candidate $m\in(0,1)$ define the capital $\mathcal{K}_n^\sigma(m)=\prod_{i=1}^n\bigl(1+\lambda_i(m-Y_i^\sigma)\bigr)$ with predictable bets $\lambda_i\in[0,\,c/(1-m)]$, $c<1$. Let $U_\sigma$ be one grid step above the largest point of a fixed grid on $(0,1)$ at which $\mathcal{K}_n^\sigma(m)<2^B/\delta$. Then with probability at least $1-\delta$, $\ECE_t(g)\le U_{\mathrm{bet}}=\max_\sigma(2U_\sigma-1)$.
+\end{proposition}
+\begin{proof}
+If $\mu_\sigma\ge m$, then $\E[m-Y_i^\sigma\mid\mathcal F_{i-1}]\le0$ and $1+\lambda_i(m-Y_i^\sigma)\ge 1-c>0$, so $\mathcal K^\sigma(m)$ is a nonnegative supermartingale with initial value 1, and Ville's inequality gives $\Pr(\mathcal K_n^\sigma(m)\ge 2^B/\delta)\le\delta/2^B$. Let $m^\circ$ be the largest grid point not exceeding $\mu_\sigma$; with probability at least $1-\delta/2^B$ it is not rejected, so $U_\sigma\ge m^\circ+\text{step}\ge\mu_\sigma$. A union bound over $\sigma$ and~\eqref{eq:sign} complete the proof.
+\end{proof}
+SiteCert uses the predictable plug-in bets of~\citet{waudbysmith2024betting},
+\[
+\lambda_i=\min\Bigl\{\sqrt{2\ln(2^B/\delta)/(n\hat v_{i-1})},\;c/(1-m)\Bigr\},
+\]
+where $\hat v_{i-1}$ is a running variance estimate, with $c=0.5$, $B=\cfgBins$ and a 400-point grid. For planning, the verification size $N_{\ECE}(\varepsilon,\delta)$ is the smallest $n$ whose Proposition~\ref{prop:eb} radius is at most $\varepsilon$ at a stated residual variance (an anticipated value before site labels exist; on the benchmark, the value observed at the site); the issued bound is $U_{\mathrm{bet}}$ computed on the observed sample.
+
+\subsection{Coverage certificate}
+\begin{lemma}[\citealp{vovk2012conditional}]\label{lem:beta}
+For split conformal prediction at level $\alpha$ with $n$ exchangeable calibration cases and continuous scores, the coverage conditional on the calibration set is distributed as $\mathrm{Beta}(k,\,n+1-k)$ with $k=\lceil(n+1)(1-\alpha)\rceil$.
+\end{lemma}
+Let $N_{\mathrm{conf}}(\alpha,\varepsilon,\delta)$ be the smallest $n$ from which the $\delta$-quantile of this Beta law is at least $1-\alpha-\varepsilon$ (the ceiling makes the requirement saw-toothed in $n$, so stability over 50 consecutive sizes is required). At $\alpha=\cfgAlpha$, $\varepsilon=\cfgEpsCov$ and $\delta/2=0.05$, $N_{\mathrm{conf}}=\sGBRBNconf$.
+
+\subsection{Site sample complexity}
+\begin{definition}[Site sample complexity]\label{def:nstar}
+Let $\mathcal A$ map $n$ labeled site cases to a recalibrated predictor $g_n$, let $g_{\mathrm{pool}}$ be fitted on all available site labels, and let $\Delta_t(n)=\ECE_t(g_n)-\ECE_t(g_{\mathrm{pool}})$. Then
+\[
+\Nstar_{\mathrm{fit},t}(\varepsilon,\delta)=\min\bigl\{n:\Pr_{S_n\sim P_t^n}[\Delta_t(n)\le\varepsilon]\ge1-\delta\bigr\},
+\]
+\[
+\Nstar_t(\varepsilon,\delta)=\Nstar_{\mathrm{fit},t}(\varepsilon_{\mathrm{fit}},\delta)+\max\bigl\{N_{\ECE}(\varepsilon_{\ECE},\delta/2),\;N_{\mathrm{conf}}(\alpha,\varepsilon,\delta/2)\bigr\}.
+\]
+\end{definition}
+$\Nstar_{\mathrm{fit}}$ is estimated by refitting $\mathcal A$ on repeated subsamples at each size of a grid, taking the $(1-\delta)$ quantile $q(n)$ of the excess ECE on a held-out sample, and reading off the smallest grid size from which $q(n)\le\varepsilon$ holds at every larger size; an inverse power law $q(n)=an^{-b}+c$~\citep{figueroa2012predicting,hestness2017scaling} extrapolates beyond the grid. The fitting and verification samples are disjoint, which is why the two terms add.
+
+\begin{proposition}[Joint validity of the issued certificate]\label{prop:joint}
+Condition on the fitting sample, so that $g_n$ is fixed. If the verification sample consists of i.i.d.\ cases from $P_t$ disjoint from the fitting sample, the betting bound of Proposition~\ref{prop:bet} at level $\delta/2$ and the conformal coverage statement of Lemma~\ref{lem:beta} at level $\delta/2$ hold simultaneously with probability at least $1-\delta$.
+\end{proposition}
+\begin{proof}
+Given the fitting sample, both statements concern i.i.d.\ data independent of $g_n$; each fails with probability at most $\delta/2$, and a union bound gives the claim.
+\end{proof}
+The guarantee therefore does not depend on how well $\mathcal A$ fitted: $\Nstar_{\mathrm{fit}}$ controls whether the certified predictor is close to the best attainable one, and the verification term controls whether the certificate is true.
+
+\section{The SiteCert Procedure}\label{sec:audit}
+\paragraph{Unlabeled audit.} With source features and labels and unlabeled target features, SiteCert runs a classifier two-sample test~\citep{lopezpaz2017c2st}, an MMD test~\citep{gretton2012mmd} and black-box shift detection on predicted labels~\citep{rabanser2019failing}, Bonferroni-corrected at $\alpha/3$. It estimates the target prior by maximum-likelihood label shift adaptation~\citep{saerens2002adjusting,alexandari2020mlls}, reweights the source to that prior by rejection sampling (resampling with replacement would create duplicates whose unit kernel values bias the MMD upward), and re-tests. Shift that vanishes after reweighting is \emph{prevalence-explained}; shift that persists with an unchanged prediction histogram is \emph{acquisition}; the remainder is \emph{mixed}. Acquisition and mixed shift are not separable from unlabeled data once predictions cross class boundaries, so the audit commits only to the distinction the residual test supports: prevalence-explained versus not.
+
+\paragraph{Licensed correction.} Prevalence-explained shift licenses label-free prior correction; when labels are available, bias-corrected temperature scaling (BCTS)~\citep{alexandari2020mlls} is used whenever the prior is implicated, because a changed prior moves the optimal class biases that temperature alone cannot represent, and temperature scaling~\citep{guo2017calibration} otherwise. Uncertainty sets use split conformal prediction on site labels, with label-shift-weighted~\citep{podkopaev2021labelshift} and covariate-shift-weighted~\citep{tibshirani2019weighted} variants as label-free alternatives, and conformal risk control~\citep{angelopoulos2024crc} with per-grade costs of excluding the true class (normal 0.3, LSIL 0.6, HSIL 1.0, cancer 1.0; illustrative values to be replaced by the TissueNet pathologist error-cost matrix~\citep{lomenie2022tissuenet}).
+
+\paragraph{Annotation shift.} Annotation shift changes $P(y\mid x)$ without changing $P(x)$, so no unlabeled test can detect it. A labeled consistency test redraws labels from the model's own probabilities, compares the observed ECE with the resulting null distribution, and flags the label-free correction when $p<\alpha$.
+
+\paragraph{Decision rule.} A site is \textsc{Ready} when its labeled budget meets $\Nstar_t$, the certified ECE bound meets a clinical tolerance (\cfgECETol{} here) and coverage meets $1-\alpha-\varepsilon$; \textsc{Conditional} when the shift is prevalence-explained and not refuted by the consistency test (label-free correction with prevalence monitoring), or when the budget is at least $\Nstar_t/2$; and \textsc{Not Ready} otherwise.
+
+\section{Cross-Cancer Transfer}\label{sec:transfer}
+For cancers $a\neq b$ imaged at the same hospitals, certification transfers to the degree that (i)~drift statistics and $\Nstar_{\mathrm{fit}}$ rank hospitals consistently across cancers and (ii)~a hospital-level harmonisation fitted on cancer $a$'s unlabeled slides reduces drift and miscalibration for cancer $b$. Channel (ii) is limited by the following fact.
+
+\begin{proposition}[Moment matching identifies acquisition only up to rotation]\label{prop:coral}
+Let target and source features have means $\mu_t,\mu_s$ and positive-definite covariances $C_t,C_s$. The affine maps $T(x)=W(x-\mu_t)+\mu_s$ that match both moments are exactly $W=C_s^{1/2}QC_t^{-1/2}$ with $Q$ orthogonal.
+\end{proposition}
+\begin{proof}
+$T$ matches the covariance iff $WC_tW^\top=C_s$, iff $(C_s^{-1/2}WC_t^{1/2})(C_s^{-1/2}WC_t^{1/2})^\top=I$, iff $Q=C_s^{-1/2}WC_t^{1/2}$ is orthogonal.
+\end{proof}
+The symmetric alignment $Q=I$ is therefore one arbitrary member of a family. If acquisition acts as $x=Mz+b$ on a latent tissue representation, the true inverse $M^{-1}$ corresponds to $Q=C_s^{-1/2}M^{-1}C_t^{1/2}$, which depends on the latent covariance and hence on the organ and its case mix. Even with identical latent distributions, the symmetric alignment differed from $M^{-1}$ by a mean relative Frobenius gap of \idCoralGap{} over \idTrials{} random acquisition maps of the benchmark's form (moment matching itself verified to $\idMomentErr$). A map fitted on one cancer encodes that cancer's $C_t$ and transfers only partially to another; Section~\ref{sec:results} measures how partially.
+
+\section{Experiments}\label{sec:results}
+\subsection{Setup}
+\paragraph{Benchmark.} A seeded generator follows the shift taxonomy of Section~\ref{sec:setting}. Latent 32-dimensional slide embeddings have ordinal class means along a shared direction, so adjacent grades overlap more than distant ones. Acquisition acts through a hospital-specific affine map with magnification-dependent signal loss and sensor noise; annotation shift moves a recorded grade to an adjacent category with a site-specific probability. One source site (\srcNtrain{} training and \srcNcal{} calibration cases) and \nTargetSites{} target sites of \tgtN{} cases each mirror the country of origin of the public cohorts in Section~\ref{sec:plan}; site labels are generic and make no claim about real centres. GBR-B has prevalence shift only, FRA-A acquisition shift only, FRA-B annotation shift with a screening case mix, PRT-A prevalence plus acquisition shift and USA-A severe mixed shift with a carcinoma-dominated case mix. The deployed model is a multinomial logistic head with logits sharpened by a factor of \overconf{} to emulate deep-network overconfidence; after source temperature scaling ($T=\srcTemp$) it reaches accuracy \srcAcc, macro AUROC \srcAUROC{} and ECE \srcECETS{} at the source.
+
+\paragraph{Protocol.} Each target site is split into a pool (\poolPct\%) for recalibration and learning curves and a disjoint verification set. Recalibration uses \cfgNfitBudget{} pool labels; learning curves use \cfgReps{} subsamples per grid size; conformal coverage is the mean over \cfgSplits{} random calibrate/evaluate halves of the verification set. Settings: $\alpha=\cfgAlpha$, $\delta=\cfgDelta$, $\varepsilon_{\mathrm{fit}}=\cfgEpsRecal$, $\varepsilon_{\ECE}=\cfgEpsECE$, $\varepsilon=\cfgEpsCov$, $B=\cfgBins$ certification bins (15 bins for reported ECE). The full benchmark runs in \runtimeS{}\,s on a laptop CPU.
+
+\subsection{Results}
+\paragraph{Source calibration does not transfer, and site labels restore nominal coverage.} Table~\ref{tab:bench} and Figure~\ref{fig:main} (left) show that conformal sets calibrated at the source under-cover at every target site, from \covSrcMax{} at the prevalence-shifted site to \covSrcMin{} at USA-A (worst-class coverage \sUSAAWorstCovsrc), a shortfall of up to \covLossMax{} against the nominal \cfgNominal. Sets calibrated on site labels cover \covSiteMin--\covSiteMax{} at all five sites (standard deviation over splits at most \covSiteSDMax), and conformal risk control holds the clinical-cost loss at \crcMin--\crcMax{} against a target of \cfgAlpha. The label-free alternatives do not close the gap under acquisition shift: at FRA-A covariate-shift weighting lowers coverage from \sFRAACovsrc{} to \sFRAACovCS, and at USA-A it raises coverage only to \sUSAACovCS.
+
+\paragraph{The audit identifies the mechanism, and the licensed correction follows it.} The audit verdict matched the shift mechanism visible to unlabeled data at \auditAgree{} of \nTargetSites{} sites. At GBR-B, where shift is prevalence-only, label-free prior correction lowered ECE from \sGBRBECEsrc{} to \sGBRBECEprior{} without any site labels. Where acquisition was involved, it did not help (FRA-A \sFRAAECEsrc{} to \sFRAAECEprior; FRA-B \sFRABECEsrc{} to \sFRABECEprior), and site recalibration was required: at USA-A, BCTS on \cfgNfitBudget{} labels lowered ECE from \sUSAAECEsrc{} to \sUSAAECEsite{} and raised accuracy from \sUSAAAcc{} to \sUSAAAccSite. The labeled consistency test flagged the label-free correction at every site with acquisition or annotation shift ($p=\sFRAAConsP$, \sFRABConsP, \sPRTAConsP, \sUSAAConsP) and not at GBR-B ($p=\sGBRBConsP$), which is the behaviour required to catch the annotation shift at FRA-B that no unlabeled test can see.
+
+\paragraph{Certified label budgets are about one thousand cases per site.} $\Nstar_{\mathrm{fit}}$ at $\varepsilon_{\mathrm{fit}}=\cfgEpsRecal$ is \nFitMin--\nFitMax{} labeled cases (Figure~\ref{fig:main}, right), the variance-adaptive verification requirement is \nEceMin--\nEceMax{} against the worst-case \nEceWorst, and the total $\Nstar_t$ is \nTotMin--\nTotMax. The issued betting bounds on ECE are \ecebMin--\ecebMax, all below the tolerance \cfgECETol, against Hoeffding bounds of up to \sUSAAECEubH{} on the same samples. With \nLabeled{} or more labeled cases available per site, all \nTargetSites{} sites were certified \textsc{Ready}; the benchmark therefore exercises the certificate's computation but not its \textsc{Conditional} and \textsc{Not Ready} branches, which require budget-limited sites.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\caption{Site recalibration with \cfgNfitBudget{} labels lowers ECE where shift involves acquisition, and site-labeled conformal sets restore nominal coverage at every site; certified totals stay near one thousand cases. Semi-synthetic cervical benchmark; C2ST: classifier two-sample AUC (0.5 = no detectable shift); ECE with 15 bins. ECE$_{\mathrm{src}}$: source-calibrated; ECE$_{\mathrm{prior}}$: label-free prior correction; ECE$_{\mathrm{site}}$: site recalibration; $U_{\mathrm{bet}}$: certified upper bound (Proposition~\ref{prop:bet}, $B=\cfgBins$, level $\delta/2$). Coverage: source vs site-labeled split conformal at nominal \cfgNominal, mean over \cfgSplits{} splits. $N_{\ECE}$: variance-adaptive verification size (worst case \nEceWorst).}
+\label{tab:bench}
+\begin{tabular}{llrrrrrrrrrrl}
+\toprule
+Site & Audit & C2ST & ECE$_{\mathrm{src}}$ & ECE$_{\mathrm{prior}}$ & ECE$_{\mathrm{site}}$ & $U_{\mathrm{bet}}$ & Cov$_{\mathrm{src}}$ & Cov$_{\mathrm{site}}$ & $\Nstar_{\mathrm{fit}}$ & $N_{\ECE}$ & $\Nstar_t$ & Status\\
+\midrule
+\tabinput{generated/tab_benchmark.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.53\linewidth]{figures/conformal_coverage.png}\hfill
+\includegraphics[width=0.45\linewidth]{figures/sample_complexity.png}
+\caption{Only site-labeled conformal sets reach nominal coverage, and \nFitMin--\nFitMax{} labels suffice to fit the site recalibrator. Left: empirical coverage at each target site for source, label-shift-weighted, covariate-shift-weighted and site-labeled split conformal prediction (dashed: nominal \cfgNominal). Right: $(1-\delta)$ quantile of the excess ECE of the fitted recalibrator over the pooled one against the number of labeled site cases; dotted lines mark the empirical $\Nstar_{\mathrm{fit}}$ at $\varepsilon_{\mathrm{fit}}=\cfgEpsRecal$.}
+\label{fig:main}
+\end{figure}
+
+\paragraph{The betting certificate reaches the worst-case certificate's tightness with a quarter of the labels.} Table~\ref{tab:certs} reports a Monte Carlo study with a mildly overconfident four-class classifier (true binned ECE \mcTrueECE, residual second moment \mcResVar, $B=\mcBins$, $\delta=\mcDelta$, \mcReps{} repetitions per size). Every certificate covered the true ECE in every repetition (minimum coverage \mcMinCov), so all three are valid and conservative. The betting certificate is the tightest at every size; its slack at $n=500$ (\mcBetSlackFiveH) is below the Hoeffding slack at $n=2{,}000$ (\mcHoeffSlackTwoK). The empirical Bernstein certificate is looser than Hoeffding at $n=200$ (\mcBernSlackTwoH{} versus \mcHoeffSlackTwoH) because its $O(L/n)$ term dominates at small $n$.
+
+\begin{table}[t]
+\centering\small
+\caption{Variance-adaptive certificates are valid and tighter; the betting certificate is tightest at every sample size. Mean slack (certified upper bound minus true binned ECE) and minimum empirical coverage of the true ECE across the three certificates. Best per row in bold.}
+\label{tab:certs}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Hoeffding (Prop.~\ref{prop:ece}) & Emp.\ Bernstein (Prop.~\ref{prop:eb}) & Betting (Prop.~\ref{prop:bet}) & Coverage\\
+\midrule
+\tabinput{generated/tab_certificates.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Drift rankings transfer across cancers; harmonisation does not.} In a cross-cancer simulation, \trNCancers{} cancers (cervical, oral, endometrial) are imaged at \trNHosp{} target hospitals that share a hospital-level acquisition map, perturbed by an organ-specific component of controlled size. Table~\ref{tab:transfer} shows that hospital drift rankings agree across cancers (Spearman \trZeroRhoDrift{} with no or low organ-specific shift, \trHighRhoDrift{} under strong organ-specific shift). Rankings of $\Nstar_{\mathrm{fit}}$ agree weakly and unstably ($\trLowRhoN$ to \trZeroRhoN), so budget transfer is not supported by this simulation. Second-moment alignment fitted on a cancer's own unlabeled slides removes the detectable drift (C2ST AUC falls by \trLowGainOwn{}, to chance level or below) yet worsens ECE by \trLowECEOwn, so unlabeled drift removal is no substitute for certification. Alignment transferred from another cancer recovers at most \trShareMax\% of the own-cancer drift reduction and, under strong organ-specific shift, increases drift and worsens ECE by \trHighECETr, as Proposition~\ref{prop:coral} predicts.
+
+\begin{table}[t]
+\centering\small
+\caption{Hospital drift rankings transfer across cancers but harmonisation maps do not. Means over the six ordered pairs of cancers. $\rho$: Spearman rank agreement across hospitals. Drift reduction: decrease in C2ST AUC after second-moment alignment. ECE change: positive is worse.}
+\label{tab:transfer}
+\begin{tabular}{rrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Rank agreement $\rho$} & \multicolumn{2}{c}{Drift reduction} & \multicolumn{2}{c}{ECE change}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Organ shift & drift & $\Nstar_{\mathrm{fit}}$ & own & transferred & own & transferred\\
+\midrule
+\tabinput{generated/tab_transfer.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pre-Specified Real-Cohort Evaluation}\label{sec:plan}
+The real-cohort evaluation is specified here before any real-cohort result exists. \emph{Cohorts:} TissueNet (France; 759 labeled whole-slide images from two main sites with distinct scanners)~\citep{lomenie2022tissuenet}; the Glasgow cervical cohort (UK; four hospitals)~\citep{mohammadi2025cervical}; IMP 2024 (Portugal; 600 slides)~\citep{oliveira2023cervical,oliveira2024imp}; and TCGA-CESC (29 tissue-source sites; invasive carcinoma, a label-set shift)~\citep{tcga2017cesc}. The cross-cancer extension adds Glasgow endometrial slides~\citep{mohammadi2025endometrial} and TCGA institutions contributing at least 40 slides to two or more cancers~\citep{tcga2013ucec,tcga2015hnsc}. Slide representations come from a frozen pathology foundation model~\citep{chen2024uni}, with patient-level splits, at least three seeds and bootstrap 95\% intervals.
+
+\emph{Hypotheses and tests.} H1: relative degradation in ECE and Brier score exceeds that in AUROC across site pairs (one-sided paired Wilcoxon, Holm-corrected). H2: when the audit attributes shift to prevalence, label-free prior correction attains ECE within $\varepsilon$ of labeled BCTS, and otherwise does not (agreement lower confidence bound above 0.7). H3: $\Nstar_{\mathrm{fit}}$ increases with unlabeled drift statistics (leave-one-site-out Spearman $\rho\ge0.6$). H4: foundation-model features reduce drift and $\Nstar_{\mathrm{fit}}$, but source-calibrated sets still under-cover at shifted sites. H5: the institution explains a substantial share of the variance in drift and $\Nstar_{\mathrm{fit}}$ across cancers (intraclass correlation over multi-cancer TCGA institutions $\ge0.3$, cluster bootstrap), and hospital-level evidence from one cancer lowers the labeled requirement for another.
+
+\section{Limitations}
+All quantitative results in this version are simulation-based and validate the methodology, not clinical performance; the semi-synthetic benchmark has linear acquisition maps and Gaussian class structure that real stain and scanner variation need not follow. Every benchmark site had enough labels to be certified \textsc{Ready}, so the budget-limited branches of the decision rule are untested. The union over $2^B$ sign vectors keeps all three certificates conservative (no coverage failure in \mcReps{} repetitions), which leaves room for a direct bound on the maximum, anytime-valid sequential certificates and hierarchical pooling across sites. Acquisition and mixed shift are not identifiable from unlabeled data, and annotation shift is detectable only with labels. TissueNet site and scanner are confounded, and no public Indian cervical histology cohort exists, so robustness to low-resource acquisition will be assessed by controlled stain, blur and compression perturbations within published ranges~\citep{tellez2019quantifying}, reported as a simulation. The conformal risk-control costs are illustrative until replaced by a pathologist-defined cost matrix.
+
+\section{Conclusion}
+SiteCert turns the question of how many local labels a hospital needs before deploying a pathology model into a stated number with a distribution-free guarantee. On the semi-synthetic benchmark, that number is \nTotMin--\nTotMax{} labeled cases per site, source-calibrated uncertainty sets lose up to \covLossMax{} coverage while site-labeled sets restore it, and the betting certificate on ECE needs \nEceRatio--\nEceRatioHi{} times fewer verification cases than the worst-case bound. Hospital drift rankings transfer across cancers while harmonisation maps do not, which Proposition~\ref{prop:coral} explains. The pre-specified evaluation on four public cervical cohorts will test whether these properties hold on real slides.
+
+\section*{Code and Data Availability}
+The implementation, the benchmark generator, the result files and the scripts that generate every number, table and figure in this paper are available at \url{https://github.com/jo-sh-varughese/SiteCert}. The benchmark is seeded and reproducible on a laptop CPU. All cohorts in Section~\ref{sec:plan} are public and de-identified.
+
+\section*{Declarations}
+\textbf{Competing interests:} none. \textbf{Ethics:} this version uses simulated data only; the planned evaluation uses public, de-identified data and makes no clinical deployment claim. \textbf{Use of generative AI:} generative AI tools assisted with code development and manuscript drafting; the author reviewed all content and takes full responsibility for it.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

@@ -36,6 +36,8 @@ YEAR_OF_RECORD = {
     "warnakulasuriya2021opmd": (2021, "Oral Diseases 27(8), 2021 issue (online 2020)"),
     "waudbysmith2024betting": (2024, "JRSS-B 86(1), 2024 issue (online 2023)"),
     "maurer2009empirical": (2009, "COLT 2009 (arXiv 0907.3740)"),
+    "dehkharghanian2023biased": (2023, "Diagnostic Pathology 18, 2023 (preprint 2021)"),
+    "gibbs2025conditional": (2025, "JRSS-B 2025 (arXiv 2305.12616, 2023)"),
 }
 
 

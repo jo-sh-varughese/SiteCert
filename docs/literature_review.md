@@ -3,7 +3,8 @@
 *Week 1 working draft, 5 December 2026 (revised the same day: cervical primary task, cross-cancer extension). Every cited record was verified against Semantic Scholar
 (`lit/verified_refs.jsonl`) or, under rate limits, against Crossref, DataCite, Europe PMC or arXiv
 (`lit/verified_refs_fallback.jsonl`); keys refer to `docs/references.bib`. The Consensus AI protocol in
-`lit/consensus_protocol.md` re-tests each synthesis claim during Week 1.*
+`lit/consensus_protocol.md` re-tested each synthesis claim on 12 December 2026: no claim was
+contradicted, two were narrowed or quantified, and ten records were added (results log in that file).*
 
 ## 1. Scope
 
@@ -33,6 +34,10 @@ augmentation and normalisation improve cross-centre generalisation [tellez2019qu
 building on stain-separation methods [macenko2009; vahadane2016]. Recent analyses show that
 pathology foundation models, including widely used general-purpose encoders [chen2024uni], still
 encode the medical centre strongly in their embeddings [dejong2025unrobust; komen2024batch].
+Features from generic and TCGA-trained CNNs identify the acquisition site among more than 140 TCGA
+institutions with 70% and 86% accuracy [dehkharghanian2023biased], and centre information in
+foundation-model embeddings propagates to slide-level predictions, with ComBat harmonisation giving
+no consistent robustness gain [carretero2026center].
 *Where this stops:* these works measure or reduce shift, but none converts a measured shift into
 the number of site labels required to restore a calibrated, certified model.
 
@@ -40,7 +45,10 @@ the number of site labels required to restore a calibrated, certified model.
 2022 age-standardised incidence 17.71 and mortality 11.15 per 100,000) [india2025femalecancers].
 Biopsy histopathology separates normal tissue, LSIL, HSIL and invasive cancer. The two-tier SIL system
 improves reproducibility over CIN 1–3, but grading still shows significant inter- and intra-observer
-variability [oliveira2023cervical]; this is the annotation-shift mechanism SiteCert must handle.
+variability [oliveira2023cervical]. Among 19 pathologists, kappa was 0.50 under CIN and 0.59 under SIL
+[saglam2017cinsil]; between two experts, multi-tier agreement was kappa 0.56, rising to 0.79 when
+diagnoses were dichotomised at HSIL+ [tao2024p16]. The LSIL/HSIL boundary is therefore the main
+source of label noise, and this is the annotation-shift mechanism SiteCert must handle.
 Computational work is comparatively sparse: an OpenAlex count since 2015 finds 127 deep-learning
 histopathology studies for cervical cancer, against 205 for HER2 breast and 467 for colorectal
 cancer, with only 4 also addressing calibration or uncertainty (`lit/research_density.json`; a
@@ -58,9 +66,12 @@ A conformal-prediction study in cervical atypia evaluates whether prediction set
 judgement, but not their validity across hospitals [hagos2025cervicalcp]. A 2026 benchmark of 18
 pathology foundation models for CIN grading (NeurIPS 2026, single dataset of 49 patients) reports
 balanced accuracies of 54–57% and does not study site shift or calibration
-(https://neurips.cc/virtual/2026/172041). *Where this stops:* no cervical study reports
-calibration, coverage or labeling budgets across hospitals, although the public data now permit
-it.
+(https://neurips.cc/virtual/2026/172041). Multi-hospital validation is more mature in cervical
+cytology, where whole-slide screening systems were tested on multi-centre sets and across nine
+hospitals with sensitivity and specificity as endpoints [cheng2021cervicalwsi; xue2025lbc]. *Where this
+stops:* no cervical histology study reports calibration, coverage or labeling budgets across
+hospitals, and the cytology studies report discrimination only, although the public data now
+permit it.
 
 **Site effects across cancer types.** Site-specific signatures were demonstrated across six TCGA
 cancer types [howard2021site], and foundation-model embeddings retain them across organs
@@ -82,7 +93,9 @@ strong one-parameter fix in-distribution [guo2017calibration]. ECE originates in
 work [naeini2015ece]; Dirichlet calibration and classwise ECE extend the analysis to multi-class
 outputs [kull2019dirichlet]. Binned calibration-error estimates can be biased and need sample-size
 care [kumar2019verified]. Under dataset shift, calibration obtained in-domain degrades
-[ovadia2019trust]. In pathology, uncertainty thresholds set in-domain have been used to flag
+[ovadia2019trust]. A study across eight imaging tasks found that models fine-tuned from foundation
+models are better calibrated under shift, but that methods improving calibration under shift often
+worsen in-distribution calibration [roschewitz2025calibration]. In pathology, uncertainty thresholds set in-domain have been used to flag
 low-confidence predictions on external data [dolezal2022uncertainty]. *Where this stops:*
 recalibration is fitted on the source or on a convenience sample of the target. No guarantee ties
 the target sample size to the residual miscalibration.
@@ -109,14 +122,19 @@ label shift with known class weights [podkopaev2021labelshift]. Non-exchangeable
 coverage gap bounded by the shift [barber2023beyond]. Conformal risk control and learn-then-test
 extend guarantees to monotone losses and multiple risks [angelopoulos2024crc;
 angelopoulos2021ltt]. In pathology, conformal prediction has flagged unreliable prostate-biopsy
-predictions, including on externally acquired data [olsson2022conformal], and has been applied to
+predictions, including on externally acquired data, where 10–49 external cases sufficed to detect
+systematic differences [olsson2022conformal]; detecting a shift is therefore far cheaper than
+certifying under it. Coverage conditional on prespecified subgroups can be guaranteed exactly in
+finite samples [gibbs2025conditional], which bears on per-site guarantees, and has been applied to
 ambiguous oral lesions on a single dataset [ghosh2026adaconred]. *Where this
 stops:* the weights that restore validity require assumptions that acquisition shift breaks, and
 no work prices, per site, the labeled sample that restores validity.
 
 **Sample size and model updating.** For clinical prediction models, closed-form minimum sample
 sizes exist for development [riley2020samplesize] and for external validation, where the precision
-of calibration measures is often the binding constraint [riley2021external]. Updating methods,
+of calibration measures is often the binding constraint [riley2021external; riley2024bmj]. Simulation
+shows that the rule of thumb of 100 events and 100 non-events gives imprecise calibration estimates,
+with one diagnostic model requiring 2,430 participants [snell2021external]. Updating methods,
 ranging from recalibration-in-the-large to full revision, improve transported models in new
 patients [janssen2008updating]. Learning curves with inverse power-law fits predict the sample
 size needed for classifier performance [figueroa2012predicting; hestness2017scaling]. A systematic

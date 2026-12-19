@@ -102,6 +102,17 @@ CANDIDATES = [
     # --- variance-adaptive certificates (6 Dec 2026) ---
     ("maurer2009empirical", "arXiv:0907.3740"),
     ("waudbysmith2024betting", "Estimating means of bounded random variables by betting"),
+    # --- Consensus AI protocol C1-C5 (12 Dec 2026) ---
+    ("dehkharghanian2023biased", "Biased data, biased AI: deep networks predict the acquisition site of TCGA images"),
+    ("carretero2026center", "Do Center Biases Propagate? Robustness of Pathology Foundation Models in Whole-Slide Image Classification"),
+    ("tao2024p16", "Interobserver reproducibility of cervical histology interpretation with and without p16 immunohistochemistry"),
+    ("saglam2017cinsil", "Diagnostic and treatment reproducibility of cervical intraepithelial neoplasia / squamous intraepithelial lesion and factors affecting the diagnosis"),
+    ("cheng2021cervicalwsi", "Robust whole slide image analysis for cervical cancer screening using deep learning"),
+    ("xue2025lbc", "Deep learning enabled liquid-based cytology model for cervical precancer and cancer detection"),
+    ("roschewitz2025calibration", "Where are we with calibration under dataset shift in image classification?"),
+    ("gibbs2025conditional", "Conformal prediction with conditional guarantees"),
+    ("snell2021external", "External validation of clinical prediction models: simulation-based sample size calculations were more reliable than rules-of-thumb"),
+    ("riley2024bmj", "Evaluation of clinical prediction models (part 3): calculating the sample size required for an external validation study"),
 ]
 
 DISCOVERY = [
