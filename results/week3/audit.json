@@ -1,0 +1,748 @@
+{
+ "n_slides": 293,
+ "n_perm": 500,
+ "min_site": 20,
+ "site_stats": {
+  "FRA-S01": {
+   "slides": 22,
+   "labels": {
+    "HSIL": 5,
+    "LSIL": 6,
+    "cancer": 4,
+    "normal": 7
+   },
+   "H_od": [
+    0.0417,
+    0.0122
+   ],
+   "E_od": [
+    0.0258,
+    0.0094
+   ],
+   "residual_od": [
+    0.0377,
+    0.0091
+   ],
+   "brightness": [
+    133.752,
+    10.6805
+   ],
+   "base_mpp": 0.2263,
+   "effective_mpp_before_crop": 0.4526,
+   "tile_px": {
+    "512": 17,
+    "256": 5
+   },
+   "kept_tiles_median": 54,
+   "scanners": null,
+   "staining_sites": null
+  },
+  "GBR": {
+   "slides": 63,
+   "labels": {
+    "HSIL": 18,
+    "LSIL": 20,
+    "cancer": 9,
+    "normal": 16
+   },
+   "H_od": [
+    0.0115,
+    0.0062
+   ],
+   "E_od": [
+    0.0238,
+    0.0087
+   ],
+   "residual_od": [
+    0.015,
+    0.003
+   ],
+   "brightness": [
+    189.9238,
+    7.7435
+   ],
+   "base_mpp": 0.25,
+   "effective_mpp_before_crop": 0.5,
+   "tile_px": {
+    "256": 63
+   },
+   "kept_tiles_median": 63,
+   "scanners": null,
+   "staining_sites": {
+    "stain1": 9,
+    "stain2": 8,
+    "stain3": 7,
+    "stain4": 7,
+    "stain5": 8,
+    "stain6": 8,
+    "stain7": 8,
+    "stain8": 8
+   }
+  },
+  "PRT": {
+   "slides": 92,
+   "labels": {
+    "HSIL": 17,
+    "LSIL": 41,
+    "normal": 34
+   },
+   "H_od": [
+    0.022,
+    0.0048
+   ],
+   "E_od": [
+    0.0069,
+    0.0017
+   ],
+   "residual_od": [
+    0.0143,
+    0.0021
+   ],
+   "brightness": [
+    189.112,
+    5.9131
+   ],
+   "base_mpp": 0.2629,
+   "effective_mpp_before_crop": 0.5258,
+   "tile_px": {
+    "256": 92
+   },
+   "kept_tiles_median": 64,
+   "scanners": {
+    "SS45110": 16,
+    "SS45108": 7,
+    "SS45015": 22,
+    "SS45010": 4,
+    "": 43
+   },
+   "staining_sites": null
+  },
+  "TCGA-C5": {
+   "slides": 62,
+   "labels": {
+    "cancer": 62
+   },
+   "H_od": [
+    0.0226,
+    0.0143
+   ],
+   "E_od": [
+    0.0388,
+    0.0105
+   ],
+   "residual_od": [
+    0.0592,
+    0.0191
+   ],
+   "brightness": [
+    132.4064,
+    17.9651
+   ],
+   "base_mpp": 0.2501,
+   "effective_mpp_before_crop": 0.5002,
+   "tile_px": {
+    "256": 55,
+    "240": 7
+   },
+   "kept_tiles_median": 64,
+   "scanners": null,
+   "staining_sites": null
+  },
+  "TCGA-VS": {
+   "slides": 54,
+   "labels": {
+    "cancer": 54
+   },
+   "H_od": [
+    0.0563,
+    0.0164
+   ],
+   "E_od": [
+    0.0212,
+    0.0049
+   ],
+   "residual_od": [
+    0.0422,
+    0.0092
+   ],
+   "brightness": [
+    121.7787,
+    14.0908
+   ],
+   "base_mpp": 0.2527,
+   "effective_mpp_before_crop": 0.5054,
+   "tile_px": {
+    "240": 54
+   },
+   "kept_tiles_median": 56,
+   "scanners": null,
+   "staining_sites": null
+  }
+ },
+ "encoders": {
+  "lunit_bt_rn50": {
+   "s_per_tile": 0.0447,
+   "s_per_tile_contended": 0.0958,
+   "tiles_encoded": 18942
+  },
+  "phikon": {
+   "s_per_tile": 0.1768,
+   "s_per_tile_contended": 0.3614,
+   "tiles_encoded": 18942
+  },
+  "resnet50": {
+   "s_per_tile": 0.0468,
+   "s_per_tile_contended": 0.0827,
+   "tiles_encoded": 18942
+  }
+ },
+ "audits": {
+  "lunit_bt_rn50": {
+   "graded_pairs": [
+    {
+     "a": "FRA-S01",
+     "b": "GBR",
+     "n": 85,
+     "groups": {
+      "FRA-S01": 22,
+      "GBR": 63
+     },
+     "statistic": "AUROC",
+     "stat": 1.0,
+     "null_mean": 0.4722150072150072,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    },
+    {
+     "a": "FRA-S01",
+     "b": "PRT",
+     "n": 110,
+     "groups": {
+      "FRA-S01": 18,
+      "PRT": 92
+     },
+     "statistic": "AUROC",
+     "stat": 1.0,
+     "null_mean": 0.4802487922705314,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    },
+    {
+     "a": "GBR",
+     "b": "PRT",
+     "n": 146,
+     "groups": {
+      "GBR": 54,
+      "PRT": 92
+     },
+     "statistic": "AUROC",
+     "stat": 0.9981884057971016,
+     "null_mean": 0.49194323671497586,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    }
+   ],
+   "graded_omnibus": {
+    "n": 177,
+    "groups": {
+     "FRA-S01": 22,
+     "GBR": 63,
+     "PRT": 92
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.9732574189095927,
+    "null_mean": 0.37038863793211624,
+    "p": 0.001996007984031936
+   },
+   "glasgow_staining_sites": {
+    "n": 63,
+    "groups": {
+     "stain1": 9,
+     "stain2": 8,
+     "stain3": 7,
+     "stain4": 7,
+     "stain5": 8,
+     "stain6": 8,
+     "stain7": 8,
+     "stain8": 8
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.1589781746031746,
+    "null_mean": 0.10339682539682539,
+    "p": 0.11177644710578842
+   },
+   "glasgow_protocols": {
+    "n": 63,
+    "groups": {
+     "muscle (hand staining protocol)": 16,
+     "neuro (hand staining protocol)": 16,
+     "paeds protocol": 14,
+     "routine H&E": 17
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.4466911764705882,
+    "null_mean": 0.2301236869747899,
+    "p": 0.001996007984031936
+   },
+   "imp_scanners": {
+    "n": 38,
+    "groups": {
+     "SS45015": 22,
+     "SS45110": 16
+    },
+    "statistic": "AUROC",
+    "stat": 0.7301136363636364,
+    "null_mean": 0.47765340909090914,
+    "p": 0.013972055888223553
+   },
+   "tcga_C5_vs_VS_cancer": {
+    "a": "TCGA-C5",
+    "b": "TCGA-VS",
+    "n": 116,
+    "groups": {
+     "TCGA-C5": 62,
+     "TCGA-VS": 54
+    },
+    "statistic": "AUROC",
+    "stat": 0.9292114695340502,
+    "null_mean": 0.4930555555555556,
+    "p": 0.001996007984031936,
+    "mmd_p": 0.001996007984031936,
+    "p_bonf": 0.001996007984031936,
+    "mmd_p_bonf": 0.001996007984031936
+   }
+  },
+  "phikon": {
+   "graded_pairs": [
+    {
+     "a": "FRA-S01",
+     "b": "GBR",
+     "n": 85,
+     "groups": {
+      "FRA-S01": 22,
+      "GBR": 63
+     },
+     "statistic": "AUROC",
+     "stat": 1.0,
+     "null_mean": 0.47953246753246753,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    },
+    {
+     "a": "FRA-S01",
+     "b": "PRT",
+     "n": 110,
+     "groups": {
+      "FRA-S01": 18,
+      "PRT": 92
+     },
+     "statistic": "AUROC",
+     "stat": 1.0,
+     "null_mean": 0.4807971014492754,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    },
+    {
+     "a": "GBR",
+     "b": "PRT",
+     "n": 146,
+     "groups": {
+      "GBR": 54,
+      "PRT": 92
+     },
+     "statistic": "AUROC",
+     "stat": 1.0,
+     "null_mean": 0.49300523349436387,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    }
+   ],
+   "graded_omnibus": {
+    "n": 177,
+    "groups": {
+     "FRA-S01": 22,
+     "GBR": 63,
+     "PRT": 92
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.9947089947089948,
+    "null_mean": 0.3595863186732752,
+    "p": 0.001996007984031936
+   },
+   "glasgow_staining_sites": {
+    "n": 63,
+    "groups": {
+     "stain1": 9,
+     "stain2": 8,
+     "stain3": 7,
+     "stain4": 7,
+     "stain5": 8,
+     "stain6": 8,
+     "stain7": 8,
+     "stain8": 8
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.361359126984127,
+    "null_mean": 0.1044310515873016,
+    "p": 0.001996007984031936
+   },
+   "glasgow_protocols": {
+    "n": 63,
+    "groups": {
+     "muscle (hand staining protocol)": 16,
+     "neuro (hand staining protocol)": 16,
+     "paeds protocol": 14,
+     "routine H&E": 17
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.7318802521008404,
+    "null_mean": 0.2294658613445378,
+    "p": 0.001996007984031936
+   },
+   "imp_scanners": {
+    "n": 38,
+    "groups": {
+     "SS45015": 22,
+     "SS45110": 16
+    },
+    "statistic": "AUROC",
+    "stat": 0.9801136363636364,
+    "null_mean": 0.4771704545454545,
+    "p": 0.001996007984031936
+   },
+   "tcga_C5_vs_VS_cancer": {
+    "a": "TCGA-C5",
+    "b": "TCGA-VS",
+    "n": 116,
+    "groups": {
+     "TCGA-C5": 62,
+     "TCGA-VS": 54
+    },
+    "statistic": "AUROC",
+    "stat": 1.0,
+    "null_mean": 0.49734767025089605,
+    "p": 0.001996007984031936,
+    "mmd_p": 0.001996007984031936,
+    "p_bonf": 0.001996007984031936,
+    "mmd_p_bonf": 0.001996007984031936
+   }
+  },
+  "resnet50": {
+   "graded_pairs": [
+    {
+     "a": "FRA-S01",
+     "b": "GBR",
+     "n": 85,
+     "groups": {
+      "FRA-S01": 22,
+      "GBR": 63
+     },
+     "statistic": "AUROC",
+     "stat": 1.0,
+     "null_mean": 0.4834574314574314,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    },
+    {
+     "a": "FRA-S01",
+     "b": "PRT",
+     "n": 110,
+     "groups": {
+      "FRA-S01": 18,
+      "PRT": 92
+     },
+     "statistic": "AUROC",
+     "stat": 1.0,
+     "null_mean": 0.4805954106280193,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    },
+    {
+     "a": "GBR",
+     "b": "PRT",
+     "n": 146,
+     "groups": {
+      "GBR": 54,
+      "PRT": 92
+     },
+     "statistic": "AUROC",
+     "stat": 1.0,
+     "null_mean": 0.489341384863124,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    }
+   ],
+   "graded_omnibus": {
+    "n": 177,
+    "groups": {
+     "FRA-S01": 22,
+     "GBR": 63,
+     "PRT": 92
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.9848484848484849,
+    "null_mean": 0.3495318401405358,
+    "p": 0.001996007984031936
+   },
+   "glasgow_staining_sites": {
+    "n": 63,
+    "groups": {
+     "stain1": 9,
+     "stain2": 8,
+     "stain3": 7,
+     "stain4": 7,
+     "stain5": 8,
+     "stain6": 8,
+     "stain7": 8,
+     "stain8": 8
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.23660714285714285,
+    "null_mean": 0.10238492063492063,
+    "p": 0.003992015968063872
+   },
+   "glasgow_protocols": {
+    "n": 63,
+    "groups": {
+     "muscle (hand staining protocol)": 16,
+     "neuro (hand staining protocol)": 16,
+     "paeds protocol": 14,
+     "routine H&E": 17
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.5292804621848739,
+    "null_mean": 0.2334157037815126,
+    "p": 0.001996007984031936
+   },
+   "imp_scanners": {
+    "n": 38,
+    "groups": {
+     "SS45015": 22,
+     "SS45110": 16
+    },
+    "statistic": "AUROC",
+    "stat": 0.7613636363636364,
+    "null_mean": 0.4975,
+    "p": 0.011976047904191617
+   },
+   "tcga_C5_vs_VS_cancer": {
+    "a": "TCGA-C5",
+    "b": "TCGA-VS",
+    "n": 116,
+    "groups": {
+     "TCGA-C5": 62,
+     "TCGA-VS": 54
+    },
+    "statistic": "AUROC",
+    "stat": 0.985663082437276,
+    "null_mean": 0.4932258064516129,
+    "p": 0.001996007984031936,
+    "mmd_p": 0.001996007984031936,
+    "p_bonf": 0.001996007984031936,
+    "mmd_p_bonf": 0.001996007984031936
+   }
+  },
+  "colour": {
+   "graded_pairs": [
+    {
+     "a": "FRA-S01",
+     "b": "GBR",
+     "n": 85,
+     "groups": {
+      "FRA-S01": 22,
+      "GBR": 63
+     },
+     "statistic": "AUROC",
+     "stat": 1.0,
+     "null_mean": 0.4872799422799423,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    },
+    {
+     "a": "FRA-S01",
+     "b": "PRT",
+     "n": 110,
+     "groups": {
+      "FRA-S01": 18,
+      "PRT": 92
+     },
+     "statistic": "AUROC",
+     "stat": 0.9993961352657005,
+     "null_mean": 0.4700978260869565,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    },
+    {
+     "a": "GBR",
+     "b": "PRT",
+     "n": 146,
+     "groups": {
+      "GBR": 54,
+      "PRT": 92
+     },
+     "statistic": "AUROC",
+     "stat": 0.9985909822866345,
+     "null_mean": 0.4903228663446055,
+     "p": 0.001996007984031936,
+     "mmd_p": 0.001996007984031936,
+     "p_bonf": 0.005988023952095808,
+     "mmd_p_bonf": 0.005988023952095808
+    }
+   ],
+   "graded_omnibus": {
+    "n": 177,
+    "groups": {
+     "FRA-S01": 22,
+     "GBR": 63,
+     "PRT": 92
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.9644059644059645,
+    "null_mean": 0.34425489888533367,
+    "p": 0.001996007984031936
+   },
+   "glasgow_staining_sites": {
+    "n": 63,
+    "groups": {
+     "stain1": 9,
+     "stain2": 8,
+     "stain3": 7,
+     "stain4": 7,
+     "stain5": 8,
+     "stain6": 8,
+     "stain7": 8,
+     "stain8": 8
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.14781746031746032,
+    "null_mean": 0.11499206349206349,
+    "p": 0.23552894211576847
+   },
+   "glasgow_protocols": {
+    "n": 63,
+    "groups": {
+     "muscle (hand staining protocol)": 16,
+     "neuro (hand staining protocol)": 16,
+     "paeds protocol": 14,
+     "routine H&E": 17
+    },
+    "statistic": "balanced accuracy",
+    "stat": 0.5925682773109243,
+    "null_mean": 0.24069459033613447,
+    "p": 0.001996007984031936
+   },
+   "imp_scanners": {
+    "n": 38,
+    "groups": {
+     "SS45015": 22,
+     "SS45110": 16
+    },
+    "statistic": "AUROC",
+    "stat": 0.8892045454545454,
+    "null_mean": 0.47346590909090913,
+    "p": 0.001996007984031936
+   },
+   "tcga_C5_vs_VS_cancer": {
+    "a": "TCGA-C5",
+    "b": "TCGA-VS",
+    "n": 116,
+    "groups": {
+     "TCGA-C5": 62,
+     "TCGA-VS": 54
+    },
+    "statistic": "AUROC",
+    "stat": 0.9513142174432496,
+    "null_mean": 0.4932921146953405,
+    "p": 0.001996007984031936,
+    "mmd_p": 0.001996007984031936,
+    "p_bonf": 0.001996007984031936,
+    "mmd_p_bonf": 0.001996007984031936
+   }
+  }
+ },
+ "near_duplicates": {
+  "n_slides": 293,
+  "threshold_within_cohort_nn_q99": 0.9365581274032593,
+  "cross_cohort_pairs_above": 0,
+  "top_cross_cohort": [
+   {
+    "a": "cervix_443",
+    "b": "TCGA-C5-A1M8-01Z-00-DX1.E4AA52E6-AC3E-406E-A8FC-66EAD770AA59.svs",
+    "cos": 0.8038
+   },
+   {
+    "a": "cervix_458",
+    "b": "TCGA-C5-A1BK-01Z-00-DX1.B01FAC89-30CC-4CDB-9104-844DB4069EF8.svs",
+    "cos": 0.7928
+   },
+   {
+    "a": "IC-CX-02510-01",
+    "b": "TCGA-C5-A1BJ-01Z-00-DX1.178689C8-25A8-4BE9-B5CF-0D04CCD65CDF.svs",
+    "cos": 0.7891
+   },
+   {
+    "a": "cervix_443",
+    "b": "TCGA-C5-A2LV-01Z-00-DX1.B8C938D3-FCD8-43C9-8520-6645875FCD30.svs",
+    "cos": 0.7794
+   },
+   {
+    "a": "cervix_430",
+    "b": "TCGA-C5-A1BK-01Z-00-DX1.B01FAC89-30CC-4CDB-9104-844DB4069EF8.svs",
+    "cos": 0.7722
+   },
+   {
+    "a": "cervix_112",
+    "b": "TCGA-VS-A8QA-01Z-00-DX1.9102E5FD-BD2E-403F-8C36-BB9D7110FE18.svs",
+    "cos": 0.7702
+   },
+   {
+    "a": "cervix_016",
+    "b": "TCGA-C5-A1BK-01Z-00-DX1.B01FAC89-30CC-4CDB-9104-844DB4069EF8.svs",
+    "cos": 0.7689
+   },
+   {
+    "a": "S01_B0307.tif",
+    "b": "IC-CX-02510-01",
+    "cos": 0.7621
+   },
+   {
+    "a": "cervix_443",
+    "b": "TCGA-C5-A1BK-01Z-00-DX1.B01FAC89-30CC-4CDB-9104-844DB4069EF8.svs",
+    "cos": 0.7542
+   },
+   {
+    "a": "cervix_063",
+    "b": "TCGA-C5-A1BK-01Z-00-DX1.B01FAC89-30CC-4CDB-9104-844DB4069EF8.svs",
+    "cos": 0.7463
+   }
+  ],
+  "glasgow_same_case": {
+   "pairs": 0,
+   "median_cos": null,
+   "median_cos_other_cases": 0.2622709274291992
+  },
+  "encoder": "lunit_bt_rn50"
+ }
+}

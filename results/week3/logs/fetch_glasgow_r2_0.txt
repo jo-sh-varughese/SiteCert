@@ -1,0 +1,18 @@
+glasgow:* 22 of 2539 slides, ~4.1 GB to read
+OK IC-CX-02099-01 64 tiles 202.7s
+OK IC-CX-02033-01 64 tiles 643.4s
+OK IC-CX-02590-01 64 tiles 62.5s
+OK IC-CX-01812-01 64 tiles 543.2s
+OK IC-CX-01058-01 64 tiles 85.2s
+OK IC-CX-02510-01 64 tiles 96.3s
+OK IC-CX-01281-01 64 tiles 602.7s
+OK IC-CX-00555-01 64 tiles 1600.1s
+OK IC-CX-02732-01 64 tiles 436.1s
+OK IC-CX-01481-01 64 tiles 304.0s
+OK IC-CX-01420-01 64 tiles 281.2s
+OK IC-CX-01014-01 62 tiles 119.2s
+OK IC-CX-01154-01 64 tiles 294.4s
+OK IC-CX-00817-01 64 tiles 220.5s
+OK IC-CX-01615-01 64 tiles 131.7s
+OK IC-CX-01571-01 64 tiles 409.2s
+{'ok': 16, 'skipped': 6, 'failed': 0}

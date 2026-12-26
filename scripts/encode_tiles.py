@@ -1,6 +1,6 @@
 """Encode the tile cache (``data/tiles``) into slide feature files (resumable).
 
-    python scripts/encode_tiles.py --encoder lunit_bt_rn50 [--out data/features/week2_lunit_bt_rn50]
+    python scripts/encode_tiles.py --encoder lunit_bt_rn50 [--tag week3]  ->  data/features/week3_lunit_bt_rn50
 """
 from __future__ import annotations
 
@@ -21,9 +21,11 @@ def main() -> None:
     ap.add_argument("--encoder", default="lunit_bt_rn50", choices=ENCODERS)
     ap.add_argument("--tiles", default="data/tiles")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--tag", default="week3")
+    ap.add_argument("--threads", type=int, default=None)
     args = ap.parse_args()
-    out = args.out or f"data/features/week2_{args.encoder}"
-    encode_cache(args.tiles, out, Encoder(args.encoder))
+    out = args.out or f"data/features/{args.tag}_{args.encoder}"
+    encode_cache(args.tiles, out, Encoder(args.encoder, threads=args.threads))
 
 
 if __name__ == "__main__":

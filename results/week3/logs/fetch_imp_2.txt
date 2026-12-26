@@ -1,0 +1,32 @@
+imp:* 178 of 534 slides, ~2.7 GB to read
+OK cervix_021 64 tiles 166.9s
+OK cervix_471 64 tiles 83.8s
+OK cervix_259 64 tiles 245.7s
+OK cervix_336 64 tiles 268.9s
+OK cervix_394 64 tiles 322.6s
+OK cervix_122 64 tiles 265.4s
+OK cervix_249 64 tiles 351.4s
+OK cervix_254 64 tiles 262.7s
+OK cervix_346 64 tiles 143.7s
+FAILED cervix_041: ChunkedEncodingError: ('Connection broken: IncompleteRead(179913 bytes read, 82231 more expected)', IncompleteRead(179913 bytes read, 82231 more expected))
+OK cervix_035 64 tiles 96.4s
+OK cervix_563 64 tiles 108.0s
+OK cervix_536 64 tiles 150.1s
+OK cervix_205 64 tiles 120.3s
+OK cervix_452 64 tiles 132.9s
+OK cervix_521 64 tiles 110.4s
+OK cervix_529 64 tiles 142.0s
+OK cervix_445 64 tiles 142.7s
+OK cervix_047 64 tiles 114.2s
+OK cervix_164 64 tiles 126.8s
+OK cervix_587 64 tiles 147.4s
+OK cervix_236 64 tiles 128.7s
+OK cervix_028 64 tiles 74.4s
+OK cervix_546 64 tiles 110.6s
+FAILED cervix_506: OSError: range 2827223040-2827485183 failed after 5 attempts: https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_506.svs
+FAILED cervix_339: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_339.svs
+FAILED cervix_434: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_434.svs
+FAILED cervix_497: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_497.svs
+FAILED cervix_159: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_159.svs
+FAILED cervix_414: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_414.svs
+FAILED cervix_361: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_361.svs

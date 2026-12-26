@@ -1,0 +1,119 @@
+{
+ "description": "16 pilot tiles with the most pixels in a broad 70-260 deg hue window, labelled by eye as marker ink or not (tiles read from a 2x down-sampled montage, .cache/qc/pen_top.png). The thresholds were tuned on these tiles, so this is a training-set agreement, not a validation.",
+ "rule": "ink = (hue 70-200 deg, sat > 0.25) or (hue 200-235 deg, sat > 0.4), value > 0.15; tile flagged if ink fraction > 0.02 (worst clean tile 0.010, faintest inked tile 0.032)",
+ "agreement": "16/16",
+ "tiles": [
+  {
+   "rank": 1,
+   "source": "tcga_cesc",
+   "visual_ink": true,
+   "pen_fraction": 0.5796,
+   "flagged": true
+  },
+  {
+   "rank": 2,
+   "source": "tcga_cesc",
+   "visual_ink": true,
+   "pen_fraction": 0.5136,
+   "flagged": true
+  },
+  {
+   "rank": 3,
+   "source": "tcga_cesc",
+   "visual_ink": false,
+   "pen_fraction": 0.0103,
+   "flagged": false
+  },
+  {
+   "rank": 4,
+   "source": "imp",
+   "visual_ink": true,
+   "pen_fraction": 0.255,
+   "flagged": true
+  },
+  {
+   "rank": 5,
+   "source": "tcga_cesc",
+   "visual_ink": true,
+   "pen_fraction": 0.1365,
+   "flagged": true
+  },
+  {
+   "rank": 6,
+   "source": "tcga_cesc",
+   "visual_ink": false,
+   "pen_fraction": 0.0023,
+   "flagged": false
+  },
+  {
+   "rank": 7,
+   "source": "imp",
+   "visual_ink": true,
+   "pen_fraction": 0.1773,
+   "flagged": true
+  },
+  {
+   "rank": 8,
+   "source": "tcga_cesc",
+   "visual_ink": false,
+   "pen_fraction": 0.0026,
+   "flagged": false
+  },
+  {
+   "rank": 9,
+   "source": "imp",
+   "visual_ink": true,
+   "pen_fraction": 0.2093,
+   "flagged": true
+  },
+  {
+   "rank": 10,
+   "source": "imp",
+   "visual_ink": false,
+   "pen_fraction": 0.0,
+   "flagged": false
+  },
+  {
+   "rank": 11,
+   "source": "imp",
+   "visual_ink": false,
+   "pen_fraction": 0.0,
+   "flagged": false
+  },
+  {
+   "rank": 12,
+   "source": "imp",
+   "visual_ink": true,
+   "pen_fraction": 0.0782,
+   "flagged": true
+  },
+  {
+   "rank": 13,
+   "source": "imp",
+   "visual_ink": false,
+   "pen_fraction": 0.0,
+   "flagged": false
+  },
+  {
+   "rank": 14,
+   "source": "imp",
+   "visual_ink": true,
+   "pen_fraction": 0.0324,
+   "flagged": true
+  },
+  {
+   "rank": 15,
+   "source": "imp",
+   "visual_ink": false,
+   "pen_fraction": 0.0,
+   "flagged": false
+  },
+  {
+   "rank": 16,
+   "source": "imp",
+   "visual_ink": false,
+   "pen_fraction": 0.0,
+   "flagged": false
+  }
+ ]
+}

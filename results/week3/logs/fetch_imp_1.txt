@@ -1,0 +1,33 @@
+imp:* 178 of 534 slides, ~2.7 GB to read
+OK cervix_530 64 tiles 116.0s
+OK cervix_255 64 tiles 87.2s
+OK cervix_063 64 tiles 119.6s
+OK cervix_058 64 tiles 281.4s
+OK cervix_212 64 tiles 424.3s
+OK cervix_381 64 tiles 261.3s
+OK cervix_491 64 tiles 296.8s
+OK cervix_153 64 tiles 314.7s
+OK cervix_423 64 tiles 116.2s
+OK cervix_298 64 tiles 133.2s
+OK cervix_465 64 tiles 111.4s
+OK cervix_179 64 tiles 132.6s
+OK cervix_020 64 tiles 115.0s
+OK cervix_382 64 tiles 202.8s
+OK cervix_349 64 tiles 130.8s
+OK cervix_531 64 tiles 137.5s
+OK cervix_316 64 tiles 122.4s
+OK cervix_484 64 tiles 136.8s
+OK cervix_383 64 tiles 106.3s
+OK cervix_016 64 tiles 114.6s
+OK cervix_512 64 tiles 122.9s
+OK cervix_106 64 tiles 100.8s
+OK cervix_322 64 tiles 116.0s
+OK cervix_070 64 tiles 117.0s
+FAILED cervix_551: TiffFileError: corrupted tag list @1613344004
+FAILED cervix_011: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_011.svs
+FAILED cervix_297: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_297.svs
+FAILED cervix_331: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_331.svs
+FAILED cervix_444: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_444.svs
+FAILED cervix_590: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_590.svs
+FAILED cervix_453: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_453.svs
+FAILED cervix_302: OSError: cannot size remote file https://open-datasets.inesctec.pt/6a4HTs0Y/slides/cervix_302.svs

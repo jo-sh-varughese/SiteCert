@@ -1,0 +1,4 @@
+slide_id,site,label,n_tiles,n_keep,n_blank,n_pen,n_blur,reasons
+S01_B0337.tif,FRA-S01,normal,64,50,8,0,6,stored field 101 um < 112 um; re-fetch needed
+S01_B0260.tif,FRA-S01,LSIL,64,19,39,0,6,kept 19 < 32 tiles
+IC-CX-01014-01,GBR,LSIL,62,62,0,0,0,tissue_blocks 62 < K=64

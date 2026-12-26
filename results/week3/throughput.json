@@ -1,0 +1,52 @@
+{
+ "note": "slides fetched in Week 3 (pilot excluded); network bytes = bytes read for tile-range sources, file size for whole-file sources; partial downloads lost when jobs were stopped are not counted (about 1.5 GB)",
+ "per_source": {
+  "imp": {
+   "slides": 71,
+   "access": "tile range reads",
+   "median_s": 130,
+   "iqr_s": [
+    115,
+    159
+   ],
+   "median_MB": 5.0,
+   "total_GB": 0.36
+  },
+  "tcga_cesc": {
+   "slides": 109,
+   "access": "tile range reads",
+   "median_s": 136,
+   "iqr_s": [
+    96,
+    221
+   ],
+   "median_MB": 3.9,
+   "total_GB": 0.36
+  },
+  "glasgow": {
+   "slides": 56,
+   "access": "whole file to a temporary file",
+   "median_s": 254,
+   "iqr_s": [
+    163,
+    415
+   ],
+   "median_MB": 129.8,
+   "total_GB": 17.39
+  },
+  "tissuenet": {
+   "slides": 23,
+   "access": "whole file to a temporary file",
+   "median_s": 79,
+   "iqr_s": [
+    45,
+    267
+   ],
+   "median_MB": 534.0,
+   "total_GB": 18.93
+  }
+ },
+ "total_GB": 37.03,
+ "new_slides": 259,
+ "cached_slides": 296
+}

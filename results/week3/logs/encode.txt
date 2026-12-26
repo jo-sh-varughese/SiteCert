@@ -1,0 +1,26 @@
+encoded 82 slides with lunit_bt_rn50 -> data\features\week3_lunit_bt_rn50 (0.0691 s/tile)
+encoded 191 slides with resnet50 -> data\features\week3_resnet50 (0.0910 s/tile)
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|2         | 4/198 [00:00<00:09, 20.90it/s]Loading weights:   4%|3         | 7/198 [00:00<00:08, 22.45it/s]Loading weights:   5%|5         | 10/198 [00:00<00:17, 11.05it/s]Loading weights:   6%|6         | 12/198 [00:01<00:22,  8.34it/s]Loading weights:   7%|7         | 14/198 [00:01<00:22,  8.05it/s]Loading weights: 100%|##########| 198/198 [00:01<00:00, 137.72it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: owkin/phikon
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+encoded 219 slides with phikon -> data\features\week3_phikon (0.3814 s/tile)
+ENCODE_DONE
+encoded 115 slides with lunit_bt_rn50 -> data\features\week3_lunit_bt_rn50 (0.0507 s/tile)
+encoded 103 slides with resnet50 -> data\features\week3_resnet50 (0.0681 s/tile)
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   1%|1         | 2/198 [00:00<00:14, 13.62it/s]Loading weights:   3%|2         | 5/198 [00:00<00:15, 12.84it/s]Loading weights:   4%|3         | 7/198 [00:00<00:15, 12.19it/s]Loading weights:   5%|5         | 10/198 [00:00<00:11, 15.93it/s]Loading weights:   6%|6         | 12/198 [00:00<00:13, 13.45it/s]Loading weights:  11%|#1        | 22/198 [00:01<00:07, 22.70it/s]Loading weights:  13%|#2        | 25/198 [00:01<00:07, 22.51it/s]Loading weights: 100%|##########| 198/198 [00:01<00:00, 148.79it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: owkin/phikon
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+encoded 75 slides with phikon -> data\features\week3_phikon (0.3082 s/tile)
+ENCODE_DONE

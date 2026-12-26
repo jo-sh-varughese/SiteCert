@@ -1,0 +1,334 @@
+{
+ "spec": {
+  "k": 64,
+  "max_pen": 0.02,
+  "min_keep": 32,
+  "min_lapvar": 30.0,
+  "min_tissue": 0.25
+ },
+ "sites": {
+  "FRA-S01": {
+   "slides": 24,
+   "excluded": 1,
+   "fov_excluded": 1,
+   "tiles": 1536,
+   "blank_rate": 0.1426,
+   "pen_rate": 0.0,
+   "blur_rate": 0.0488,
+   "keep_rate": 0.8086,
+   "median_lapvar": 385.0
+  },
+  "GBR": {
+   "slides": 64,
+   "excluded": 1,
+   "fov_excluded": 0,
+   "tiles": 4094,
+   "blank_rate": 0.0139,
+   "pen_rate": 0.0005,
+   "blur_rate": 0.0115,
+   "keep_rate": 0.9741,
+   "median_lapvar": 315.2
+  },
+  "PRT": {
+   "slides": 92,
+   "excluded": 0,
+   "fov_excluded": 0,
+   "tiles": 5888,
+   "blank_rate": 0.0012,
+   "pen_rate": 0.0019,
+   "blur_rate": 0.0037,
+   "keep_rate": 0.9932,
+   "median_lapvar": 348.5
+  },
+  "TCGA-C5": {
+   "slides": 62,
+   "excluded": 0,
+   "fov_excluded": 0,
+   "tiles": 3968,
+   "blank_rate": 0.0025,
+   "pen_rate": 0.002,
+   "blur_rate": 0.0083,
+   "keep_rate": 0.9892,
+   "median_lapvar": 717.6
+  },
+  "TCGA-VS": {
+   "slides": 54,
+   "excluded": 0,
+   "fov_excluded": 0,
+   "tiles": 3456,
+   "blank_rate": 0.0026,
+   "pen_rate": 0.1325,
+   "blur_rate": 0.0006,
+   "keep_rate": 0.8649,
+   "median_lapvar": 727.2
+  }
+ },
+ "heldout_montages": {
+  "pen": [
+   {
+    "slide_id": "cervix_341",
+    "site": "PRT",
+    "tile": 49
+   },
+   {
+    "slide_id": "TCGA-VS-A9U6-01Z-00-DX1.8F1DA05E-6EDD-4B5E-B4A0-2A307A89E66F.svs",
+    "site": "TCGA-VS",
+    "tile": 2
+   },
+   {
+    "slide_id": "TCGA-VS-A9U6-01Z-00-DX1.8F1DA05E-6EDD-4B5E-B4A0-2A307A89E66F.svs",
+    "site": "TCGA-VS",
+    "tile": 4
+   },
+   {
+    "slide_id": "TCGA-C5-A2M1-01Z-00-DX1.E03FE8EC-002B-4673-ACC5-A32F1CA94A98.svs",
+    "site": "TCGA-C5",
+    "tile": 60
+   },
+   {
+    "slide_id": "cervix_249",
+    "site": "PRT",
+    "tile": 3
+   }
+  ],
+  "blur": [
+   {
+    "slide_id": "S01_B0050.tif",
+    "site": "FRA-S01",
+    "tile": 12
+   },
+   {
+    "slide_id": "cervix_149",
+    "site": "PRT",
+    "tile": 20
+   },
+   {
+    "slide_id": "cervix_341",
+    "site": "PRT",
+    "tile": 33
+   },
+   {
+    "slide_id": "cervix_341",
+    "site": "PRT",
+    "tile": 35
+   },
+   {
+    "slide_id": "S01_B0260.tif",
+    "site": "FRA-S01",
+    "tile": 6
+   },
+   {
+    "slide_id": "S01_B0260.tif",
+    "site": "FRA-S01",
+    "tile": 8
+   },
+   {
+    "slide_id": "S01_B0335.tif",
+    "site": "FRA-S01",
+    "tile": 60
+   },
+   {
+    "slide_id": "S01_B0335.tif",
+    "site": "FRA-S01",
+    "tile": 61
+   },
+   {
+    "slide_id": "cervix_255",
+    "site": "PRT",
+    "tile": 63
+   },
+   {
+    "slide_id": "TCGA-C5-A2M1-01Z-00-DX1.E03FE8EC-002B-4673-ACC5-A32F1CA94A98.svs",
+    "site": "TCGA-C5",
+    "tile": 60
+   },
+   {
+    "slide_id": "cervix_423",
+    "site": "PRT",
+    "tile": 31
+   },
+   {
+    "slide_id": "cervix_423",
+    "site": "PRT",
+    "tile": 37
+   },
+   {
+    "slide_id": "S01_B0356.tif",
+    "site": "FRA-S01",
+    "tile": 0
+   },
+   {
+    "slide_id": "S01_B0356.tif",
+    "site": "FRA-S01",
+    "tile": 1
+   },
+   {
+    "slide_id": "S01_B0304.tif",
+    "site": "FRA-S01",
+    "tile": 11
+   },
+   {
+    "slide_id": "S01_B0304.tif",
+    "site": "FRA-S01",
+    "tile": 37
+   },
+   {
+    "slide_id": "cervix_212",
+    "site": "PRT",
+    "tile": 0
+   },
+   {
+    "slide_id": "S01_B0064.tif",
+    "site": "FRA-S01",
+    "tile": 1
+   },
+   {
+    "slide_id": "S01_B0064.tif",
+    "site": "FRA-S01",
+    "tile": 25
+   },
+   {
+    "slide_id": "S01_B0290.tif",
+    "site": "FRA-S01",
+    "tile": 3
+   },
+   {
+    "slide_id": "cervix_336",
+    "site": "PRT",
+    "tile": 51
+   },
+   {
+    "slide_id": "cervix_336",
+    "site": "PRT",
+    "tile": 60
+   }
+  ],
+  "blank": [
+   {
+    "slide_id": "S01_C0153.tif",
+    "site": "FRA-S01",
+    "tile": 0
+   },
+   {
+    "slide_id": "S01_C0153.tif",
+    "site": "FRA-S01",
+    "tile": 1
+   },
+   {
+    "slide_id": "S01_B0050.tif",
+    "site": "FRA-S01",
+    "tile": 0
+   },
+   {
+    "slide_id": "S01_B0050.tif",
+    "site": "FRA-S01",
+    "tile": 9
+   },
+   {
+    "slide_id": "IC-CX-02965-01",
+    "site": "GBR",
+    "tile": 17
+   },
+   {
+    "slide_id": "IC-CX-02965-01",
+    "site": "GBR",
+    "tile": 32
+   },
+   {
+    "slide_id": "S01_B0106.tif",
+    "site": "FRA-S01",
+    "tile": 8
+   },
+   {
+    "slide_id": "S01_B0106.tif",
+    "site": "FRA-S01",
+    "tile": 10
+   },
+   {
+    "slide_id": "cervix_254",
+    "site": "PRT",
+    "tile": 61
+   },
+   {
+    "slide_id": "S01_B0026.tif",
+    "site": "FRA-S01",
+    "tile": 1
+   },
+   {
+    "slide_id": "S01_B0026.tif",
+    "site": "FRA-S01",
+    "tile": 3
+   },
+   {
+    "slide_id": "S01_B0260.tif",
+    "site": "FRA-S01",
+    "tile": 0
+   },
+   {
+    "slide_id": "S01_B0260.tif",
+    "site": "FRA-S01",
+    "tile": 1
+   },
+   {
+    "slide_id": "S01_B0335.tif",
+    "site": "FRA-S01",
+    "tile": 30
+   },
+   {
+    "slide_id": "S01_B0335.tif",
+    "site": "FRA-S01",
+    "tile": 37
+   },
+   {
+    "slide_id": "IC-CX-01867-01",
+    "site": "GBR",
+    "tile": 21
+   },
+   {
+    "slide_id": "IC-CX-01867-01",
+    "site": "GBR",
+    "tile": 36
+   },
+   {
+    "slide_id": "S01_C0143.tif",
+    "site": "FRA-S01",
+    "tile": 2
+   },
+   {
+    "slide_id": "S01_C0143.tif",
+    "site": "FRA-S01",
+    "tile": 24
+   },
+   {
+    "slide_id": "S01_B0356.tif",
+    "site": "FRA-S01",
+    "tile": 7
+   },
+   {
+    "slide_id": "S01_B0356.tif",
+    "site": "FRA-S01",
+    "tile": 16
+   },
+   {
+    "slide_id": "S01_B0304.tif",
+    "site": "FRA-S01",
+    "tile": 0
+   },
+   {
+    "slide_id": "S01_B0304.tif",
+    "site": "FRA-S01",
+    "tile": 4
+   },
+   {
+    "slide_id": "cervix_471",
+    "site": "PRT",
+    "tile": 48
+   }
+  ]
+ },
+ "heldout_check": {
+  "pen": "5/5 flagged tiles show marker ink (green specks or a solid blue ink field); judged by eye on 22 Dec 2026",
+  "blank": "24/24 flagged tiles are mostly background; 7 of them hold a sliver of tissue at the edge (under the 25% rule), so their exclusion is conservative",
+  "blur": "12/18 flagged tiles are clear artefacts (8 out of focus, 4 glass gradients or ink fields); 6 are pale low-texture material whose focus cannot be judged by eye (possible false positives)"
+ }
+}

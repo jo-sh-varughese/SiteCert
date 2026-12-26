@@ -147,7 +147,39 @@
         "Temperature, BCTS, Dirichlet and isotonic recalibration in-domain",
         "Bootstrap confidence intervals for all metrics"
       ],
-      "notes": "Public holiday: Fri 01 Jan 2027"
+      "notes": "Public holiday: Fri 01 Jan 2027",
+      "daily_plan": [
+        {
+          "day": "Mon",
+          "date": "2026-12-28",
+          "task": "Fix the source cohort against the data allowance: extend Glasgow along the nested stratified pick from 64 to 160 slides (about 26 GB more) or, if the allowance does not permit, use IMP as the source (tile reads, no cancer class); resume the IMP fetch and header reader once the server answers and retry cervix_041; QC and encode the new slides; patient-level 60/20/20 splits of the source cohort."
+        },
+        {
+          "day": "Tue",
+          "date": "2026-12-29",
+          "task": "Source classifier: frozen slide embeddings (mean of QC-kept tiles) with a multinomial logistic head on the training split, Lunit BT ResNet-50 primary with Phikon and ImageNet ResNet-50 as comparators; held-out balanced accuracy, macro-AUROC and TissueNet cost score with patient-level bootstrap confidence intervals."
+        },
+        {
+          "day": "Wed",
+          "date": "2026-12-30",
+          "task": "In-domain recalibration on the calibration split: temperature, BCTS, Dirichlet and isotonic; ECE, betting ECE upper bound, Brier and NLL on the test split, each with 2,000-resample patient-level bootstrap confidence intervals."
+        },
+        {
+          "day": "Thu",
+          "date": "2026-12-31",
+          "task": "Apply the source model to the other cervical sites (first look at cross-site calibration for Week 5); BBSD and the prevalence-residual test on real slides; histological subtype from GDC clinical data to hold subtype fixed in Barretos vs Wisconsin; check whether the per-site resampling path contributes to the cross-cohort signal."
+        },
+        {
+          "day": "Fri",
+          "date": "2027-01-01",
+          "task": "Public holiday (New Year)."
+        },
+        {
+          "day": "Sat",
+          "date": "2027-01-02",
+          "task": "Diary wrap-up; Week 4 update to Prof. Rajanikant G. K. with source-model and calibration baselines; publish the Week 5 plan (cross-site evaluation matrix, H1)."
+        }
+      ]
     },
     {
       "week": 5,

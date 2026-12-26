@@ -1,0 +1,23 @@
+tissuenet:S01 20 of 243 slides, ~17.2 GB to read
+OK S01_B0356.tif 64 tiles 79.1s
+OK S01_B0325.tif 64 tiles 39.0s
+OK S01_C0143.tif 64 tiles 293.8s
+OK S01_B0106.tif 64 tiles 88.1s
+OK S01_B0009.tif 64 tiles 46.3s
+OK S01_B0335.tif 64 tiles 456.4s
+OK S01_B0026.tif 64 tiles 44.7s
+OK S01_B0260.tif 64 tiles 52.1s
+OK S01_B0050.tif 64 tiles 44.2s
+OK S01_B0064.tif 64 tiles 137.3s
+OK S01_C0153.tif 64 tiles 240.2s
+OK S01_B0290.tif 64 tiles 103.3s
+OK S01_B0304.tif 64 tiles 434.5s
+OK S01_C0155.tif 64 tiles 646.1s
+OK S01_B0310.tif 64 tiles 44.1s
+OK S01_C0146.tif 64 tiles 294.5s
+OK S01_B0346.tif 64 tiles 49.8s
+OK S01_B0320.tif 64 tiles 57.5s
+OK S01_B0312.tif 64 tiles 77.5s
+{'ok': 19, 'skipped': 1, 'failed': 0}
+tissuenet:* 3 of 759 slides, ~4.1 GB to read
+{'ok': 0, 'skipped': 3, 'failed': 0}

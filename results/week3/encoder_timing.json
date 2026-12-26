@@ -1,0 +1,32 @@
+{
+ "tiles": 512,
+ "slides": [
+  "IC-CX-00018-01",
+  "IC-CX-00042-01",
+  "S01_B0009.tif",
+  "S01_B0026.tif",
+  "TCGA-C5-A0TN-01Z-00-DX1.D5AB52B6-AD7D-494F-B1AC-E3A72EAD9F51.svs",
+  "TCGA-C5-A1BE-01Z-00-DX1.C6EB1805-CF3F-4ECC-8014-ED0AB4AF7911.svs",
+  "cervix_007",
+  "cervix_009"
+ ],
+ "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+ "logical_cpus": 16,
+ "encoders": {
+  "lunit_bt_rn50": {
+   "s_per_tile": 0.0447,
+   "dim": 2048,
+   "s_per_slide_k64": 2.86
+  },
+  "phikon": {
+   "s_per_tile": 0.1768,
+   "dim": 768,
+   "s_per_slide_k64": 11.31
+  },
+  "resnet50": {
+   "s_per_tile": 0.0468,
+   "dim": 2048,
+   "s_per_slide_k64": 3.0
+  }
+ }
+}

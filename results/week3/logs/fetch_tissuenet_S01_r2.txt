@@ -1,0 +1,6 @@
+tissuenet:S01 24 of 243 slides, ~19.4 GB to read
+OK S01_B0343.tif 64 tiles 26.9s
+OK S01_B0307.tif 64 tiles 112.3s
+OK S01_C0158.tif 64 tiles 351.2s
+OK S01_B0354.tif 64 tiles 34.2s
+{'ok': 4, 'skipped': 20, 'failed': 0}

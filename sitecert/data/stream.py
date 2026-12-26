@@ -109,9 +109,10 @@ def _get_range(session, url: str, start: int, end: int, tries: int = 5) -> bytes
     for attempt in range(tries):
         try:
             r = session.get(url, headers={"Range": f"bytes={start}-{end}"}, timeout=60)
-            if r.status_code in (200, 206):
+            if r.status_code in (200, 206) and len(r.content) >= end - start + 1:
                 return r.content[: end - start + 1]
-        except (requests.ConnectionError, requests.Timeout):
+        except (requests.ConnectionError, requests.Timeout,
+                requests.exceptions.ChunkedEncodingError):   # a body cut short mid-transfer
             pass
         time.sleep(min(2 ** attempt, 20))
     raise IOError(f"range {start}-{end} failed after {tries} attempts: {url}")
@@ -603,7 +604,7 @@ def encode_cache(tile_dir: str | Path, out_dir: str | Path, encoder: Encoder,
     tile_dir, out_dir = Path(tile_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     recs = [json.loads(l) for l in (tile_dir / "index.jsonl").read_text().splitlines() if l.strip()]
-    n = 0
+    n, n_tiles, busy = 0, 0, 0.0
     for r in recs:
         dst = out_dir / f"{r['slide_id']}.npy"
         if dst.exists():
@@ -611,10 +612,20 @@ def encode_cache(tile_dir: str | Path, out_dir: str | Path, encoder: Encoder,
         tiles = np.load(tile_dir / r["source"] / f"{r['slide_id']}.npy")
         if transform is not None:
             tiles = transform(tiles, _stable_hash(r["slide_id"]))
-        np.save(dst, encoder(tiles))
-        n += 1
+        t0 = time.perf_counter()
+        emb = encoder(tiles)
+        busy += time.perf_counter() - t0
+        np.save(dst, emb)
+        n, n_tiles = n + 1, n_tiles + len(tiles)
     (out_dir / "index.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
-    (out_dir / "encoder.json").write_text(json.dumps({"encoder": encoder.name,
-                                                      "transform": getattr(transform, "__name__", None)}))
-    log(f"encoded {n} slides with {encoder.name} -> {out_dir}")
+    meta_path = out_dir / "encoder.json"
+    timing = json.loads(meta_path.read_text()).get("timing", []) if meta_path.exists() else []
+    if n:   # one entry per run, so resumed runs keep the earlier timings
+        timing.append({"slides": n, "tiles": n_tiles, "seconds": round(busy, 1),
+                       "s_per_tile": round(busy / n_tiles, 4)})
+    meta_path.write_text(json.dumps({"encoder": encoder.name,
+                                     "transform": getattr(transform, "__name__", None),
+                                     "timing": timing}, indent=1))
+    log(f"encoded {n} slides with {encoder.name} -> {out_dir}"
+        + (f" ({busy / n_tiles:.4f} s/tile)" if n else ""))
     return n

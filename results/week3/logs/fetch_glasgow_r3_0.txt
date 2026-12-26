@@ -1,0 +1,6 @@
+glasgow:* 0 of 2539 slides, ~0.0 GB to read
+{'ok': 0, 'skipped': 0, 'failed': 0}
+glasgow:* 1 of 2539 slides, ~2.3 GB to read
+iSyntax: decompressed size mismatch (size=38698): expected 49158 observed 48715
+OK IC-CX-01982-01 64 tiles 4405.6s
+{'ok': 1, 'skipped': 0, 'failed': 0}

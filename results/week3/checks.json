@@ -1,0 +1,152 @@
+{
+ "within_site_null": {
+  "site": "PRT",
+  "encoder": "lunit_bt_rn50",
+  "n": 92,
+  "splits": 40,
+  "n_perm": 200,
+  "rejection_rate_0.05": 0.05,
+  "p_values": [
+   0.8259,
+   0.7562,
+   0.801,
+   0.194,
+   0.5025,
+   0.2289,
+   0.4826,
+   0.9005,
+   0.2687,
+   0.2488,
+   0.4279,
+   0.9353,
+   0.5323,
+   0.592,
+   0.6617,
+   0.01,
+   0.8458,
+   0.796,
+   0.3134,
+   0.3881,
+   0.1343,
+   0.6866,
+   0.8607,
+   0.0498,
+   0.2289,
+   0.6318,
+   0.5174,
+   0.6269,
+   0.602,
+   0.8109,
+   0.403,
+   0.0896,
+   0.6169,
+   0.1791,
+   0.6219,
+   0.7214,
+   0.8706,
+   0.9552,
+   0.1493,
+   0.2587
+  ]
+ },
+ "glasgow_colour": [
+  {
+   "protocol": "muscle (hand staining protocol)",
+   "staining_site": "stain7",
+   "slides": 8,
+   "H_od": 0.0167,
+   "E_od": 0.0182,
+   "residual_od": 0.0132,
+   "brightness": 188.292
+  },
+  {
+   "protocol": "muscle (hand staining protocol)",
+   "staining_site": "stain8",
+   "slides": 8,
+   "H_od": 0.017,
+   "E_od": 0.0168,
+   "residual_od": 0.0129,
+   "brightness": 189.3096
+  },
+  {
+   "protocol": "neuro (hand staining protocol)",
+   "staining_site": "stain5",
+   "slides": 8,
+   "H_od": 0.0142,
+   "E_od": 0.0196,
+   "residual_od": 0.0139,
+   "brightness": 190.0617
+  },
+  {
+   "protocol": "neuro (hand staining protocol)",
+   "staining_site": "stain6",
+   "slides": 8,
+   "H_od": 0.0141,
+   "E_od": 0.0198,
+   "residual_od": 0.0136,
+   "brightness": 190.9549
+  },
+  {
+   "protocol": "paeds protocol",
+   "staining_site": "stain3",
+   "slides": 7,
+   "H_od": 0.0052,
+   "E_od": 0.03,
+   "residual_od": 0.0168,
+   "brightness": 192.4666
+  },
+  {
+   "protocol": "paeds protocol",
+   "staining_site": "stain4",
+   "slides": 7,
+   "H_od": 0.0056,
+   "E_od": 0.0272,
+   "residual_od": 0.0172,
+   "brightness": 194.1602
+  },
+  {
+   "protocol": "routine H&E",
+   "staining_site": "stain1",
+   "slides": 9,
+   "H_od": 0.0098,
+   "E_od": 0.0282,
+   "residual_od": 0.0157,
+   "brightness": 188.3376
+  },
+  {
+   "protocol": "routine H&E",
+   "staining_site": "stain2",
+   "slides": 8,
+   "H_od": 0.0078,
+   "E_od": 0.0313,
+   "residual_od": 0.017,
+   "brightness": 186.8532
+  }
+ ],
+ "imp_scanner_dates": {
+  "SS45010": {
+   "slides": 4,
+   "first": "2022-02-05",
+   "last": "2022-03-26",
+   "median": "2022-03-26"
+  },
+  "SS45015": {
+   "slides": 22,
+   "first": "2020-11-13",
+   "last": "2022-04-05",
+   "median": "2022-03-12"
+  },
+  "SS45108": {
+   "slides": 7,
+   "first": "2022-04-29",
+   "last": "2022-06-23",
+   "median": "2022-05-10"
+  },
+  "SS45110": {
+   "slides": 16,
+   "first": "2022-05-04",
+   "last": "2022-06-27",
+   "median": "2022-05-24"
+  }
+ }
+}

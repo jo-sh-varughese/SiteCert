@@ -119,3 +119,24 @@ def test_physical_crop_gives_112_um_at_any_effective_resolution():
     out = physical_crop(tiles, 0.525)
     assert out.shape == (1, 224, 224, 3) and out.min() > 200  # only the 112 um field remains
     assert physical_crop(tiles, 0.5).shape == (1, 224, 224, 3)
+
+
+def test_range_read_retries_truncated_and_chunked_bodies(monkeypatch):
+    import requests
+
+    from sitecert.data import stream
+    monkeypatch.setattr(stream.time, "sleep", lambda s: None)
+    calls = []
+
+    class Resp:
+        def __init__(self, body):
+            self.status_code, self.content = 206, body
+
+    class Session:
+        def get(self, url, headers, timeout):
+            calls.append(1)
+            if len(calls) == 1:
+                raise requests.exceptions.ChunkedEncodingError("Connection broken: IncompleteRead")
+            return Resp(b"abc" if len(calls) == 2 else b"abcdefghij")
+    assert stream._get_range(Session(), "u", 0, 9) == b"abcdefghij"
+    assert len(calls) == 3          # chunked error, then a short body, then the full range

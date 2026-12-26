@@ -1,0 +1,14 @@
+glasgow:* 32 of 2539 slides, ~5.8 GB to read
+OK IC-CX-02965-01 64 tiles 234.1s
+OK IC-CX-00336-01 64 tiles 153.9s
+OK IC-CX-01475-01 64 tiles 294.7s
+OK IC-CX-03007-01 64 tiles 254.8s
+OK IC-CX-00192-01 64 tiles 867.5s
+OK IC-CX-01548-01 64 tiles 292.0s
+OK IC-CX-00269-01 64 tiles 148.7s
+FAILED IC-CX-00354-01: OSError: download stalled at 243269632 bytes after 6 attempts: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/168/S-BIAD1168/Files/Cervical%20Images/IC-CX-00354-01.isyntax
+FAILED IC-CX-02590-01: OSError: download stalled at 0 bytes after 6 attempts: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/168/S-BIAD1168/Files/Cervical%20Images/IC-CX-02590-01.isyntax
+FAILED IC-CX-02770-01: OSError: download stalled at 0 bytes after 6 attempts: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/168/S-BIAD1168/Files/Cervical%20Images/IC-CX-02770-01.isyntax
+FAILED IC-CX-02968-01: OSError: download stalled at 0 bytes after 6 attempts: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/168/S-BIAD1168/Files/Cervical%20Images/IC-CX-02968-01.isyntax
+FAILED IC-CX-01058-01: OSError: download stalled at 0 bytes after 6 attempts: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/168/S-BIAD1168/Files/Cervical%20Images/IC-CX-01058-01.isyntax
+FAILED IC-CX-00849-01: OSError: download stalled at 0 bytes after 6 attempts: https://ftp.ebi.ac.uk/biostudies/fire/S-BIAD/168/S-BIAD1168/Files/Cervical%20Images/IC-CX-00849-01.isyntax

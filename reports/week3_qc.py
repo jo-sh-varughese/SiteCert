@@ -1,0 +1,131 @@
+"""Week 3 (Tue): slide and tile quality control on the tile cache, with an exclusion log.
+
+    python reports/week3_qc.py
+    ->  data/tiles/qc.jsonl (per-slide kept tiles), results/week3/qc_exclusions.csv,
+        results/week3/qc_summary.json and .md, and montages of flagged tiles for a visual check
+        (.cache/qc/heldout_<flag>.png; the pilot tiles used to tune the ink rule are left out)
+
+Rates are reported per site, because a QC rule that removes more tiles at one site than another
+is itself a source of apparent site difference.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from reports.real_drift_audit import site_key  # noqa: E402
+from sitecert.data.qc import QCSpec, run, tile_qc  # noqa: E402
+
+TILES = ROOT / "data" / "tiles"
+OUT = ROOT / "results" / "week3"
+
+
+def montage(tiles: list[np.ndarray], path: Path, cols: int = 8) -> None:
+    from PIL import Image, ImageDraw
+    if not tiles:
+        return
+    rows = -(-len(tiles) // cols)
+    m = Image.new("RGB", (cols * 224, rows * 224), "white")
+    d = ImageDraw.Draw(m)
+    for i, t in enumerate(tiles):
+        r, c = divmod(i, cols)
+        m.paste(Image.fromarray(t[..., :3]), (c * 224, r * 224))
+        d.rectangle([c * 224, r * 224, c * 224 + 26, r * 224 + 16], fill="white")
+        d.text((c * 224 + 3, r * 224 + 2), str(i + 1), fill="black")
+    m.save(path)
+
+
+def main() -> None:
+    spec = QCSpec()
+    rows = run(TILES, spec)
+    fov = json.loads((TILES / "fov.json").read_text()) if (TILES / "fov.json").exists() else {}
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / "qc_exclusions.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["slide_id", "site", "label", "n_tiles", "n_keep", "n_blank", "n_pen", "n_blur", "reasons"])
+        for r in rows:
+            reasons = list(r["reasons"])
+            if fov.get(r["slide_id"], {}).get("action") == "exclude":
+                reasons.append(fov[r["slide_id"]]["reason"])
+            if reasons:
+                w.writerow([r["slide_id"], site_key(r), r["label"], r["n_tiles"], r["n_keep"],
+                            r["n_blank"], r["n_pen"], r["n_blur"], "; ".join(reasons)])
+    by = defaultdict(list)
+    for r in rows:
+        by[site_key(r)].append(r)
+    summary = {"spec": json.loads(rows[0]["spec"]) if rows else {}, "sites": {}}
+    for s, rs in sorted(by.items()):
+        tiles = sum(r["n_tiles"] for r in rs)
+        summary["sites"][s] = {
+            "slides": len(rs), "excluded": sum(r["excluded"] for r in rs),
+            "fov_excluded": sum(fov.get(r["slide_id"], {}).get("action") == "exclude" for r in rs),
+            "tiles": tiles,
+            **{f"{k}_rate": round(sum(r[f"n_{k}"] for r in rs) / max(tiles, 1), 4)
+               for k in ("blank", "pen", "blur", "keep")},
+            "median_lapvar": round(float(np.median([r["median_lapvar"] for r in rs])), 1)}
+    prev = OUT / "qc_summary.json"
+    prev = json.loads(prev.read_text()) if prev.exists() else {}
+    if "heldout_check" in prev:     # verdicts were entered by hand for this exact set of tiles
+        summary["heldout_montages"] = prev["heldout_montages"]
+        summary["heldout_check"] = prev["heldout_check"]
+        return _write(summary, rows)
+    # held-out visual check: flagged tiles from slides not used to tune the ink rule
+    pilot = set(fov)
+    rng = np.random.default_rng(0)
+    pick = {"pen": [], "blur": [], "blank": []}
+    for r in [rows[i] for i in rng.permutation(len(rows))]:
+        if r["slide_id"] in pilot or all(len(v) >= 24 for v in pick.values()):
+            continue
+        if r["n_pen"] + r["n_blur"] + r["n_blank"] == 0:
+            continue
+        t = np.load(TILES / r["source"] / f"{r['slide_id']}.npy")
+        q = tile_qc(t, spec)
+        for flag, key in (("pen", "inked"), ("blur", "blur"), ("blank", "blank")):
+            for i in np.flatnonzero(q[key])[:2]:
+                if len(pick[flag]) < 24:
+                    pick[flag].append((r["slide_id"], site_key(r), int(i), t[i]))
+    (ROOT / ".cache" / "qc").mkdir(parents=True, exist_ok=True)
+    summary["heldout_montages"] = {}
+    for flag, items in pick.items():
+        montage([x[3] for x in items], ROOT / ".cache" / "qc" / f"heldout_{flag}.png")
+        summary["heldout_montages"][flag] = [{"slide_id": a, "site": b, "tile": c} for a, b, c, _ in items]
+    _write(summary, rows)
+
+
+def _write(summary: dict, rows: list[dict]) -> None:
+    (OUT / "qc_summary.json").write_text(json.dumps(summary, indent=1))
+    (OUT / "qc_summary.md").write_text(render(summary, rows), encoding="utf-8")
+    print(render(summary, rows))
+
+
+def render(summary: dict, rows: list[dict]) -> str:
+    sp = summary["spec"]
+    L = ["# Tile and slide quality control (generated by reports/week3_qc.py)\n",
+         f"Rules: blank if tissue < {sp.get('min_tissue')} of the patch; ink if > {sp.get('max_pen')} "
+         f"of pixels are marker ink; blur if Laplacian variance < {sp.get('min_lapvar')}. A slide is "
+         f"excluded with fewer than K = {sp.get('k')} tissue blocks or fewer than {sp.get('min_keep')} "
+         "kept tiles, or (pilot only) a stored field of view below 112 um.\n",
+         "| site | slides | excluded | blank | ink | blur | kept tiles | median Laplacian var. |",
+         "|---|---|---|---|---|---|---|---|"]
+    for s, v in summary["sites"].items():
+        exc = v["excluded"] + v["fov_excluded"]
+        L.append(f"| {s} | {v['slides']} | {exc} | {100 * v['blank_rate']:.1f}% | {100 * v['pen_rate']:.1f}% | "
+                 f"{100 * v['blur_rate']:.1f}% | {100 * v['keep_rate']:.1f}% | {v['median_lapvar']:.0f} |")
+    L.append(f"\nTotal: {len(rows)} slides; exclusion log in `results/week3/qc_exclusions.csv`.")
+    if summary.get("heldout_check"):
+        L.append("\n## Held-out visual check of flagged tiles\n")
+        for flag, v in summary["heldout_check"].items():
+            L.append(f"- {flag}: {v}")
+    return "\n".join(L) + "\n"
+
+
+if __name__ == "__main__":
+    main()

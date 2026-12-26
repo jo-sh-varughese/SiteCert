@@ -1,0 +1,4 @@
+glasgow:* 1 of 2539 slides, ~0.2 GB to read
+OK IC-CX-01867-01 64 tiles 625.9s
+{'ok': 1, 'skipped': 0, 'failed': 0}
+glasgow:* 160 of 2539 slides, ~43.8 GB to read
